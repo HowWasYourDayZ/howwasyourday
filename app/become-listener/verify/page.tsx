@@ -22,32 +22,32 @@ const S = `
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:Karla,sans-serif;color:#172B4D;background:#FFF6E8;-webkit-font-smoothing:antialiased;}
   .page{max-width:480px;margin:0 auto;padding:20px 20px 80px;}
-  .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#C2471A;background:none;border:none;cursor:pointer;margin-bottom:24px;padding:0;}
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:#C2471A;background:none;border:none;cursor:pointer;margin-bottom:24px;padding:0;}
   h1{font-size:24px;font-weight:900;margin-bottom:6px;}
-  .sub{font-size:14px;color:#4A5A73;font-weight:500;margin-bottom:28px;line-height:1.6;}
+  .sub{font-size:15px;color:#4A5A73;font-weight:500;margin-bottom:28px;line-height:1.6;}
   .steps{display:flex;gap:6px;margin-bottom:28px;}
   .step-dot{width:28px;height:6px;border-radius:3px;background:#EEDFCB;}
   .step-dot.done{background:#C2471A;}
   .step-dot.active{background:#172B4D;}
-  .label{font-size:12px;font-weight:800;color:#4A5A73;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;display:block;}
-  .input{width:100%;padding:12px 14px;border:1.5px solid #EEDFCB;border-radius:12px;font-family:Karla,sans-serif;font-size:15px;color:#172B4D;outline:none;transition:border-color .15s;}
+  .label{font-size:13px;font-weight:800;color:#4A5A73;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;display:block;}
+  .input{width:100%;padding:12px 14px;border:1.5px solid #EEDFCB;border-radius:12px;font-family:Karla,sans-serif;font-size:16px;color:#172B4D;outline:none;transition:border-color .15s;}
   .input:focus{border-color:#C2471A;}
-  .select{width:100%;padding:12px 14px;border:1.5px solid #EEDFCB;border-radius:12px;font-family:Karla,sans-serif;font-size:15px;color:#172B4D;outline:none;background:white;}
+  .select{width:100%;padding:12px 14px;border:1.5px solid #EEDFCB;border-radius:12px;font-family:Karla,sans-serif;font-size:16px;color:#172B4D;outline:none;background:white;}
   .field{margin-bottom:20px;}
-  .note{background:#FFF6E8;border-left:3px solid #C2471A;padding:10px 14px;border-radius:0 10px 10px 0;font-size:13px;color:#172B4D;font-weight:600;margin-bottom:20px;line-height:1.5;}
+  .note{background:#FFF6E8;border-left:3px solid #C2471A;padding:10px 14px;border-radius:0 10px 10px 0;font-size:14px;color:#172B4D;font-weight:600;margin-bottom:20px;line-height:1.5;}
   .upload-box{border:2px dashed #EEDFCB;border-radius:14px;padding:28px;text-align:center;cursor:pointer;transition:border-color .15s;background:white;}
   .upload-box:hover{border-color:#C2471A;}
   .upload-box.has-file{border-style:solid;border-color:#C2471A;background:#F0FCF8;}
   .upload-icon{font-size:32px;margin-bottom:8px;}
-  .upload-label{font-size:14px;font-weight:700;color:#172B4D;margin-bottom:4px;}
-  .upload-sub{font-size:12px;color:#4A5A73;font-weight:500;}
-  .btn{width:100%;padding:15px;border-radius:14px;border:none;font-family:Karla,sans-serif;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px;}
+  .upload-label{font-size:15px;font-weight:700;color:#172B4D;margin-bottom:4px;}
+  .upload-sub{font-size:13px;color:#4A5A73;font-weight:500;}
+  .btn{width:100%;padding:15px;border-radius:14px;border:none;font-family:Karla,sans-serif;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px;}
   .btn-primary{background:#172B4D;color:white;}
   .btn-primary:disabled{background:#ccc;cursor:not-allowed;}
   .done-wrap{text-align:center;padding:40px 20px;}
   .done-icon{font-size:56px;margin-bottom:20px;}
   .done-h{font-size:22px;font-weight:900;margin-bottom:10px;}
-  .done-p{font-size:14px;color:#4A5A73;font-weight:500;line-height:1.6;margin-bottom:28px;}
+  .done-p{font-size:15px;color:#4A5A73;font-weight:500;line-height:1.6;margin-bottom:28px;}
 `
 
 async function hashString(str: string): Promise<string> {
@@ -215,7 +215,7 @@ export default function VerifyPage() {
             {step === 2 && (
               <div>
                 <label className="label">Selfie photo</label>
-                <p style={{ fontSize: 13, color: '#4A5A73', marginBottom: 14, fontWeight: 500 }}>
+                <p style={{ fontSize: 14, color: '#4A5A73', marginBottom: 14, fontWeight: 500 }}>
                   Take a clear photo of your face. No sunglasses or masks.
                 </p>
                 <label
@@ -248,7 +248,7 @@ export default function VerifyPage() {
             {step === 3 && (
               <div>
                 <label className="label">ID document photo</label>
-                <p style={{ fontSize: 13, color: '#4A5A73', marginBottom: 14, fontWeight: 500 }}>
+                <p style={{ fontSize: 14, color: '#4A5A73', marginBottom: 14, fontWeight: 500 }}>
                   Upload a clear photo of your {ID_TYPES.find(t => t.value === idType)?.label || 'ID'}.
                 </p>
                 <label
@@ -272,7 +272,7 @@ export default function VerifyPage() {
                 </label>
 
                 {error && (
-                  <div style={{ background: '#FFF0EF', color: '#FF3B30', padding: '10px 14px', borderRadius: 10, fontSize: 13, fontWeight: 600, marginBottom: 16 }}>
+                  <div style={{ background: '#FFF0EF', color: '#FF3B30', padding: '10px 14px', borderRadius: 10, fontSize: 14, fontWeight: 600, marginBottom: 16 }}>
                     {error}
                   </div>
                 )}

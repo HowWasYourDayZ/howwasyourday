@@ -205,21 +205,21 @@ export default function SelfieCapture({ onCapture, preview, loading, hasError }:
         ) : (
           <div style={{ fontSize: 40, marginBottom: 6 }}>🤳</div>
         )}
-        <div style={{ fontSize: 14, fontWeight: 700, color: '#172B4D' }}>
+        <div style={{ fontSize: 15, fontWeight: 700, color: '#172B4D' }}>
           {loading ? 'Uploading…' : cameraStarting ? 'Opening camera…' : preview ? 'Retake selfie' : 'Take a selfie'}
         </div>
-        <div style={{ fontSize: 11, color: '#4A5A73', fontWeight: 600, marginTop: 3 }}>
+        <div style={{ fontSize: 12, color: '#4A5A73', fontWeight: 600, marginTop: 3 }}>
           {cameraStarting ? 'Allow camera access when prompted' : 'Uses your camera · no file upload'}
         </div>
       </button>
 
       {/* ── Camera permission / capture error ────────────────────────── */}
       {camError && (
-        <div style={{ marginTop: 8, background: 'rgba(255,59,48,0.07)', border: '1px solid rgba(255,59,48,0.25)', borderRadius: 8, padding: '9px 12px', fontSize: 12, color: '#C0392B', fontWeight: 600, lineHeight: 1.6 }}>
+        <div style={{ marginTop: 8, background: 'rgba(255,59,48,0.07)', border: '1px solid rgba(255,59,48,0.25)', borderRadius: 8, padding: '9px 12px', fontSize: 13, color: '#C0392B', fontWeight: 600, lineHeight: 1.6 }}>
           {camError === 'permission_denied' ? (
             <>
               <div style={{ marginBottom: 6 }}>📷 Camera access was blocked.</div>
-              <div style={{ marginBottom: 8, background: 'rgba(255,59,48,0.06)', borderRadius: 6, padding: '7px 10px', fontSize: 12 }}>
+              <div style={{ marginBottom: 8, background: 'rgba(255,59,48,0.06)', borderRadius: 6, padding: '7px 10px', fontSize: 13 }}>
                 <span style={{ fontWeight: 800 }}>Opened from WhatsApp or Instagram?</span> Those apps block the camera. Tap the three-dot menu → &ldquo;Open in Chrome&rdquo; (Android) or &ldquo;Open in Safari&rdquo; (iPhone), then come back.
               </div>
               <div style={{ paddingLeft: 4 }}>
@@ -252,11 +252,11 @@ export default function SelfieCapture({ onCapture, preview, loading, hasError }:
         <div style={{ width: '100%', maxWidth: 420 }}>
           {/* Header */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-            <span style={{ color: 'white', fontWeight: 800, fontSize: 16 }}>Take your selfie</span>
+            <span style={{ color: 'white', fontWeight: 800, fontSize: 17 }}>Take your selfie</span>
             <button
               type="button"
               onClick={close}
-              style={{ background: 'rgba(255,255,255,0.12)', border: 'none', color: 'white', borderRadius: 50, width: 32, height: 32, cursor: 'pointer', fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'inherit' }}
+              style={{ background: 'rgba(255,255,255,0.12)', border: 'none', color: 'white', borderRadius: 50, width: 32, height: 32, cursor: 'pointer', fontSize: 17, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'inherit' }}
             >✕</button>
           </div>
 
@@ -294,23 +294,23 @@ export default function SelfieCapture({ onCapture, preview, loading, hasError }:
           {camStuck && !videoReady ? (
             <div style={{ textAlign: 'center', padding: '32px 16px' }}>
               <div style={{ fontSize: 36, marginBottom: 12 }}>📷</div>
-              <div style={{ color: 'white', fontWeight: 800, fontSize: 15, marginBottom: 8 }}>
+              <div style={{ color: 'white', fontWeight: 800, fontSize: 16, marginBottom: 8 }}>
                 Camera couldn&apos;t start
               </div>
-              <div style={{ color: 'rgba(255,255,255,0.65)', fontSize: 13, fontWeight: 600, lineHeight: 1.6, marginBottom: 20 }}>
+              <div style={{ color: 'rgba(255,255,255,0.65)', fontSize: 14, fontWeight: 600, lineHeight: 1.6, marginBottom: 20 }}>
                 Close any other app or browser tab using your camera, then try again.
               </div>
               <button
                 type="button"
                 onClick={close}
-                style={{ background: '#C2471A', color: 'white', border: 'none', borderRadius: 50, padding: '13px 32px', fontWeight: 800, fontSize: 15, fontFamily: 'inherit', cursor: 'pointer' }}
+                style={{ background: '#C2471A', color: 'white', border: 'none', borderRadius: 50, padding: '13px 32px', fontWeight: 800, fontSize: 16, fontFamily: 'inherit', cursor: 'pointer' }}
               >
                 Try again
               </button>
             </div>
           ) : (
             <>
-              <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: 12, textAlign: 'center', margin: '10px 0 18px', fontWeight: 600 }}>
+              <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: 13, textAlign: 'center', margin: '10px 0 18px', fontWeight: 600 }}>
                 Centre your face in the oval · good lighting helps
               </p>
               <button
@@ -321,7 +321,7 @@ export default function SelfieCapture({ onCapture, preview, loading, hasError }:
                   width: '100%', padding: '16px', borderRadius: 50,
                   background: (busy || !videoReady) ? 'rgba(194,71,26,0.5)' : '#C2471A',
                   color: 'white', border: 'none', cursor: (busy || !videoReady) ? 'default' : 'pointer',
-                  fontWeight: 800, fontSize: 16, fontFamily: 'inherit',
+                  fontWeight: 800, fontSize: 17, fontFamily: 'inherit',
                   transition: 'background .15s',
                 }}
               >

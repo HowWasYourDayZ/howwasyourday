@@ -21,6 +21,12 @@ const config: Config = {
         'soft-blue':  '#EEDFCB',
         'warm-gray':  '#FFF6E8',
       },
+      // Text +1px site-wide (owner decision 2026-11-26): Tailwind's small sizes follow the inline sizes.
+      fontSize: {
+        xs:   ['13px', { lineHeight: '1.125rem' }],
+        sm:   ['15px', { lineHeight: '1.375rem' }],
+        base: ['17px', { lineHeight: '1.625rem' }],
+      },
       fontFamily: {
         display: ['var(--font-display)', 'sans-serif'],
         body:    ['var(--font-body)',    'sans-serif'],

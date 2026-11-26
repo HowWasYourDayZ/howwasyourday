@@ -438,8 +438,8 @@ export default function ListenerPresence() {
     return (
       <div style={{ position:'fixed', left:0, right:0, bottom:0, zIndex:300, display:'flex', justifyContent:'center', padding:'0 12px 12px', fontFamily:"Karla,sans-serif" }}>
         <div style={{ width:'100%', maxWidth:480, background:'#172B4D', color:'white', borderRadius:18, padding:'16px 18px', boxShadow:'0 8px 30px rgba(0,0,0,.3)' }}>
-          <div style={{ fontSize:15, fontWeight:900, marginBottom:2 }}>🔔 New session request</div>
-          <div style={{ fontSize:12.5, opacity:.85, marginBottom:12 }}>
+          <div style={{ fontSize:16, fontWeight:900, marginBottom:2 }}>🔔 New session request</div>
+          <div style={{ fontSize:13.5, opacity:.85, marginBottom:12 }}>
             {incoming.duration_mins} min · {incoming.session_type}
             {incoming.amount_held ? ` · you earn ${formatGBP(estimateListenerTakeHome(incoming, textRate))}` : ' · free (test account)'}
           </div>
@@ -460,7 +460,7 @@ export default function ListenerPresence() {
                 } catch { showToast('Network error — could not accept.', 'error') }
                 finally { setBusy(false) }
               }}
-              style={{ flex:1, padding:'12px', background:'#34C759', color:'white', border:'none', borderRadius:12, fontFamily:'inherit', fontWeight:800, fontSize:14, cursor:'pointer' }}
+              style={{ flex:1, padding:'12px', background:'#34C759', color:'white', border:'none', borderRadius:12, fontFamily:'inherit', fontWeight:800, fontSize:15, cursor:'pointer' }}
             >
               {busy ? '…' : '✅ Accept'}
             </button>
@@ -472,7 +472,7 @@ export default function ListenerPresence() {
                 // wait out the full request window.
                 try { await fetch(`/api/sessions/${s.id}/decline`, { method: 'POST' }) } catch { /* ignore */ }
               }}
-              style={{ padding:'12px 18px', background:'rgba(255,255,255,.12)', color:'white', border:'1.5px solid rgba(255,255,255,.3)', borderRadius:12, fontFamily:'inherit', fontWeight:800, fontSize:14, cursor:'pointer' }}
+              style={{ padding:'12px 18px', background:'rgba(255,255,255,.12)', color:'white', border:'1.5px solid rgba(255,255,255,.3)', borderRadius:12, fontFamily:'inherit', fontWeight:800, fontSize:15, cursor:'pointer' }}
             >
               Decline
             </button>
@@ -487,20 +487,20 @@ export default function ListenerPresence() {
     return (
       <div style={{ position:'fixed', left:0, right:0, bottom:62, zIndex:120, display:'flex', justifyContent:'center', padding:'0 12px', fontFamily:"Karla,sans-serif", pointerEvents:'none' }}>
         <div style={{ width:'100%', maxWidth:480, background:'#FFF4E5', border:'1.5px solid #FFD09B', borderRadius:14, padding:'10px 12px', display:'flex', alignItems:'center', gap:10, boxShadow:'0 4px 18px rgba(23,43,77,.12)', pointerEvents:'auto' }}>
-          <div style={{ flex:1, fontSize:12.5, fontWeight:700, color:'#7A4A00', lineHeight:1.45 }}>
+          <div style={{ flex:1, fontSize:13.5, fontWeight:700, color:'#7A4A00', lineHeight:1.45 }}>
             You&apos;re offline — seekers can&apos;t reach you. Go online to start receiving requests.
           </div>
           <button
             onClick={goOnline}
             disabled={busy}
-            style={{ background:'#E65A22', color:'white', border:'none', borderRadius:50, padding:'8px 14px', fontFamily:'inherit', fontWeight:800, fontSize:12.5, cursor:'pointer', whiteSpace:'nowrap' }}
+            style={{ background:'#E65A22', color:'white', border:'none', borderRadius:50, padding:'8px 14px', fontFamily:'inherit', fontWeight:800, fontSize:13.5, cursor:'pointer', whiteSpace:'nowrap' }}
           >
             {busy ? '…' : 'Go online'}
           </button>
           <button
             onClick={() => setDismissedNudge(true)}
             aria-label="Dismiss"
-            style={{ background:'none', border:'none', color:'#7A4A00', fontSize:16, fontWeight:900, cursor:'pointer', lineHeight:1, padding:'0 2px' }}
+            style={{ background:'none', border:'none', color:'#7A4A00', fontSize:17, fontWeight:900, cursor:'pointer', lineHeight:1, padding:'0 2px' }}
           >
             ✕
           </button>

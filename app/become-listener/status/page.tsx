@@ -16,18 +16,18 @@ h1{font-size:22px;font-weight:900;}
 .card{background:white;border:1.5px solid var(--border);border-radius:24px;padding:28px;text-align:center;}
 .status-icon{font-size:56px;margin-bottom:16px;}
 .status-title{font-size:22px;font-weight:900;margin-bottom:10px;}
-.status-desc{font-size:15px;color:var(--gray);line-height:1.65;font-weight:500;margin-bottom:24px;}
+.status-desc{font-size:16px;color:var(--gray);line-height:1.65;font-weight:500;margin-bottom:24px;}
 .notes-box{background:var(--light);border:1.5px solid var(--border);border-radius:14px;padding:16px;text-align:left;margin-bottom:20px;}
-.notes-label{font-size:11px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
-.notes-text{font-size:14px;color:var(--gray);line-height:1.6;font-weight:500;}
-.btn{background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:15px;padding:14px 32px;border-radius:50px;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(230,90,34,.3);}
-.btn-outline{background:white;color:var(--teal);font-family:Karla,sans-serif;font-weight:800;font-size:15px;padding:13px 32px;border-radius:50px;border:2px solid var(--teal);cursor:pointer;margin-top:10px;display:inline-block;}
+.notes-label{font-size:12px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+.notes-text{font-size:15px;color:var(--gray);line-height:1.6;font-weight:500;}
+.btn{background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:16px;padding:14px 32px;border-radius:50px;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(230,90,34,.3);}
+.btn-outline{background:white;color:var(--teal);font-family:Karla,sans-serif;font-weight:800;font-size:16px;padding:13px 32px;border-radius:50px;border:2px solid var(--teal);cursor:pointer;margin-top:10px;display:inline-block;}
 .steps{background:white;border:1.5px solid var(--border);border-radius:20px;padding:20px;margin-top:20px;}
 .step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);}
 .step:last-child{border-bottom:none;}
-.step-num{width:28px;height:28px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:white;flex-shrink:0;}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:white;flex-shrink:0;}
 .step-num.done{background:#34C759;}
-.step-text{font-size:14px;font-weight:700;color:var(--navy);padding-top:4px;}
+.step-text{font-size:15px;font-weight:700;color:var(--navy);padding-top:4px;}
 `
 
 export default function ListenerStatusPage() {
@@ -164,7 +164,7 @@ export default function ListenerStatusPage() {
           )}
 
           {status === 'approved' && SHOW_LISTENER_GROWTH_NOTICE && (
-            <div style={{marginBottom:16,background:'rgba(230,90,34,0.08)',border:'1.5px solid rgba(230,90,34,0.25)',borderRadius:12,padding:'12px 14px',fontSize:13,color:'#7A5200',lineHeight:1.6,fontWeight:500,textAlign:'left'}}>
+            <div style={{marginBottom:16,background:'rgba(230,90,34,0.08)',border:'1.5px solid rgba(230,90,34,0.25)',borderRadius:12,padding:'12px 14px',fontSize:14,color:'#7A5200',lineHeight:1.6,fontWeight:500,textAlign:'left'}}>
               <strong style={{fontWeight:800}}>One thing to know:</strong> How Was Your Day is a growing platform. Your first session request might take a few days — session volume depends on how many seekers are online. Keep your availability on and we&apos;ll notify you the moment someone books.
             </div>
           )}
@@ -177,13 +177,13 @@ export default function ListenerStatusPage() {
           {status === 'rejected' && (
             <div>
               <a href="/contact"><button className="btn">Contact support →</button></a>
-              <p style={{fontSize:12,color:'var(--gray)',marginTop:10,fontWeight:600,lineHeight:1.5}}>
+              <p style={{fontSize:13,color:'var(--gray)',marginTop:10,fontWeight:600,lineHeight:1.5}}>
                 If you believe this decision was made in error, contact support and we&apos;ll review your case.
               </p>
             </div>
           )}
           {status === 'pending' && (
-            <div style={{fontSize:13,color:'var(--gray)',fontWeight:600,lineHeight:1.5}}>
+            <div style={{fontSize:14,color:'var(--gray)',fontWeight:600,lineHeight:1.5}}>
               No action is needed from you right now. We&apos;ll update you when the review is complete.
             </div>
           )}

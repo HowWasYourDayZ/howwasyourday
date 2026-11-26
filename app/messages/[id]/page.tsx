@@ -12,19 +12,19 @@ body{font-family:Karla,sans-serif;color:var(--navy);-webkit-font-smoothing:antia
 .topbar{background:var(--navy);padding:16px 18px 14px;display:flex;align-items:center;gap:12px;}
 .back{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.15);border:none;color:white;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .topbar-info{flex:1;min-width:0;}
-.topbar-name{font-size:16px;font-weight:800;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.topbar-sub{font-size:12px;color:rgba(255,255,255,.65);font-weight:600;margin-top:1px;}
-.av{width:38px;height:38px;border-radius:12px;background:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:white;flex-shrink:0;overflow:hidden;}
+.topbar-name{font-size:17px;font-weight:800;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.topbar-sub{font-size:13px;color:rgba(255,255,255,.65);font-weight:600;margin-top:1px;}
+.av{width:38px;height:38px;border-radius:12px;background:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:white;flex-shrink:0;overflow:hidden;}
 .av img{width:100%;height:100%;object-fit:cover;border-radius:12px;}
-.status-bar{background:#FFF3E0;border-bottom:1px solid #FFE0B2;padding:10px 18px;font-size:12px;font-weight:700;color:#B35C00;text-align:center;}
+.status-bar{background:#FFF3E0;border-bottom:1px solid #FFE0B2;padding:10px 18px;font-size:13px;font-weight:700;color:#B35C00;text-align:center;}
 .messages-area{padding:20px 18px;display:flex;flex-direction:column;gap:12px;}
 .msg-bubble{background:var(--light);border:1.5px solid var(--border);border-radius:16px 16px 16px 4px;padding:14px 16px;max-width:85%;}
-.msg-text{font-size:14px;font-weight:500;color:var(--navy);line-height:1.6;}
-.msg-time{font-size:11px;color:var(--gray);font-weight:600;margin-top:6px;}
-.msg-label{font-size:11px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.msg-text{font-size:15px;font-weight:500;color:var(--navy);line-height:1.6;}
+.msg-time{font-size:12px;color:var(--gray);font-weight:600;margin-top:6px;}
+.msg-label{font-size:12px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
 .cta-bar{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:white;border-top:1px solid var(--border);padding:16px 20px;}
-.btn-cta{width:100%;padding:15px;font-family:Karla,sans-serif;font-size:15px;font-weight:800;color:white;background:var(--orange);border:none;border-radius:50px;cursor:pointer;}
-.unread-badge{display:inline-block;background:var(--teal);color:white;font-size:10px;font-weight:800;padding:2px 8px;border-radius:50px;margin-left:8px;}
+.btn-cta{width:100%;padding:15px;font-family:Karla,sans-serif;font-size:16px;font-weight:800;color:white;background:var(--orange);border:none;border-radius:50px;cursor:pointer;}
+.unread-badge{display:inline-block;background:var(--teal);color:white;font-size:11px;font-weight:800;padding:2px 8px;border-radius:50px;margin-left:8px;}
 `
 
 type MsgThread = {
@@ -156,16 +156,16 @@ export default function MessageThreadPage({ params }: { params: { id: string } }
           ))}
 
           {thread.iAmListener && (
-            <div style={{ marginTop: 12, background: '#FFF6E8', border: '1.5px solid #EEDFCB', borderRadius: 14, padding: '14px 16px', fontSize: 13, fontWeight: 600, color: '#4A5A73', lineHeight: 1.6 }}>
+            <div style={{ marginTop: 12, background: '#FFF6E8', border: '1.5px solid #EEDFCB', borderRadius: 14, padding: '14px 16px', fontSize: 14, fontWeight: 600, color: '#4A5A73', lineHeight: 1.6 }}>
               💡 Reach back out with one tap. Go online, then tap the button below — we&apos;ll let {thread.otherName} know you&apos;re available and send them to your profile to start a live session. (You can&apos;t chat here — How Was Your Day keeps support to live sessions.)
             </div>
           )}
 
           {!thread.iAmListener && (
-            <div style={{ marginTop: 12, background: 'rgba(52,199,89,.08)', border: '1px solid rgba(52,199,89,.3)', borderRadius: 14, padding: '14px 16px', fontSize: 13, fontWeight: 600, color: '#166534', lineHeight: 1.6 }}>
+            <div style={{ marginTop: 12, background: 'rgba(52,199,89,.08)', border: '1px solid rgba(52,199,89,.3)', borderRadius: 14, padding: '14px 16px', fontSize: 14, fontWeight: 600, color: '#166534', lineHeight: 1.6 }}>
               ✅ {thread.otherName} will see your message when they next come online.
               {thread.messages.length < 2 && (
-                <div style={{ marginTop: 6, fontSize: 12 }}>
+                <div style={{ marginTop: 6, fontSize: 13 }}>
                   You can send one more follow-up from their profile page.
                 </div>
               )}
@@ -177,7 +177,7 @@ export default function MessageThreadPage({ params }: { params: { id: string } }
       <div className="cta-bar">
         {thread.iAmListener ? (
           invited ? (
-            <div style={{ background: 'rgba(52,199,89,.1)', border: '1px solid rgba(52,199,89,.35)', borderRadius: 14, padding: '13px 16px', fontSize: 13.5, fontWeight: 700, color: '#166534', textAlign: 'center', lineHeight: 1.5 }}>
+            <div style={{ background: 'rgba(52,199,89,.1)', border: '1px solid rgba(52,199,89,.35)', borderRadius: 14, padding: '13px 16px', fontSize: 14.5, fontWeight: 700, color: '#166534', textAlign: 'center', lineHeight: 1.5 }}>
               ✅ Invite sent — {thread.otherName} has been notified you&apos;re available. They can now start a live session with you.
             </div>
           ) : (
@@ -186,12 +186,12 @@ export default function MessageThreadPage({ params }: { params: { id: string } }
                 {inviting ? 'Sending…' : `🔔 I'm available now — invite ${thread.otherName}`}
               </button>
               {inviteErr && (
-                <div style={{ marginTop: 10, fontSize: 12.5, fontWeight: 700, color: inviteOffline ? '#B35C00' : '#C0392B', lineHeight: 1.5, textAlign: 'center' }}>
+                <div style={{ marginTop: 10, fontSize: 13.5, fontWeight: 700, color: inviteOffline ? '#B35C00' : '#C0392B', lineHeight: 1.5, textAlign: 'center' }}>
                   {inviteErr}
                   {inviteOffline && (
                     <button
                       onClick={() => router.push('/dashboard')}
-                      style={{ display: 'block', margin: '10px auto 0', background: 'var(--navy)', color: 'white', border: 'none', borderRadius: 50, padding: '9px 20px', fontFamily: 'Karla,sans-serif', fontWeight: 800, fontSize: 12.5, cursor: 'pointer' }}
+                      style={{ display: 'block', margin: '10px auto 0', background: 'var(--navy)', color: 'white', border: 'none', borderRadius: 50, padding: '9px 20px', fontFamily: 'Karla,sans-serif', fontWeight: 800, fontSize: 13.5, cursor: 'pointer' }}
                     >
                       Go online in dashboard →
                     </button>

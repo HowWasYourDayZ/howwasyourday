@@ -15,15 +15,15 @@ const S = `
   body{font-family:Karla,sans-serif;background:var(--cream);color:var(--navy);-webkit-font-smoothing:antialiased;}
   a{color:var(--orange);}
   .page{max-width:640px;margin:0 auto;padding:24px 20px 80px;}
-  .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--gray);margin-bottom:28px;text-decoration:none;}
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:var(--gray);margin-bottom:28px;text-decoration:none;}
   h1{font-size:28px;font-weight:900;color:var(--navy);margin-bottom:8px;}
-  .updated{font-size:13px;color:var(--gray);font-weight:500;margin-bottom:32px;}
-  h2{font-size:17px;font-weight:800;color:var(--navy);margin:28px 0 10px;}
-  p{font-size:14px;color:#24395C;line-height:1.75;font-weight:500;margin-bottom:10px;}
+  .updated{font-size:14px;color:var(--gray);font-weight:500;margin-bottom:32px;}
+  h2{font-size:18px;font-weight:800;color:var(--navy);margin:28px 0 10px;}
+  p{font-size:15px;color:#24395C;line-height:1.75;font-weight:500;margin-bottom:10px;}
   ul{padding-left:20px;margin-bottom:10px;}
-  li{font-size:14px;color:#24395C;line-height:1.75;font-weight:500;margin-bottom:4px;}
+  li{font-size:15px;color:#24395C;line-height:1.75;font-weight:500;margin-bottom:4px;}
   .warning-box{background:#FFF0F0;border:1.5px solid #FFCDD2;border-radius:16px;padding:16px 18px;margin:24px 0;}
-  .warning-box p{margin:0;font-size:13px;color:#7A2020;font-weight:700;line-height:1.6;}
+  .warning-box p{margin:0;font-size:14px;color:#7A2020;font-weight:700;line-height:1.6;}
 `
 
 export default function TermsPage() {

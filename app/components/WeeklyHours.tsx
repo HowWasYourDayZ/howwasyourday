@@ -52,13 +52,13 @@ export default function WeeklyHours() {
   }
 
   const sel: React.CSSProperties = { padding: '6px 8px', borderRadius: 8, border: '1.5px solid #EEDFCB', fontFamily: 'inherit', fontWeight: 700, color: '#172B4D', background: 'white' }
-  const small: React.CSSProperties = { padding: '5px 10px', borderRadius: 50, border: '1.5px solid #EEDFCB', background: 'white', color: '#172B4D', fontWeight: 800, fontSize: 12, cursor: 'pointer', fontFamily: 'inherit' }
+  const small: React.CSSProperties = { padding: '5px 10px', borderRadius: 50, border: '1.5px solid #EEDFCB', background: 'white', color: '#172B4D', fontWeight: 800, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' }
   const today = new Date().toISOString().slice(0, 10)
 
   return (
     <section aria-labelledby="weekly-hours" style={{ background: 'white', border: '1.5px solid #EEDFCB', borderRadius: 18, padding: 16, margin: '0 0 20px', fontFamily: "Karla,sans-serif" }}>
-      <h2 id="weekly-hours" style={{ fontSize: 16, fontWeight: 900, color: '#172B4D', margin: '0 0 4px' }}>🗓️ Weekly hours for booked sessions</h2>
-      <p style={{ fontSize: 12.5, color: '#4A5A73', fontWeight: 600, margin: '0 0 12px' }}>
+      <h2 id="weekly-hours" style={{ fontSize: 17, fontWeight: 900, color: '#172B4D', margin: '0 0 4px' }}>🗓️ Weekly hours for booked sessions</h2>
+      <p style={{ fontSize: 13.5, color: '#4A5A73', fontWeight: 600, margin: '0 0 12px' }}>
         Seekers can book 8, 16 or 32-minute sessions inside these times (UK time), 2 hours to 14 days ahead, with a 10-minute gap between bookings.
         You don&apos;t need to be online — please join on time; a no-show refunds the seeker.
       </p>
@@ -67,9 +67,9 @@ export default function WeeklyHours() {
         const list = wins.map((w, i) => ({ w, i })).filter(x => x.w.weekday === weekday)
         return (
           <div key={weekday} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '6px 0', borderTop: idx ? '1px solid #FFF6E8' : 'none' }}>
-            <div style={{ width: 38, fontWeight: 900, color: '#172B4D', fontSize: 13, paddingTop: 6 }}>{label}</div>
+            <div style={{ width: 38, fontWeight: 900, color: '#172B4D', fontSize: 14, paddingTop: 6 }}>{label}</div>
             <div style={{ flex: 1 }}>
-              {list.length === 0 && <span style={{ fontSize: 12.5, color: '#8F9BB0', fontWeight: 700, lineHeight: '30px' }}>Not available</span>}
+              {list.length === 0 && <span style={{ fontSize: 13.5, color: '#8F9BB0', fontWeight: 700, lineHeight: '30px' }}>Not available</span>}
               {list.map(({ w, i }) => (
                 <div key={i} style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 6, flexWrap: 'wrap' }}>
                   <select aria-label={`${label} start`} style={sel} value={w.start_min} onChange={e => update(i, { start_min: Number(e.target.value) })}>
@@ -88,7 +88,7 @@ export default function WeeklyHours() {
         )
       })}
       <div style={{ marginTop: 12 }}>
-        <div style={{ fontSize: 13, fontWeight: 900, color: '#172B4D', marginBottom: 6 }}>Days off</div>
+        <div style={{ fontSize: 14, fontWeight: 900, color: '#172B4D', marginBottom: 6 }}>Days off</div>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
           {daysOff.map(d => (
             <span key={d} style={{ ...small, cursor: 'default' }}>
@@ -102,9 +102,9 @@ export default function WeeklyHours() {
           <button type="button" style={small} onClick={() => { if (newDayOff && !daysOff.includes(newDayOff)) setDaysOff(x => [...x, newDayOff].sort()); setNewDayOff('') }}>Add day off</button>
         </div>
       </div>
-      {msg && <p role="status" style={{ fontSize: 13, fontWeight: 800, color: msg.ok ? '#1E7A3E' : '#C0392B', margin: '10px 0 0' }}>{msg.text}</p>}
+      {msg && <p role="status" style={{ fontSize: 14, fontWeight: 800, color: msg.ok ? '#1E7A3E' : '#C0392B', margin: '10px 0 0' }}>{msg.text}</p>}
       <button type="button" onClick={save} disabled={saving}
-        style={{ marginTop: 12, width: '100%', padding: 12, borderRadius: 50, border: 'none', background: '#172B4D', color: 'white', fontWeight: 900, fontSize: 14, cursor: 'pointer', fontFamily: 'inherit' }}>
+        style={{ marginTop: 12, width: '100%', padding: 12, borderRadius: 50, border: 'none', background: '#172B4D', color: 'white', fontWeight: 900, fontSize: 15, cursor: 'pointer', fontFamily: 'inherit' }}>
         {saving ? 'Saving…' : 'Save weekly hours'}
       </button>
     </section>

@@ -36,7 +36,7 @@ export default class ErrorBoundary extends Component<Props, State> {
           <h2 style={{ fontSize: 22, fontWeight: 900, color: '#172B4D', marginBottom: 10 }}>
             Something went wrong
           </h2>
-          <p style={{ fontSize: 14, color: '#4A5A73', fontWeight: 500, marginBottom: 28, maxWidth: 320 }}>
+          <p style={{ fontSize: 15, color: '#4A5A73', fontWeight: 500, marginBottom: 28, maxWidth: 320 }}>
             Please refresh the page. If the problem persists, contact support.
           </p>
           <button
@@ -44,7 +44,7 @@ export default class ErrorBoundary extends Component<Props, State> {
             style={{
               background: '#E65A22', color: 'white', border: 'none',
               borderRadius: 50, padding: '12px 28px',
-              fontFamily: 'Karla, sans-serif', fontWeight: 800, fontSize: 15,
+              fontFamily: 'Karla, sans-serif', fontWeight: 800, fontSize: 16,
               cursor: 'pointer',
             }}
           >

@@ -23,18 +23,18 @@ const S = `
 body{font-family:Karla,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased;}
 .wrap{display:flex;flex-direction:column;height:100dvh;max-width:480px;margin:0 auto;background:#FFF6E8;}
 .hdr{background:#172B4D;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;position:sticky;top:0;z-index:50;}
-.av{width:40px;height:40px;border-radius:50%;background:#C2471A;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:white;flex-shrink:0;}
+.av{width:40px;height:40px;border-radius:50%;background:#C2471A;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:white;flex-shrink:0;}
 .hdr-info{flex:1;}
-.hdr-name{font-size:16px;font-weight:700;color:white;}
-.hdr-sub{font-size:12px;color:rgba(255,255,255,0.7);font-weight:500;}
-.timer{background:rgba(255,255,255,0.15);padding:5px 12px;border-radius:50px;font-size:13px;font-weight:800;color:white;font-variant-numeric:tabular-nums;}
+.hdr-name{font-size:17px;font-weight:700;color:white;}
+.hdr-sub{font-size:13px;color:rgba(255,255,255,0.7);font-weight:500;}
+.timer{background:rgba(255,255,255,0.15);padding:5px 12px;border-radius:50px;font-size:14px;font-weight:800;color:white;font-variant-numeric:tabular-nums;}
 .timer.warn{background:rgba(230,90,34,0.4);color:#FFD580;}
 .timer.low{background:rgba(220,38,38,0.4);color:#FCA5A5;}
-.end-btn{background:rgba(220,38,38,0.25);color:#FCA5A5;border:1px solid rgba(220,38,38,0.3);font-family:Karla,sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:8px;cursor:pointer;}
+.end-btn{background:rgba(220,38,38,0.25);color:#FCA5A5;border:1px solid rgba(220,38,38,0.3);font-family:Karla,sans-serif;font-weight:700;font-size:13px;padding:6px 12px;border-radius:8px;cursor:pointer;}
 .msgs{flex:1;overflow-y:auto;padding:12px 8px 80px;display:flex;flex-direction:column;gap:3px;}
 .msgs::-webkit-scrollbar{width:3px;}
 .msgs::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.15);border-radius:2px;}
-.date-pill{align-self:center;background:rgba(255,255,255,0.85);color:#3A4A66;font-size:12px;font-weight:600;padding:4px 12px;border-radius:8px;margin:8px 0;box-shadow:0 1px 2px rgba(0,0,0,0.1);}
+.date-pill{align-self:center;background:rgba(255,255,255,0.85);color:#3A4A66;font-size:13px;font-weight:600;padding:4px 12px;border-radius:8px;margin:8px 0;box-shadow:0 1px 2px rgba(0,0,0,0.1);}
 .msg-wrap{display:flex;flex-direction:column;max-width:80%;}
 .msg-wrap.me{align-self:flex-end;align-items:flex-end;}
 .msg-wrap.them{align-self:flex-start;align-items:flex-start;}
@@ -42,37 +42,37 @@ body{font-family:Karla,sans-serif;color:var(--navy);-webkit-font-smoothing:antia
 .bubble.me{background:var(--teal);color:white;border-radius:18px 18px 4px 18px;}
 .bubble.them{background:#FFFFFF;color:var(--navy);border-radius:18px 18px 18px 4px;}
 .bubble.temp{opacity:0.65;}
-.bubble-text{font-size:14px;font-weight:500;line-height:1.5;word-break:break-word;}
+.bubble-text{font-size:15px;font-weight:500;line-height:1.5;word-break:break-word;}
 .bubble.me .bubble-text{color:white;}
 .bubble.them .bubble-text{color:#A33B14;}
 .bubble-footer{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:2px;}
-.bubble-time{font-size:11px;font-weight:500;}
+.bubble-time{font-size:12px;font-weight:500;}
 .bubble.me .bubble-time{color:rgba(255,255,255,0.75);}
 .bubble.them .bubble-time{color:#3A4A66;}
-.ticks{font-size:13px;line-height:1;color:rgba(255,255,255,0.85);}
-.typing-indicator{align-self:flex-start;background:white;border-radius:18px;padding:10px 16px;font-size:13px;color:var(--gray);font-style:italic;font-weight:600;margin:4px 0;animation:pulse 1.5s ease-in-out infinite;}
+.ticks{font-size:14px;line-height:1;color:rgba(255,255,255,0.85);}
+.typing-indicator{align-self:flex-start;background:white;border-radius:18px;padding:10px 16px;font-size:14px;color:var(--gray);font-style:italic;font-weight:600;margin:4px 0;animation:pulse 1.5s ease-in-out infinite;}
 .bubble{cursor:pointer;}
 .rx-row{display:flex;gap:4px;margin-top:-2px;flex-wrap:wrap;}
-.rx-chip{background:white;border:1px solid var(--border);border-radius:50px;padding:2px 8px;font-size:12px;font-weight:700;color:var(--navy);cursor:pointer;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,.08);}
+.rx-chip{background:white;border:1px solid var(--border);border-radius:50px;padding:2px 8px;font-size:13px;font-weight:700;color:var(--navy);cursor:pointer;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,.08);}
 .rx-chip.mine{background:#FFF6E8;border-color:var(--teal);}
 .rx-picker{display:flex;gap:6px;background:white;border:1px solid var(--border);border-radius:50px;padding:5px 8px;margin-top:4px;box-shadow:0 2px 10px rgba(0,0,0,.14);}
 .rx-opt{background:none;border:none;font-size:19px;cursor:pointer;line-height:1;padding:2px;border-radius:50%;}
 .rx-opt:hover{transform:scale(1.18);}
 .rx-opt.mine{background:#FFF6E8;}
 .input-bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));background:#FFF6E8;border-top:1px solid #EEDFCB;display:flex;align-items:flex-end;gap:8px;z-index:100;}
-.msg-input{flex:1;padding:10px 14px;font-family:Karla,sans-serif;font-size:15px;color:#A33B14;border:none;border-radius:24px;outline:none;resize:none;max-height:100px;background:white;line-height:1.4;box-shadow:0 1px 2px rgba(0,0,0,0.1);}
+.msg-input{flex:1;padding:10px 14px;font-family:Karla,sans-serif;font-size:16px;color:#A33B14;border:none;border-radius:24px;outline:none;resize:none;max-height:100px;background:white;line-height:1.4;box-shadow:0 1px 2px rgba(0,0,0,0.1);}
 .send{width:44px;height:44px;border-radius:50%;background:#172B4D;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
 .send svg{width:22px;height:22px;}
 .send:disabled{opacity:.5;cursor:not-allowed;}
-.note{padding:8px 16px;text-align:center;font-size:12px;color:#3A4A66;font-weight:600;background:rgba(255,255,255,0.6);flex-shrink:0;}
+.note{padding:8px 16px;text-align:center;font-size:13px;color:#3A4A66;font-weight:600;background:rgba(255,255,255,0.6);flex-shrink:0;}
 .listener-banner{padding:10px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;background:#FFF6E8;border-bottom:1px solid var(--border);}
 .listener-banner.free{background:#FFF8E8;border-color:#FFE3A3;}
-.listener-banner-icon{font-size:17px;flex-shrink:0;line-height:1;}
-.listener-banner-text{flex:1;font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.4;}
-.listener-banner-close{background:none;border:none;cursor:pointer;color:var(--gray);font-size:15px;font-weight:900;padding:2px 4px;flex-shrink:0;line-height:1;}
-.crisis-bar{background:#FFF0F0;border-bottom:2px solid #FFCDD2;padding:10px 16px;font-size:12px;color:#7A2020;font-weight:700;line-height:1.5;flex-shrink:0;}
+.listener-banner-icon{font-size:18px;flex-shrink:0;line-height:1;}
+.listener-banner-text{flex:1;font-size:13.5px;font-weight:700;color:var(--navy);line-height:1.4;}
+.listener-banner-close{background:none;border:none;cursor:pointer;color:var(--gray);font-size:16px;font-weight:900;padding:2px 4px;flex-shrink:0;line-height:1;}
+.crisis-bar{background:#FFF0F0;border-bottom:2px solid #FFCDD2;padding:10px 16px;font-size:13px;color:#7A2020;font-weight:700;line-height:1.5;flex-shrink:0;}
 .crisis-bar a{color:#C0392B;text-decoration:underline;}
-.crisis-footer{background:#FFF8F8;border-top:1px solid #FFCDD2;padding:6px 16px;font-size:11px;color:#7A2020;font-weight:700;text-align:center;flex-shrink:0;}
+.crisis-footer{background:#FFF8F8;border-top:1px solid #FFCDD2;padding:6px 16px;font-size:12px;color:#7A2020;font-weight:700;text-align:center;flex-shrink:0;}
 .crisis-footer a{color:#C0392B;}
 .crisis-footer.dark{background:rgba(255,255,255,0.06);border-top:1px solid rgba(255,255,255,0.12);color:rgba(255,100,100,0.85);}
 .crisis-footer.dark a{color:rgba(255,130,130,0.9);}
@@ -81,30 +81,30 @@ body{font-family:Karla,sans-serif;color:var(--navy);-webkit-font-smoothing:antia
 .trial-conv{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 28px;text-align:center;background:var(--navy);}
 .trial-conv-icon{font-size:52px;margin-bottom:24px;line-height:1;}
 .trial-conv-h{font-size:clamp(22px,5vw,28px);font-weight:900;color:white;line-height:1.18;margin-bottom:12px;}
-.trial-conv-sub{font-size:16px;color:rgba(251,224,204,0.8);font-weight:500;line-height:1.65;margin-bottom:36px;max-width:290px;}
+.trial-conv-sub{font-size:17px;color:rgba(251,224,204,0.8);font-weight:500;line-height:1.65;margin-bottom:36px;max-width:290px;}
 .trial-conv-btns{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:300px;}
-.btn-trial-continue{background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:16px;padding:17px 36px;border-radius:50px;border:none;cursor:pointer;box-shadow:0 4px 24px rgba(230,90,34,0.45);width:100%;}
+.btn-trial-continue{background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:17px;padding:17px 36px;border-radius:50px;border:none;cursor:pointer;box-shadow:0 4px 24px rgba(230,90,34,0.45);width:100%;}
 .btn-trial-continue:hover{background:#D9531F;}
-.btn-trial-leave{background:transparent;color:rgba(255,255,255,0.65);font-family:Karla,sans-serif;font-weight:700;font-size:15px;padding:15px 36px;border-radius:50px;border:1.5px solid rgba(255,255,255,0.22);cursor:pointer;width:100%;}
+.btn-trial-leave{background:transparent;color:rgba(255,255,255,0.65);font-family:Karla,sans-serif;font-weight:700;font-size:16px;padding:15px 36px;border-radius:50px;border:1.5px solid rgba(255,255,255,0.22);cursor:pointer;width:100%;}
 .btn-trial-leave:hover{background:rgba(255,255,255,0.06);}
-.trial-conv-hint{font-size:13px;color:rgba(251,224,204,0.5);font-weight:600;margin-top:18px;}
+.trial-conv-hint{font-size:14px;color:rgba(251,224,204,0.5);font-weight:600;margin-top:18px;}
 .end-icon{font-size:56px;margin-bottom:20px;}
 .end-h{font-size:24px;font-weight:900;color:var(--navy);margin-bottom:8px;}
-.end-p{font-size:15px;color:var(--gray);font-weight:500;margin-bottom:28px;}
-.end-duration{background:var(--light);border:1.5px solid var(--border);border-radius:14px;padding:14px 20px;margin-bottom:20px;font-size:16px;font-weight:700;color:var(--navy);}
+.end-p{font-size:16px;color:var(--gray);font-weight:500;margin-bottom:28px;}
+.end-duration{background:var(--light);border:1.5px solid var(--border);border-radius:14px;padding:14px 20px;margin-bottom:20px;font-size:17px;font-weight:700;color:var(--navy);}
 .stars{display:flex;gap:8px;justify-content:center;margin-bottom:28px;}
 .star{font-size:36px;background:none;border:none;cursor:pointer;filter:grayscale(1);opacity:.3;}
 .star.lit{filter:none;opacity:1;}
-.review-input{width:100%;max-width:340px;min-height:60px;border:1.5px solid var(--border);border-radius:14px;padding:12px 16px;font-family:Karla,sans-serif;font-size:14px;font-weight:500;color:var(--navy);resize:vertical;outline:none;margin-bottom:20px;}
+.review-input{width:100%;max-width:340px;min-height:60px;border:1.5px solid var(--border);border-radius:14px;padding:12px 16px;font-family:Karla,sans-serif;font-size:15px;font-weight:500;color:var(--navy);resize:vertical;outline:none;margin-bottom:20px;}
 .review-input:focus{border-color:var(--teal);}
 .review-input::placeholder{color:#66768F;font-weight:500;}
-.btn-done{background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:16px;padding:16px 40px;border-radius:50px;border:none;cursor:pointer;}
+.btn-done{background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:17px;padding:16px 40px;border-radius:50px;border:none;cursor:pointer;}
 .back-confirm-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;}
 .back-confirm-card{background:white;border-radius:20px;padding:24px;max-width:340px;width:100%;text-align:center;}
 .back-confirm-card h3{font-size:18px;font-weight:900;color:var(--navy);margin-bottom:10px;}
-.back-confirm-card p{font-size:14px;color:var(--gray);font-weight:500;margin-bottom:20px;}
+.back-confirm-card p{font-size:15px;color:var(--gray);font-weight:500;margin-bottom:20px;}
 .back-confirm-btns{display:flex;gap:10px;}
-.back-confirm-btns button{flex:1;padding:12px;border-radius:12px;font-family:Karla,sans-serif;font-weight:800;font-size:14px;cursor:pointer;}
+.back-confirm-btns button{flex:1;padding:12px;border-radius:12px;font-family:Karla,sans-serif;font-weight:800;font-size:15px;cursor:pointer;}
 .back-stay{background:var(--navy);color:white;border:none;}
 .back-leave{background:white;color:#E53935;border:1.5px solid #FFCDD2;}
 
@@ -115,7 +115,7 @@ body{font-family:Karla,sans-serif;color:var(--navy);-webkit-font-smoothing:antia
   gap:6px;padding:12px 16px 10px;flex-shrink:0;
 }
 .voice-strip-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
-.voice-status{font-size:13px;color:rgba(255,255,255,0.75);font-weight:600;}
+.voice-status{font-size:14px;color:rgba(255,255,255,0.75);font-weight:600;}
 .voice-timer{font-size:22px;font-weight:900;color:white;font-variant-numeric:tabular-nums;letter-spacing:.02em;}
 .voice-timer.warn{color:#FFD580;}
 .voice-timer.low{color:#FCA5A5;}
@@ -128,25 +128,25 @@ body{font-family:Karla,sans-serif;color:var(--navy);-webkit-font-smoothing:antia
 .voice-btn.mute{background:rgba(255,255,255,0.15);color:white;width:44px;height:44px;}
 .voice-btn.mute.muted{background:rgba(220,38,38,0.35);color:#FCA5A5;}
 .voice-btn.end{background:rgba(220,38,38,0.85);color:white;width:50px;height:50px;font-size:22px;}
-.voice-hint{font-size:11px;color:rgba(255,255,255,0.45);font-weight:600;text-align:center;}
+.voice-hint{font-size:12px;color:rgba(255,255,255,0.45);font-weight:600;text-align:center;}
 .voice-err{
-  font-size:12px;color:#FCA5A5;font-weight:600;
+  font-size:13px;color:#FCA5A5;font-weight:600;
   background:rgba(220,38,38,0.15);
   border:1px solid rgba(220,38,38,0.3);
   border-radius:8px;padding:8px 12px;text-align:center;width:100%;
 }
 .net-quality{
   display:flex;align-items:center;gap:4px;
-  font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);
+  font-size:12px;font-weight:700;color:rgba(255,255,255,0.6);
 }
 .net-bars{display:flex;align-items:flex-end;gap:2px;height:12px;}
 .net-bar{width:3px;border-radius:2px;background:rgba(255,255,255,0.2);}
 .net-bar.on.good{background:#4ADE80;}
 .net-bar.on.fair{background:#FCD34D;}
 .net-bar.on.poor{background:#F87171;}
-.mic-select{background:rgba(255,255,255,0.12);color:white;font-family:Karla,sans-serif;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;cursor:pointer;max-width:160px;}
+.mic-select{background:rgba(255,255,255,0.12);color:white;font-family:Karla,sans-serif;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;cursor:pointer;max-width:160px;}
 .mic-select option{background:#172B4D;color:white;}
-.reconnecting-badge{background:rgba(230,90,34,0.2);border:1px solid rgba(230,90,34,0.4);color:#FFD580;font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px;animation:pulse 1.5s ease-in-out infinite;}
+.reconnecting-badge{background:rgba(230,90,34,0.2);border:1px solid rgba(230,90,34,0.4);color:#FFD580;font-size:12px;font-weight:700;padding:4px 10px;border-radius:50px;animation:pulse 1.5s ease-in-out infinite;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
 `
 
@@ -1486,7 +1486,7 @@ function SessionContent() {
             <div className="end-icon">{voiceFailed ? '📵' : '🎉'}</div>
             <h2 className="end-h">{voiceFailed ? 'Voice call failed' : 'Session ended'}</h2>
             {voiceFailed && (
-              <div style={{ background: '#FFF0F0', border: '1.5px solid #FFCDD2', borderRadius: 12, padding: '12px 16px', marginBottom: 16, fontSize: 13, color: '#7A2020', fontWeight: 600, maxWidth: 320, textAlign: 'left' }}>
+              <div style={{ background: '#FFF0F0', border: '1.5px solid #FFCDD2', borderRadius: 12, padding: '12px 16px', marginBottom: 16, fontSize: 14, color: '#7A2020', fontWeight: 600, maxWidth: 320, textAlign: 'left' }}>
                 ⚠️ {voiceError}
               </div>
             )}
@@ -1522,7 +1522,7 @@ function SessionContent() {
             {userId !== listenerId && (
               <a
                 href={listenerId ? `/listener/${listenerId}` : '/browse'}
-                style={{display:'block',marginTop:16,fontFamily:'Karla,sans-serif',fontSize:14,fontWeight:700,color:'var(--teal)'}}
+                style={{display:'block',marginTop:16,fontFamily:'Karla,sans-serif',fontSize:15,fontWeight:700,color:'var(--teal)'}}
               >
                 {listenerId ? `Book another session with ${resolvedListenerName} →` : 'Book another session →'}
               </a>
@@ -1530,7 +1530,7 @@ function SessionContent() {
             {listenerId && (
               <button
                 onClick={() => setShowReport(true)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: '#66768F', fontFamily: "Karla,sans-serif", marginTop: 12, fontWeight: 600 }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 14, color: '#66768F', fontFamily: "Karla,sans-serif", marginTop: 12, fontWeight: 600 }}
               >
                 Report an issue with this session
               </button>
@@ -1602,14 +1602,14 @@ function SessionContent() {
           <div style={{ flex: 1, overflowY: 'auto', padding: '28px 20px 20px', textAlign: 'center', fontFamily: "Karla,sans-serif" }}>
             <div className="end-icon">📅</div>
             <h2 className="end-h">{durationMins}-minute {isVoice ? 'voice call' : 'text chat'}{isSeeker ? ` with ${name}` : ''}</h2>
-            <p style={{ fontSize: 15, color: 'var(--navy)', fontWeight: 800, margin: '6px 0 14px' }}>{when} (UK time)</p>
-            <div style={{ margin: '0 auto 16px', maxWidth: 380, padding: '12px 14px', borderRadius: 14, fontSize: 14, fontWeight: 700, lineHeight: 1.45, background: '#FFF6E8', color: 'var(--navy)' }} aria-live="polite">
+            <p style={{ fontSize: 16, color: 'var(--navy)', fontWeight: 800, margin: '6px 0 14px' }}>{when} (UK time)</p>
+            <div style={{ margin: '0 auto 16px', maxWidth: 380, padding: '12px 14px', borderRadius: 14, fontSize: 15, fontWeight: 700, lineHeight: 1.45, background: '#FFF6E8', color: 'var(--navy)' }} aria-live="polite">
               {untilOpen === null ? 'Loading…'
                 : untilOpen > 0 ? <>This page opens in <strong>{fmtWait(untilOpen)}</strong>. Keep it open, or come back 5 minutes before.</>
                 : schedWaitingFor ? <>You&apos;re in. Waiting for {schedWaitingFor === 'listener' ? name : 'the seeker'} to join — the session starts as soon as you&apos;re both here.</>
                 : <>Joining…</>}
             </div>
-            <p style={{ fontSize: 13, color: 'var(--gray)', fontWeight: 600, margin: '0 auto 18px', maxWidth: 380 }}>
+            <p style={{ fontSize: 14, color: 'var(--gray)', fontWeight: 600, margin: '0 auto 18px', maxWidth: 380 }}>
               {isSeeker
                 ? 'Your payment is held. If the listener doesn’t join within 5 minutes of the start, you get a full refund. Cancel at least 2 hours before for a full refund.'
                 : 'Please join on time. If you don’t join within 5 minutes of the start, the seeker is refunded and it counts against your reliability.'}
@@ -1622,7 +1622,7 @@ function SessionContent() {
                 </button>
               )}
             </div>
-            <a href="/sessions" style={{ fontSize: 13, fontWeight: 800, color: '#C2471A' }}>All my sessions →</a>
+            <a href="/sessions" style={{ fontSize: 14, fontWeight: 800, color: '#C2471A' }}>All my sessions →</a>
           </div>
           <div className="crisis-footer">
             🆘 Crisis: <a href="tel:116123">Samaritans 116 123</a> · <a href="sms:85258">text SHOUT to 85258</a> · Emergency <a href="tel:112">999 / 112</a>
@@ -1654,7 +1654,7 @@ function SessionContent() {
               <h2 className="end-h">Waiting for {name}…</h2>
 
               <div style={{
-                margin: '14px auto 10px', maxWidth: 380, padding: '12px 14px', borderRadius: 14, fontSize: 14, fontWeight: 700, lineHeight: 1.45,
+                margin: '14px auto 10px', maxWidth: 380, padding: '12px 14px', borderRadius: 14, fontSize: 15, fontWeight: 700, lineHeight: 1.45,
                 background: alertStatus === 'not_delivered' ? '#FFF6E5' : alertStatus === 'delivered' ? '#E8F8EE' : '#FFF6E8',
                 color: alertStatus === 'not_delivered' ? '#9A5B00' : alertStatus === 'delivered' ? '#1E7A3E' : 'var(--navy)',
               }}>
@@ -1663,7 +1663,7 @@ function SessionContent() {
                 {alertStatus === 'unknown' && <>📨 Your request has been sent to {name}.</>}
               </div>
 
-              <p style={{ fontSize: 14, color: 'var(--gray)', fontWeight: 600, margin: '0 auto 16px', maxWidth: 380 }}>
+              <p style={{ fontSize: 15, color: 'var(--gray)', fontWeight: 600, margin: '0 auto 16px', maxWidth: 380 }}>
                 Listeners usually respond within 1–2 minutes.
               </p>
 
@@ -1672,7 +1672,7 @@ function SessionContent() {
                   <div style={{ height: 8, borderRadius: 8, background: '#FFF6E8', overflow: 'hidden' }}>
                     <div style={{ height: '100%', width: `${progressPct}%`, background: 'var(--teal, #C2471A)', transition: 'width 1s linear' }} />
                   </div>
-                  <div style={{ fontSize: 12, color: 'var(--gray)', fontWeight: 700, marginTop: 6 }}>
+                  <div style={{ fontSize: 13, color: 'var(--gray)', fontWeight: 700, marginTop: 6 }}>
                     {fmtTimer(requestSecsLeft)} left · {sessionIsFreeTrial ? 'your free intro isn\u2019t used up if they don\u2019t respond' : 'your money is on hold and fully refunded if they don\u2019t respond'}
                   </div>
                 </div>
@@ -1680,20 +1680,20 @@ function SessionContent() {
 
               {showAlternatives && (alternatives === null || alternatives.length > 0) && (
                 <div style={{ maxWidth: 380, margin: '22px auto 0', textAlign: 'left' }}>
-                  <div style={{ fontSize: 15, fontWeight: 900, color: 'var(--navy)', marginBottom: 10 }}>Talk to someone available now</div>
+                  <div style={{ fontSize: 16, fontWeight: 900, color: 'var(--navy)', marginBottom: 10 }}>Talk to someone available now</div>
                   {alternatives === null ? (
-                    <div style={{ fontSize: 13, color: 'var(--gray)', fontWeight: 600 }}>Finding listeners who are online…</div>
+                    <div style={{ fontSize: 14, color: 'var(--gray)', fontWeight: 600 }}>Finding listeners who are online…</div>
                   ) : alternatives.map(l => (
                     <div key={l.user_id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', border: '1.5px solid #EEDFCB', borderRadius: 14, marginBottom: 8 }}>
                       {l.users?.avatar_url
                         ? <img src={l.users.avatar_url} alt="" style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
                         : <div className="av" style={{ flexShrink: 0 }}>{ini(l.users?.name ?? 'L')}</div>}
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontWeight: 800, color: 'var(--navy)', fontSize: 14 }}>
+                        <div style={{ fontWeight: 800, color: 'var(--navy)', fontSize: 15 }}>
                           {l.users?.name ?? 'Listener'}
                           {l.rating ? <span style={{ color: '#F5A623', fontWeight: 700, marginLeft: 6 }}>★ {Number(l.rating).toFixed(1)}</span> : null}
                         </div>
-                        <div style={{ fontSize: 12, color: 'var(--gray)', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        <div style={{ fontSize: 13, color: 'var(--gray)', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           🟢 Online · {altPrice(l)}{l.specialty_tags?.length ? ` · ${l.specialty_tags.slice(0, 2).join(', ')}` : ''}
                         </div>
                       </div>
@@ -1702,7 +1702,7 @@ function SessionContent() {
                           onClick={() => switchTo(l)}
                           disabled={!!switchingTo}
                           aria-label={`Talk now with ${l.users?.name ?? 'this listener'}`}
-                          style={{ background: 'var(--orange, #E65A22)', color: 'white', border: 'none', borderRadius: 50, padding: '9px 14px', fontFamily: 'inherit', fontWeight: 800, fontSize: 13, cursor: switchingTo ? 'default' : 'pointer', opacity: switchingTo ? 0.5 : 1, flexShrink: 0 }}
+                          style={{ background: 'var(--orange, #E65A22)', color: 'white', border: 'none', borderRadius: 50, padding: '9px 14px', fontFamily: 'inherit', fontWeight: 800, fontSize: 14, cursor: switchingTo ? 'default' : 'pointer', opacity: switchingTo ? 0.5 : 1, flexShrink: 0 }}
                         >
                           Talk now
                         </button>
@@ -1710,14 +1710,14 @@ function SessionContent() {
                         <a
                           href={`/listener/${l.user_id}?type=${isVoice ? 'voice' : 'text'}`}
                           aria-label={`View ${l.users?.name ?? 'listener'} — top-up needed`}
-                          style={{ border: '1.5px solid var(--border, #EEDFCB)', color: 'var(--navy)', borderRadius: 50, padding: '8px 12px', fontWeight: 800, fontSize: 12, textDecoration: 'none', flexShrink: 0 }}
+                          style={{ border: '1.5px solid var(--border, #EEDFCB)', color: 'var(--navy)', borderRadius: 50, padding: '8px 12px', fontWeight: 800, fontSize: 13, textDecoration: 'none', flexShrink: 0 }}
                         >
                           Top-up needed
                         </a>
                       )}
                     </div>
                   ))}
-                  <div style={{ fontSize: 11, color: 'var(--gray)', fontWeight: 600, marginTop: 4 }}>
+                  <div style={{ fontSize: 12, color: 'var(--gray)', fontWeight: 600, marginTop: 4 }}>
                     {sessionIsFreeTrial ? 'Choosing someone else replaces this request.' : 'Choosing someone else replaces this request — its hold is refunded in full.'}
                   </div>
                 </div>
@@ -1730,7 +1730,7 @@ function SessionContent() {
                   try { await fetch(`/api/sessions/${sessionId}/decline`, { method: 'POST' }) } catch { /* ignore */ }
                   router.push('/browse')
                 }}
-                style={{ marginTop: 26, background: 'none', border: 'none', color: 'var(--gray)', fontFamily: 'inherit', fontWeight: 700, fontSize: 13, textDecoration: 'underline', cursor: 'pointer', padding: 8 }}
+                style={{ marginTop: 26, background: 'none', border: 'none', color: 'var(--gray)', fontFamily: 'inherit', fontWeight: 700, fontSize: 14, textDecoration: 'underline', cursor: 'pointer', padding: 8 }}
               >
                 {cancellingRequest ? 'Cancelling…' : 'Cancel request'}
               </button>
@@ -1795,7 +1795,7 @@ function SessionContent() {
       <>
         <style dangerouslySetInnerHTML={{ __html: S }} />
         <div className="wrap" style={{ background: '#172B4D', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ textAlign: 'center', color: 'rgba(255,255,255,.65)', fontFamily: "Karla,sans-serif", fontWeight: 700, fontSize: 16 }}>
+          <div style={{ textAlign: 'center', color: 'rgba(255,255,255,.65)', fontFamily: "Karla,sans-serif", fontWeight: 700, fontSize: 17 }}>
             Loading session…
           </div>
         </div>
@@ -1894,8 +1894,8 @@ function SessionContent() {
               <div className="voice-err">
                 <div style={{ marginBottom: 8 }}>⚠️ {voiceError}</div>
                 <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
-                  <button onClick={retryVoice} style={{ background: 'rgba(255,255,255,0.18)', color: 'white', border: '1.5px solid rgba(255,255,255,0.35)', borderRadius: 8, padding: '6px 14px', fontFamily: 'Karla,sans-serif', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}>🔄 Retry voice</button>
-                  <button onClick={switchToText} style={{ background: 'rgba(194,71,26,0.85)', color: 'white', border: 'none', borderRadius: 8, padding: '6px 14px', fontFamily: 'Karla,sans-serif', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}>💬 Text only</button>
+                  <button onClick={retryVoice} style={{ background: 'rgba(255,255,255,0.18)', color: 'white', border: '1.5px solid rgba(255,255,255,0.35)', borderRadius: 8, padding: '6px 14px', fontFamily: 'Karla,sans-serif', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>🔄 Retry voice</button>
+                  <button onClick={switchToText} style={{ background: 'rgba(194,71,26,0.85)', color: 'white', border: 'none', borderRadius: 8, padding: '6px 14px', fontFamily: 'Karla,sans-serif', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>💬 Text only</button>
                 </div>
               </div>
             )}
@@ -1931,7 +1931,7 @@ function SessionContent() {
         {crisisAlert && (
           <div className="crisis-bar">
             🆘 In crisis? Call <strong>Samaritans: <a href="tel:116123">116 123</a></strong> or <strong>text SHOUT to <a href="sms:85258">85258</a></strong> (free · 24/7). In danger right now? Call <strong><a href="tel:112">999 / 112</a></strong>. You can still continue this conversation.
-            <button onClick={() => setCrisisAlert(false)} style={{float:'right',background:'none',border:'none',cursor:'pointer',color:'#7A2020',fontWeight:900,fontSize:14}}>✕</button>
+            <button onClick={() => setCrisisAlert(false)} style={{float:'right',background:'none',border:'none',cursor:'pointer',color:'#7A2020',fontWeight:900,fontSize:15}}>✕</button>
           </div>
         )}
         <div className="note">🔒 Private & confidential · {durationMins}-min session</div>

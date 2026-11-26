@@ -20,29 +20,29 @@ const S = `
   .back{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,0.8);border:1.5px solid var(--border);cursor:pointer;font-size:18px;color:var(--navy);display:flex;align-items:center;justify-content:center;}
   h1{font-size:22px;font-weight:900;color:var(--navy);}
   .balance-card{background:var(--navy);border-radius:24px;padding:28px;margin-bottom:28px;text-align:center;}
-  .balance-label{font-size:13px;color:rgba(251,224,204,0.7);font-weight:700;margin-bottom:8px;}
+  .balance-label{font-size:14px;color:rgba(251,224,204,0.7);font-weight:700;margin-bottom:8px;}
   .balance-amount{font-size:48px;font-weight:900;color:white;margin-bottom:6px;}
-  .balance-sub{font-size:13px;color:rgba(251,224,204,0.6);font-weight:500;}
-  .refund-btn{background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.2);font-family:Karla,sans-serif;font-weight:700;font-size:13px;padding:8px 18px;border-radius:50px;cursor:pointer;margin-top:16px;}
-  .section-title{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:14px;}
+  .balance-sub{font-size:14px;color:rgba(251,224,204,0.6);font-weight:500;}
+  .refund-btn{background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.2);font-family:Karla,sans-serif;font-weight:700;font-size:14px;padding:8px 18px;border-radius:50px;cursor:pointer;margin-top:16px;}
+  .section-title{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:14px;}
   .presets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
   .preset{background:white;border:2px solid var(--border);border-radius:16px;padding:18px;text-align:center;cursor:pointer;transition:all 0.2s;}
   .preset:hover,.preset.sel{border-color:var(--orange);background:#FFF8EC;}
   .preset-amount{font-size:22px;font-weight:900;color:var(--navy);}
-  .preset-sessions{font-size:12px;color:var(--gray);font-weight:600;margin-top:4px;}
-  .preset-tag{font-size:10px;background:var(--orange);color:white;font-weight:800;padding:3px 8px;border-radius:50px;display:inline-block;margin-top:6px;}
-  .btn{width:100%;padding:16px;font-family:Karla,sans-serif;font-size:16px;font-weight:800;color:white;background:var(--orange);border:none;border-radius:50px;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 20px rgba(230,90,34,0.3);}
+  .preset-sessions{font-size:13px;color:var(--gray);font-weight:600;margin-top:4px;}
+  .preset-tag{font-size:11px;background:var(--orange);color:white;font-weight:800;padding:3px 8px;border-radius:50px;display:inline-block;margin-top:6px;}
+  .btn{width:100%;padding:16px;font-family:Karla,sans-serif;font-size:17px;font-weight:800;color:white;background:var(--orange);border:none;border-radius:50px;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 20px rgba(230,90,34,0.3);}
   .btn:hover{background:#D9531F;}
   .btn:disabled{opacity:0.5;cursor:not-allowed;}
   .note{background:rgba(194,71,26,0.08);border:1px solid rgba(194,71,26,0.2);border-radius:14px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start;margin-bottom:24px;}
-  .note span{font-size:13px;color:#8A3F15;font-weight:600;line-height:1.5;}
+  .note span{font-size:14px;color:#8A3F15;font-weight:600;line-height:1.5;}
   .history-list{display:flex;flex-direction:column;gap:2px;}
   .txn{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);}
   .txn:last-child{border-bottom:none;}
-  .txn-desc{font-size:14px;font-weight:700;color:var(--navy);}
-  .txn-date{font-size:12px;color:var(--gray);font-weight:500;margin-top:2px;}
-  .txn-amount.cr{color:#34C759;font-size:15px;font-weight:800;}
-  .txn-amount.dr{color:var(--navy);font-size:15px;font-weight:800;}
+  .txn-desc{font-size:15px;font-weight:700;color:var(--navy);}
+  .txn-date{font-size:13px;color:var(--gray);font-weight:500;margin-top:2px;}
+  .txn-amount.cr{color:#34C759;font-size:16px;font-weight:800;}
+  .txn-amount.dr{color:var(--navy);font-size:16px;font-weight:800;}
   .spin{display:inline-block;animation:spin 0.8s linear infinite;}
   @keyframes spin{to{transform:rotate(360deg);}}
 `
@@ -283,7 +283,7 @@ function WalletPageInner() {
       <div className="page">
         {/* Context banner: user came from the free-trial conversion screen */}
         {returnUrl && (
-          <div style={{background:'#172B4D',color:'white',padding:'12px 20px',margin:'0 -20px',fontFamily:'Karla,sans-serif',fontSize:14,fontWeight:700,lineHeight:1.5,borderBottom:'1px solid rgba(255,255,255,0.12)'}}>
+          <div style={{background:'#172B4D',color:'white',padding:'12px 20px',margin:'0 -20px',fontFamily:'Karla,sans-serif',fontSize:15,fontWeight:700,lineHeight:1.5,borderBottom:'1px solid rgba(255,255,255,0.12)'}}>
             💙 Top up to continue your conversation — your listener is still available.
           </div>
         )}
@@ -301,13 +301,13 @@ function WalletPageInner() {
           {/* Listener earnings: show "Withdraw Earnings" CTA */}
           {isListener && hasEarningsCredits && !refundSubmitted && refundPendingAmount === null && (
             <div style={{ marginTop: 14, background: 'rgba(255,255,255,0.12)', borderRadius: 12, padding: '12px 14px', textAlign: 'left' }}>
-              <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.7)', fontWeight: 700, marginBottom: 4 }}>SESSION EARNINGS</div>
-              <div style={{ fontSize: 13, color: 'white', fontWeight: 600, lineHeight: 1.5, marginBottom: 10 }}>
+              <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.7)', fontWeight: 700, marginBottom: 4 }}>SESSION EARNINGS</div>
+              <div style={{ fontSize: 14, color: 'white', fontWeight: 600, lineHeight: 1.5, marginBottom: 10 }}>
                 Part of your balance is from session earnings. Withdraw it as a payout.
               </div>
               <button
                 onClick={() => router.push('/dashboard/earnings')}
-                style={{ width: '100%', padding: '9px 0', borderRadius: 50, background: 'white', color: 'var(--navy)', border: 'none', fontFamily: 'Karla,sans-serif', fontWeight: 800, fontSize: 13, cursor: 'pointer' }}
+                style={{ width: '100%', padding: '9px 0', borderRadius: 50, background: 'white', color: 'var(--navy)', border: 'none', fontFamily: 'Karla,sans-serif', fontWeight: 800, fontSize: 14, cursor: 'pointer' }}
               >
                 Withdraw Earnings →
               </button>
@@ -318,20 +318,20 @@ function WalletPageInner() {
           {(hasRazorpayCredits || !isListener) && (
             showRefundConfirm ? (
               <div style={{ marginTop: 16, background: 'rgba(255,255,255,0.12)', borderRadius: 14, padding: '14px 16px', textAlign: 'left' }}>
-                <p style={{ fontSize: 13, color: 'white', fontWeight: 600, marginBottom: 12, lineHeight: 1.5 }}>
+                <p style={{ fontSize: 14, color: 'white', fontWeight: 600, marginBottom: 12, lineHeight: 1.5 }}>
                   Request a refund of {formatGBP(balance ?? 0)} to your original payment method? We&apos;ll process it within 3–5 business days.
                 </p>
                 <div style={{ display: 'flex', gap: 8 }}>
-                  <button onClick={confirmRefund} style={{ flex: 1, padding: '9px 0', borderRadius: 50, background: 'white', color: 'var(--navy)', border: 'none', fontFamily: 'Karla,sans-serif', fontWeight: 800, fontSize: 13, cursor: 'pointer' }}>
+                  <button onClick={confirmRefund} style={{ flex: 1, padding: '9px 0', borderRadius: 50, background: 'white', color: 'var(--navy)', border: 'none', fontFamily: 'Karla,sans-serif', fontWeight: 800, fontSize: 14, cursor: 'pointer' }}>
                     Yes, refund
                   </button>
-                  <button onClick={() => setShowRefundConfirm(false)} style={{ flex: 1, padding: '9px 0', borderRadius: 50, background: 'transparent', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.3)', fontFamily: 'Karla,sans-serif', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>
+                  <button onClick={() => setShowRefundConfirm(false)} style={{ flex: 1, padding: '9px 0', borderRadius: 50, background: 'transparent', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.3)', fontFamily: 'Karla,sans-serif', fontWeight: 700, fontSize: 14, cursor: 'pointer' }}>
                     Cancel
                   </button>
                 </div>
               </div>
             ) : (refundSubmitted || refundPendingAmount !== null) ? (
-              <div style={{marginTop:16,fontSize:13,color:'rgba(255,255,255,0.85)',fontWeight:600,lineHeight:1.5,background:'rgba(255,255,255,0.12)',borderRadius:12,padding:'12px 14px'}}>
+              <div style={{marginTop:16,fontSize:14,color:'rgba(255,255,255,0.85)',fontWeight:600,lineHeight:1.5,background:'rgba(255,255,255,0.12)',borderRadius:12,padding:'12px 14px'}}>
                 ✓ Refund of {formatGBP(refundPendingAmount ?? balance ?? 0)} requested — the cash will arrive in 3–5 business days to your original payment method. We process refunds manually.
               </div>
             ) : (
@@ -346,7 +346,7 @@ function WalletPageInner() {
           <div style={{textAlign:'center',padding:'40px 20px',background:'white',borderRadius:24,border:'1.5px solid var(--border)',marginBottom:24}}>
             <div style={{fontSize:48,marginBottom:12}}>💰</div>
             <h3 style={{fontSize:20,fontWeight:800,color:'var(--navy)',marginBottom:8}}>Your wallet is empty</h3>
-            <p style={{fontSize:15,color:'var(--gray)',marginBottom:24}}>
+            <p style={{fontSize:16,color:'var(--gray)',marginBottom:24}}>
               Top up your wallet to start a session. Choose any session length and pay per minute.
             </p>
             <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:12,maxWidth:320,margin:'0 auto 20px'}}>
@@ -357,7 +357,7 @@ function WalletPageInner() {
                 </button>
               ))}
             </div>
-            <p style={{fontSize:13,color:'var(--gray)'}}>Each listener sets their own per-minute price, plus a {formatGBP(PLATFORM_FEE)} platform fee per paid session. You see the exact price before you book.</p>
+            <p style={{fontSize:14,color:'var(--gray)'}}>Each listener sets their own per-minute price, plus a {formatGBP(PLATFORM_FEE)} platform fee per paid session. You see the exact price before you book.</p>
           </div>
         )}
 
@@ -374,7 +374,7 @@ function WalletPageInner() {
 
         {/* Custom amount input */}
         <div style={{marginBottom:14}}>
-          <div style={{fontSize:13,fontWeight:700,color:'var(--navy)',marginBottom:6}}>Or enter a custom amount in pounds ({formatGBP(MIN_RECHARGE)}–{formatGBP(MAX_RECHARGE)})</div>
+          <div style={{fontSize:14,fontWeight:700,color:'var(--navy)',marginBottom:6}}>Or enter a custom amount in pounds ({formatGBP(MIN_RECHARGE)}–{formatGBP(MAX_RECHARGE)})</div>
           <div style={{display:'flex',alignItems:'center',background:'white',border:`2px solid ${customInput ? 'var(--orange)' : 'var(--border)'}`,borderRadius:14,overflow:'hidden'}}>
             <span style={{padding:'12px 12px 12px 16px',fontWeight:900,fontSize:18,color:'var(--navy)'}}>£</span>
             <input
@@ -390,13 +390,13 @@ function WalletPageInner() {
                 const n = parseInt(v, 10)
                 if (!isNaN(n) && n * 100 >= MIN_RECHARGE && n * 100 <= MAX_RECHARGE) setSelected(n * 100)
               }}
-              style={{flex:1,padding:'12px 16px 12px 4px',fontFamily:'Karla,sans-serif',fontSize:16,fontWeight:700,color:'var(--navy)',border:'none',outline:'none',background:'transparent'}}
+              style={{flex:1,padding:'12px 16px 12px 4px',fontFamily:'Karla,sans-serif',fontSize:17,fontWeight:700,color:'var(--navy)',border:'none',outline:'none',background:'transparent'}}
             />
           </div>
           {customInput && (() => {
             const n = parseInt(customInput, 10)
-            if (isNaN(n) || n * 100 < MIN_RECHARGE) return <p style={{fontSize:12,color:'#E53935',fontWeight:600,marginTop:6}}>Minimum {formatGBP(MIN_RECHARGE)}</p>
-            if (n * 100 > MAX_RECHARGE) return <p style={{fontSize:12,color:'#E53935',fontWeight:600,marginTop:6}}>Maximum {formatGBP(MAX_RECHARGE)}</p>
+            if (isNaN(n) || n * 100 < MIN_RECHARGE) return <p style={{fontSize:13,color:'#E53935',fontWeight:600,marginTop:6}}>Minimum {formatGBP(MIN_RECHARGE)}</p>
+            if (n * 100 > MAX_RECHARGE) return <p style={{fontSize:13,color:'#E53935',fontWeight:600,marginTop:6}}>Maximum {formatGBP(MAX_RECHARGE)}</p>
             return null
           })()}
         </div>
@@ -407,7 +407,7 @@ function WalletPageInner() {
         </div>
 
         {/* Gateway fee callout — show exact charge before user pays */}
-        <div style={{background:'rgba(230,90,34,0.08)',border:'1px solid rgba(230,90,34,0.25)',borderRadius:14,padding:'12px 16px',marginBottom:16,fontSize:13,color:'#7A4000',fontWeight:600,lineHeight:1.5}}>
+        <div style={{background:'rgba(230,90,34,0.08)',border:'1px solid rgba(230,90,34,0.25)',borderRadius:14,padding:'12px 16px',marginBottom:16,fontSize:14,color:'#7A4000',fontWeight:600,lineHeight:1.5}}>
           💳 You&apos;ll be charged <strong>{formatGBP(grossRechargeAmount(selected))}</strong>{' '}
           <span style={{fontWeight:500,opacity:0.8}}>({formatGBP(selected)} wallet credit + {formatGBP(grossRechargeAmount(selected) - selected)} payment fee)</span>
         </div>
@@ -430,7 +430,7 @@ function WalletPageInner() {
         {transactions.length === 0 && balance !== null && (
           <div style={{background:'white',borderRadius:16,padding:'24px',textAlign:'center',marginBottom:24,border:'1.5px solid var(--border)'}}>
             <div style={{fontSize:32,marginBottom:8}}>💳</div>
-            <div style={{fontSize:14,color:'var(--gray)',fontWeight:600,lineHeight:1.6}}>No transactions yet. Your payment history will appear here after your first top-up or session.</div>
+            <div style={{fontSize:15,color:'var(--gray)',fontWeight:600,lineHeight:1.6}}>No transactions yet. Your payment history will appear here after your first top-up or session.</div>
           </div>
         )}
 

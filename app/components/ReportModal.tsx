@@ -94,7 +94,7 @@ export default function ReportModal({ targetUserId, targetName, sessionId, onClo
             <div style={{ fontSize: 18, fontWeight: 800, color: '#172B4D', marginBottom: 8 }}>
               Thank you for reporting
             </div>
-            <div style={{ fontSize: 14, color: '#4A5A73', fontWeight: 500, lineHeight: 1.6 }}>
+            <div style={{ fontSize: 15, color: '#4A5A73', fontWeight: 500, lineHeight: 1.6 }}>
               We&apos;ll review this within 24 hours. Your safety matters to us.
             </div>
           </div>
@@ -113,7 +113,7 @@ export default function ReportModal({ targetUserId, targetName, sessionId, onClo
             </div>
 
             <div style={{ marginBottom: 16 }}>
-              <label style={{ fontSize: 12, fontWeight: 800, color: '#4A5A73', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: 8 }}>
+              <label style={{ fontSize: 13, fontWeight: 800, color: '#4A5A73', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: 8 }}>
                 What happened?
               </label>
               <select
@@ -122,7 +122,7 @@ export default function ReportModal({ targetUserId, targetName, sessionId, onClo
                 style={{
                   width: '100%', padding: '10px 12px', border: '1.5px solid #EEDFCB',
                   borderRadius: 10, fontFamily: "Karla, sans-serif",
-                  fontSize: 14, fontWeight: 600, color: '#172B4D', outline: 'none',
+                  fontSize: 15, fontWeight: 600, color: '#172B4D', outline: 'none',
                   background: 'white',
                 }}
               >
@@ -134,7 +134,7 @@ export default function ReportModal({ targetUserId, targetName, sessionId, onClo
             </div>
 
             <div style={{ marginBottom: 20 }}>
-              <label style={{ fontSize: 12, fontWeight: 800, color: '#4A5A73', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: 8 }}>
+              <label style={{ fontSize: 13, fontWeight: 800, color: '#4A5A73', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: 8 }}>
                 Details <span style={{ fontWeight: 500, textTransform: 'none' }}>(min 10 chars)</span>
               </label>
               <textarea
@@ -145,17 +145,17 @@ export default function ReportModal({ targetUserId, targetName, sessionId, onClo
                 style={{
                   width: '100%', padding: '10px 12px', border: '1.5px solid #EEDFCB',
                   borderRadius: 10, fontFamily: "Karla, sans-serif",
-                  fontSize: 14, fontWeight: 500, color: '#172B4D', outline: 'none',
+                  fontSize: 15, fontWeight: 500, color: '#172B4D', outline: 'none',
                   resize: 'vertical', boxSizing: 'border-box',
                 }}
               />
-              <div style={{ fontSize: 11, color: '#66768F', textAlign: 'right', marginTop: 4 }}>
+              <div style={{ fontSize: 12, color: '#66768F', textAlign: 'right', marginTop: 4 }}>
                 {details.length}/500
               </div>
             </div>
 
             {submitError && (
-              <div style={{ background: '#FFF0EF', color: '#FF3B30', padding: '10px 14px', borderRadius: 10, fontSize: 13, fontWeight: 600, marginBottom: 12 }}>
+              <div style={{ background: '#FFF0EF', color: '#FF3B30', padding: '10px 14px', borderRadius: 10, fontSize: 14, fontWeight: 600, marginBottom: 12 }}>
                 {submitError}
               </div>
             )}
@@ -166,13 +166,13 @@ export default function ReportModal({ targetUserId, targetName, sessionId, onClo
                 width: '100%', padding: '14px',
                 background: loading || !reason || details.trim().length < 10 ? '#ccc' : '#FF3B30',
                 color: 'white', border: 'none', borderRadius: 12,
-                fontFamily: "Karla, sans-serif", fontWeight: 800, fontSize: 15,
+                fontFamily: "Karla, sans-serif", fontWeight: 800, fontSize: 16,
                 cursor: loading || !reason || details.trim().length < 10 ? 'not-allowed' : 'pointer',
               }}
             >
               {loading ? 'Submitting…' : 'Submit Report'}
             </button>
-            <p style={{ fontSize: 12, color: '#66768F', textAlign: 'center', marginTop: 12, marginBottom: 0 }}>
+            <p style={{ fontSize: 13, color: '#66768F', textAlign: 'center', marginTop: 12, marginBottom: 0 }}>
               All reports are anonymous and reviewed within 24 hours.
             </p>
           </>

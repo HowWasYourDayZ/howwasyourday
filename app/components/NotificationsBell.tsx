@@ -109,7 +109,7 @@ export default function NotificationsBell() {
           <span style={{
             position: 'absolute', top: 4, right: 4,
             background: '#FF3B30', color: 'white',
-            fontSize: 10, fontWeight: 800,
+            fontSize: 11, fontWeight: 800,
             width: 16, height: 16, borderRadius: 8,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontFamily: "Karla, sans-serif",
@@ -133,24 +133,24 @@ export default function NotificationsBell() {
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             padding: '12px 16px', borderBottom: '1.5px solid #EEDFCB',
           }}>
-            <span style={{ fontWeight: 800, fontSize: 14, color: '#172B4D' }}>Notifications</span>
+            <span style={{ fontWeight: 800, fontSize: 15, color: '#172B4D' }}>Notifications</span>
             <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
               {unread > 0 && (
                 <button
                   onClick={markAllRead}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 700, color: '#4A5A73' }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 700, color: '#4A5A73' }}
                 >
                   Mark all read
                 </button>
               )}
-              <a href="/notifications" style={{ fontSize: 12, fontWeight: 700, color: '#C2471A', textDecoration: 'none' }}>
+              <a href="/notifications" style={{ fontSize: 13, fontWeight: 700, color: '#C2471A', textDecoration: 'none' }}>
                 View all
               </a>
             </div>
           </div>
 
           {notifs.length === 0 ? (
-            <div style={{ padding: '24px 16px', textAlign: 'center', color: '#66768F', fontSize: 13, fontWeight: 600 }}>
+            <div style={{ padding: '24px 16px', textAlign: 'center', color: '#66768F', fontSize: 14, fontWeight: 600 }}>
               No notifications yet
             </div>
           ) : (
@@ -185,11 +185,11 @@ export default function NotificationsBell() {
                     background: n.is_read ? 'white' : '#FFF6E8',
                   }}
                 >
-                  <div style={{ fontSize: 13, fontWeight: 700, color: '#172B4D', marginBottom: 3 }}>{n.title}</div>
-                  <div style={{ fontSize: 12, color: '#4A5A73', fontWeight: 500, lineHeight: 1.5, marginBottom: 4 }}>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: '#172B4D', marginBottom: 3 }}>{n.title}</div>
+                  <div style={{ fontSize: 13, color: '#4A5A73', fontWeight: 500, lineHeight: 1.5, marginBottom: 4 }}>
                     {(n.body ?? '').slice(0, 80)}{(n.body ?? '').length > 80 ? '…' : ''}
                   </div>
-                  <div style={{ fontSize: 11, color: '#66768F', fontWeight: 600 }}>{timeAgo(n.created_at)}</div>
+                  <div style={{ fontSize: 12, color: '#66768F', fontWeight: 600 }}>{timeAgo(n.created_at)}</div>
                 </a>
                 )
               })}

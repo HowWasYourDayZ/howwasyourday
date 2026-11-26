@@ -42,33 +42,33 @@ const S = `
   .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;}
   .stat-card{background:white;border:1.5px solid #EEDFCB;border-radius:18px;padding:18px;}
   .stat-card.accent{background:#172B4D;border-color:#172B4D;}
-  .stat-label{font-size:11px;font-weight:700;color:#4A5A73;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+  .stat-label{font-size:12px;font-weight:700;color:#4A5A73;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
   .stat-card.accent .stat-label{color:rgba(251,224,204,.7);}
   .stat-value{font-size:24px;font-weight:900;color:#172B4D;}
   .stat-card.accent .stat-value{color:white;}
-  .section-title{font-size:16px;font-weight:800;color:#172B4D;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #EEDFCB;}
+  .section-title{font-size:17px;font-weight:800;color:#172B4D;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #EEDFCB;}
   .earning-row{background:white;border:1.5px solid #EEDFCB;border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
-  .earning-date{font-size:12px;color:#4A5A73;font-weight:600;margin-bottom:3px;}
-  .earning-label{font-size:13px;font-weight:700;color:#172B4D;}
+  .earning-date{font-size:13px;color:#4A5A73;font-weight:600;margin-bottom:3px;}
+  .earning-label{font-size:14px;font-weight:700;color:#172B4D;}
   .earning-net{font-size:18px;font-weight:900;color:#172B4D;}
-  .earning-fee{font-size:11px;color:#4A5A73;font-weight:600;text-align:right;}
-  .empty{text-align:center;padding:32px;color:#4A5A73;font-size:14px;font-weight:600;}
-  .btn-payout{width:100%;padding:15px;background:#E65A22;color:white;border:none;border-radius:14px;font-family:Karla,sans-serif;font-weight:800;font-size:15px;cursor:pointer;margin-bottom:24px;}
+  .earning-fee{font-size:12px;color:#4A5A73;font-weight:600;text-align:right;}
+  .empty{text-align:center;padding:32px;color:#4A5A73;font-size:15px;font-weight:600;}
+  .btn-payout{width:100%;padding:15px;background:#E65A22;color:white;border:none;border-radius:14px;font-family:Karla,sans-serif;font-weight:800;font-size:16px;cursor:pointer;margin-bottom:24px;}
   .btn-payout:disabled{background:#ccc;cursor:not-allowed;}
   .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:flex-end;justify-content:center;}
   .modal{background:white;border-radius:20px 20px 0 0;padding:24px 20px;width:100%;max-width:480px;font-family:Karla,sans-serif;}
   .modal h2{font-size:18px;font-weight:900;margin-bottom:16px;}
-  .input{width:100%;padding:12px 14px;border:1.5px solid #EEDFCB;border-radius:12px;font-family:Karla,sans-serif;font-size:15px;color:#172B4D;outline:none;margin-bottom:14px;}
+  .input{width:100%;padding:12px 14px;border:1.5px solid #EEDFCB;border-radius:12px;font-family:Karla,sans-serif;font-size:16px;color:#172B4D;outline:none;margin-bottom:14px;}
   .input:focus{border-color:#C2471A;}
   .modal-btns{display:flex;gap:10px;}
-  .btn-cancel{flex:1;padding:14px;background:white;border:1.5px solid #EEDFCB;border-radius:12px;font-family:Karla,sans-serif;font-weight:800;font-size:14px;cursor:pointer;color:#172B4D;}
-  .btn-submit{flex:1;padding:14px;background:#172B4D;color:white;border:none;border-radius:12px;font-family:Karla,sans-serif;font-weight:800;font-size:14px;cursor:pointer;}
+  .btn-cancel{flex:1;padding:14px;background:white;border:1.5px solid #EEDFCB;border-radius:12px;font-family:Karla,sans-serif;font-weight:800;font-size:15px;cursor:pointer;color:#172B4D;}
+  .btn-submit{flex:1;padding:14px;background:#172B4D;color:white;border:none;border-radius:12px;font-family:Karla,sans-serif;font-weight:800;font-size:15px;cursor:pointer;}
   .btn-submit:disabled{background:#ccc;cursor:not-allowed;}
-  .payout-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:700;}
+  .payout-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:50px;font-size:12px;font-weight:700;}
   .badge-pending{background:#FFF3E0;color:#E65100;}
   .badge-completed{background:#E8F5E9;color:#2E7D32;}
   .badge-rejected{background:#FFF0EF;color:#FF3B30;}
-  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#172B4D;color:white;font-family:Karla,sans-serif;font-weight:700;font-size:14px;padding:12px 24px;border-radius:50px;z-index:200;}
+  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#172B4D;color:white;font-family:Karla,sans-serif;font-weight:700;font-size:15px;padding:12px 24px;border-radius:50px;z-index:200;}
 `
 
 function fmt(pence: number) { return `${formatGBP(pence)}` }
@@ -225,11 +225,11 @@ export default function EarningsPage() {
         <div className="modal-overlay" onClick={e => { if (e.target === e.currentTarget) setShowModal(false) }}>
           <div className="modal">
             <h2>Request Payout · {fmt(available)}</h2>
-            <p style={{ fontSize: 14, color: '#172B4D', marginBottom: 10, fontWeight: 600 }}>
+            <p style={{ fontSize: 15, color: '#172B4D', marginBottom: 10, fontWeight: 600 }}>
               We pay into the UK bank account (sort code and account number) from your listener application.
               To change it, contact us before requesting a payout.
             </p>
-            <p style={{ fontSize: 12, color: '#4A5A73', marginBottom: 16, fontWeight: 500 }}>
+            <p style={{ fontSize: 13, color: '#4A5A73', marginBottom: 16, fontWeight: 500 }}>
               Payouts are processed manually within 3 business days.
             </p>
             <div className="modal-btns">

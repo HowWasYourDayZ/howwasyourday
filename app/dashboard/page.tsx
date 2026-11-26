@@ -64,7 +64,7 @@ const S = `
   .page{max-width:480px;margin:0 auto;padding:0 20px 60px;}
   .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 0 20px;}
   .topbar h1{font-size:22px;font-weight:900;}
-  .avail-toggle{display:flex;align-items:center;gap:8px;background:white;border:1.5px solid var(--border);padding:8px 16px;border-radius:50px;cursor:pointer;font-weight:700;font-size:13px;transition:all 0.2s;}
+  .avail-toggle{display:flex;align-items:center;gap:8px;background:white;border:1.5px solid var(--border);padding:8px 16px;border-radius:50px;cursor:pointer;font-weight:700;font-size:14px;transition:all 0.2s;}
   .avail-toggle.on{border-color:#34C759;background:#F0FFF4;color:#276749;}
   .avail-toggle.off{color:var(--gray);}
   .avail-dot{width:8px;height:8px;border-radius:50%;}
@@ -72,46 +72,46 @@ const S = `
   .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;}
   .stat-card{background:white;border:1.5px solid var(--border);border-radius:18px;padding:18px;}
   .stat-card.accent{background:var(--navy);border-color:var(--navy);}
-  .stat-label{font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;}
+  .stat-label{font-size:12px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;}
   .stat-card.accent .stat-label{color:rgba(251,224,204,0.7);}
   .stat-value{font-size:26px;font-weight:900;color:var(--navy);}
   .stat-card.accent .stat-value{color:white;}
-  .stat-sub{font-size:12px;color:var(--gray);font-weight:500;margin-top:3px;}
+  .stat-sub{font-size:13px;color:var(--gray);font-weight:500;margin-top:3px;}
   .stat-card.accent .stat-sub{color:rgba(251,224,204,0.6);}
-  .section-title{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:14px;}
+  .section-title{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:14px;}
   .payout-card{background:white;border:2px solid var(--border);border-radius:18px;padding:20px;margin-bottom:24px;}
   .payout-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
   .payout-balance{font-size:32px;font-weight:900;color:var(--navy);}
-  .payout-label{font-size:13px;color:var(--gray);font-weight:600;}
-  .btn-payout{background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:14px;padding:12px 24px;border-radius:12px;border:none;cursor:pointer;box-shadow:0 3px 12px rgba(230,90,34,0.3);transition:all 0.2s;}
+  .payout-label{font-size:14px;color:var(--gray);font-weight:600;}
+  .btn-payout{background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:15px;padding:12px 24px;border-radius:12px;border:none;cursor:pointer;box-shadow:0 3px 12px rgba(230,90,34,0.3);transition:all 0.2s;}
   .btn-payout:hover{background:#D9531F;}
   .btn-payout:disabled{opacity:.5;cursor:not-allowed;}
-  .payout-note{font-size:12px;color:var(--gray);font-weight:500;}
+  .payout-note{font-size:13px;color:var(--gray);font-weight:500;}
   .session-list{display:flex;flex-direction:column;gap:8px;margin-bottom:28px;}
   .session-item{background:white;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;}
-  .session-user{font-size:14px;font-weight:700;color:var(--navy);}
-  .session-meta{font-size:12px;color:var(--gray);font-weight:500;margin-top:2px;}
-  .session-earn{font-size:15px;font-weight:800;color:#34C759;}
+  .session-user{font-size:15px;font-weight:700;color:var(--navy);}
+  .session-meta{font-size:13px;color:var(--gray);font-weight:500;margin-top:2px;}
+  .session-earn{font-size:16px;font-weight:800;color:#34C759;}
   .profile-section{background:white;border:1.5px solid var(--border);border-radius:18px;padding:18px;margin-bottom:24px;}
   .profile-row{display:flex;align-items:center;gap:14px;}
   .profile-avatar{width:52px;height:52px;border-radius:16px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:var(--navy);flex-shrink:0;overflow:hidden;}
   .profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:16px;}
-  .profile-name{font-size:16px;font-weight:800;color:var(--navy);}
-  .profile-rate{font-size:13px;color:var(--gray);font-weight:600;}
+  .profile-name{font-size:17px;font-weight:800;color:var(--navy);}
+  .profile-rate{font-size:14px;color:var(--gray);font-weight:600;}
   .profile-actions{display:flex;gap:8px;margin-top:14px;}
-  .btn-edit{flex:1;padding:10px;font-family:Karla,sans-serif;font-weight:700;font-size:13px;color:var(--navy);background:var(--light);border:none;border-radius:10px;cursor:pointer;}
-  .btn-share{flex:1;padding:10px;font-family:Karla,sans-serif;font-weight:700;font-size:13px;color:var(--orange);background:#FFF3E0;border:none;border-radius:10px;cursor:pointer;}
-  .btn-deactivate{width:100%;margin-top:10px;padding:10px;font-family:Karla,sans-serif;font-weight:700;font-size:12px;color:#B71C1C;background:#FFF5F5;border:1.5px solid #FFCDD2;border-radius:10px;cursor:pointer;transition:all 0.2s;}
+  .btn-edit{flex:1;padding:10px;font-family:Karla,sans-serif;font-weight:700;font-size:14px;color:var(--navy);background:var(--light);border:none;border-radius:10px;cursor:pointer;}
+  .btn-share{flex:1;padding:10px;font-family:Karla,sans-serif;font-weight:700;font-size:14px;color:var(--orange);background:#FFF3E0;border:none;border-radius:10px;cursor:pointer;}
+  .btn-deactivate{width:100%;margin-top:10px;padding:10px;font-family:Karla,sans-serif;font-weight:700;font-size:13px;color:#B71C1C;background:#FFF5F5;border:1.5px solid #FFCDD2;border-radius:10px;cursor:pointer;transition:all 0.2s;}
   .btn-deactivate:hover{background:#FFEBEE;}
   .btn-deactivate:disabled{opacity:0.5;cursor:not-allowed;}
   .progress-section{margin-bottom:28px;}
   .progress-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
   .progress-bar{height:8px;background:var(--light);border-radius:4px;overflow:hidden;}
   .progress-fill{height:100%;background:var(--orange);border-radius:4px;transition:width 0.6s ease;}
-  .level-label{font-size:12px;font-weight:700;color:var(--gray);}
+  .level-label{font-size:13px;font-weight:700;color:var(--gray);}
   .not-listener{text-align:center;padding:60px 20px;}
-  .not-listener p{font-size:15px;color:var(--gray);margin-bottom:20px;}
-  .btn-apply{background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:15px;padding:14px 32px;border-radius:50px;border:none;cursor:pointer;}
+  .not-listener p{font-size:16px;color:var(--gray);margin-bottom:20px;}
+  .btn-apply{background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:16px;padding:14px 32px;border-radius:50px;border:none;cursor:pointer;}
   .skeleton{background:linear-gradient(90deg,#e8e8e4 25%,#f2f2ee 50%,#e8e8e4 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:12px;}
   @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
   .modal-overlay{position:fixed;inset:0;background:rgba(23,43,77,0.55);z-index:200;display:flex;align-items:flex-end;justify-content:center;padding:0;animation:fadeIn .2s ease;}
@@ -121,33 +121,33 @@ const S = `
   .modal-title{font-size:20px;font-weight:900;color:var(--navy);margin-bottom:20px;}
   .modal-icon{width:56px;height:56px;border-radius:18px;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 16px;}
   .modal-title2{font-size:20px;font-weight:900;color:var(--navy);text-align:center;margin-bottom:8px;}
-  .modal-sub{font-size:14px;color:var(--gray);font-weight:600;text-align:center;margin-bottom:20px;}
+  .modal-sub{font-size:15px;color:var(--gray);font-weight:600;text-align:center;margin-bottom:20px;}
   .modal-detail{display:flex;justify-content:space-around;background:var(--light);border-radius:14px;padding:14px;margin-bottom:20px;}
   .modal-detail-item{text-align:center;}
-  .modal-detail-label{font-size:10px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
-  .modal-detail-value{font-size:16px;font-weight:900;color:var(--navy);}
-  .btn-join-session{width:100%;background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:16px;padding:15px;border-radius:14px;border:none;cursor:pointer;margin-bottom:10px;box-shadow:0 4px 16px rgba(230,90,34,.35);transition:all .2s;}
+  .modal-detail-label{font-size:11px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+  .modal-detail-value{font-size:17px;font-weight:900;color:var(--navy);}
+  .btn-join-session{width:100%;background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:17px;padding:15px;border-radius:14px;border:none;cursor:pointer;margin-bottom:10px;box-shadow:0 4px 16px rgba(230,90,34,.35);transition:all .2s;}
   .btn-join-session:hover{background:#D9531F;}
-  .btn-dismiss{width:100%;background:transparent;color:var(--gray);font-family:Karla,sans-serif;font-weight:700;font-size:14px;padding:10px;border-radius:14px;border:1.5px solid var(--border);cursor:pointer;}
+  .btn-dismiss{width:100%;background:transparent;color:var(--gray);font-family:Karla,sans-serif;font-weight:700;font-size:15px;padding:10px;border-radius:14px;border:1.5px solid var(--border);cursor:pointer;}
   .countdown-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:16px;}
   .countdown-fill{height:100%;background:var(--orange);border-radius:2px;transition:width 1s linear;}
-  .field-label{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:6px;}
+  .field-label{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:6px;}
   .field-group{margin-bottom:18px;}
-  .field-input{width:100%;padding:12px 14px;font-family:Karla,sans-serif;font-size:14px;color:var(--navy);border:1.5px solid var(--border);border-radius:12px;outline:none;resize:vertical;}
+  .field-input{width:100%;padding:12px 14px;font-family:Karla,sans-serif;font-size:15px;color:var(--navy);border:1.5px solid var(--border);border-radius:12px;outline:none;resize:vertical;}
   .field-input:focus{border-color:var(--navy);}
   .tag-grid{display:flex;flex-wrap:wrap;gap:8px;}
-  .tag-chip{padding:7px 14px;border:1.5px solid var(--border);border-radius:50px;font-family:Karla,sans-serif;font-size:12px;font-weight:700;color:var(--gray);background:white;cursor:pointer;transition:all .15s;}
+  .tag-chip{padding:7px 14px;border:1.5px solid var(--border);border-radius:50px;font-family:Karla,sans-serif;font-size:13px;font-weight:700;color:var(--gray);background:white;cursor:pointer;transition:all .15s;}
   .tag-chip.sel{background:var(--navy);color:white;border-color:var(--navy);}
   .rate-row{display:flex;align-items:center;gap:12px;}
   .rate-input{width:100px;padding:12px 14px;font-family:Karla,sans-serif;font-size:18px;font-weight:900;color:var(--navy);border:1.5px solid var(--border);border-radius:12px;outline:none;text-align:center;}
   .rate-input:focus{border-color:var(--navy);}
-  .btn-save-profile{width:100%;background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:15px;padding:15px;border-radius:14px;border:none;cursor:pointer;margin-top:8px;}
+  .btn-save-profile{width:100%;background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:16px;padding:15px;border-radius:14px;border:none;cursor:pointer;margin-top:8px;}
   .btn-save-profile:disabled{opacity:.5;cursor:not-allowed;}
-  .btn-cancel{width:100%;background:transparent;color:var(--gray);font-family:Karla,sans-serif;font-weight:700;font-size:14px;padding:10px;border-radius:14px;border:1.5px solid var(--border);cursor:pointer;margin-top:8px;}
+  .btn-cancel{width:100%;background:transparent;color:var(--gray);font-family:Karla,sans-serif;font-weight:700;font-size:15px;padding:10px;border-radius:14px;border:1.5px solid var(--border);cursor:pointer;margin-top:8px;}
   .avatar-edit{display:flex;flex-direction:column;align-items:center;margin-bottom:20px;}
   .avatar-edit-img{width:72px;height:72px;border-radius:20px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;color:var(--navy);overflow:hidden;margin-bottom:8px;}
   .avatar-edit-img img{width:100%;height:100%;object-fit:cover;border-radius:20px;}
-  .avatar-upload-btn{font-size:12px;font-weight:700;color:var(--navy);background:var(--light);border:none;cursor:pointer;padding:7px 16px;border-radius:8px;}
+  .avatar-upload-btn{font-size:13px;font-weight:700;color:var(--navy);background:var(--light);border:none;cursor:pointer;padding:7px 16px;border-radius:8px;}
 `
 
 function ini(n?: string | null) {
@@ -1136,22 +1136,22 @@ export default function DashboardPage() {
                   : ini(profile?.name)}
               </div>
               {(profile as { pending_avatar_url?: string | null }).pending_avatar_url || avatarUploadMsg?.type === 'info' ? (
-                <div style={{marginTop:8,fontSize:12,fontWeight:700,color:'#856404',background:'#FFF8E1',border:'1px solid #FFB300',borderRadius:8,padding:'8px 12px',textAlign:'center',lineHeight:1.5}}>
+                <div style={{marginTop:8,fontSize:13,fontWeight:700,color:'#856404',background:'#FFF8E1',border:'1px solid #FFB300',borderRadius:8,padding:'8px 12px',textAlign:'center',lineHeight:1.5}}>
                   Photo under review — you&apos;ll be able to upload again once an admin approves or rejects it.
                 </div>
               ) : (
-                <label style={{display:'inline-flex',alignItems:'center',gap:8,cursor:uploadingAv ? 'wait' : 'pointer',background:'var(--navy)',color:'white',borderRadius:50,minHeight:44,padding:'0 18px',fontWeight:800,fontSize:13,marginTop:8}}>
+                <label style={{display:'inline-flex',alignItems:'center',gap:8,cursor:uploadingAv ? 'wait' : 'pointer',background:'var(--navy)',color:'white',borderRadius:50,minHeight:44,padding:'0 18px',fontWeight:800,fontSize:14,marginTop:8}}>
                   {uploadingAv ? 'Uploading…' : 'Change display photo'}
                   <input type="file" accept="image/jpeg,image/png,image/webp" style={{display:'none'}} disabled={uploadingAv}
                     onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) uploadAvatar(f) }} />
                 </label>
               )}
-              <div style={{fontSize:11,color:'var(--gray)',fontWeight:600,marginTop:6,textAlign:'center',lineHeight:1.5}}>
+              <div style={{fontSize:12,color:'var(--gray)',fontWeight:600,marginTop:6,textAlign:'center',lineHeight:1.5}}>
                 A real, well-lit photo of just you, face clearly visible. Reviewed before it goes live.
               </div>
               {avatarUploadMsg && (
                 <div style={{
-                  marginTop: 8, fontSize: 12, fontWeight: 600, lineHeight: 1.5,
+                  marginTop: 8, fontSize: 13, fontWeight: 600, lineHeight: 1.5,
                   padding: '8px 12px', borderRadius: 8,
                   background: avatarUploadMsg.type === 'error' ? 'rgba(255,59,48,0.07)' : 'rgba(194,71,26,0.07)',
                   border: `1px solid ${avatarUploadMsg.type === 'error' ? 'rgba(255,59,48,0.25)' : 'rgba(194,71,26,0.25)'}`,
@@ -1211,7 +1211,7 @@ export default function DashboardPage() {
               {VOICE_PRICING_ENABLED ? (
                 <>
                   <div className="rate-row" style={{flexWrap:'wrap'}}>
-                    <span style={{fontSize:13,fontWeight:800,color:'var(--navy)'}}>💬 Text (p/min)</span>
+                    <span style={{fontSize:14,fontWeight:800,color:'var(--navy)'}}>💬 Text (p/min)</span>
                     <input
                       type="number"
                       className="rate-input"
@@ -1221,7 +1221,7 @@ export default function DashboardPage() {
                       max={MAX_LISTENER_RATE}
                       onChange={e => { setEditVoiceDraft(null); setEditRate(e.target.value) }}
                     />
-                    <span style={{fontSize:13,fontWeight:800,color:'var(--navy)'}}>📞 Voice (p/min)</span>
+                    <span style={{fontSize:14,fontWeight:800,color:'var(--navy)'}}>📞 Voice (p/min)</span>
                     <input
                       type="number"
                       className="rate-input"
@@ -1237,7 +1237,7 @@ export default function DashboardPage() {
                       onBlur={() => setEditVoiceDraft(null)}
                     />
                   </div>
-                  <div style={{fontSize:12,color:'var(--gray)',fontWeight:600,marginTop:6}}>
+                  <div style={{fontSize:13,color:'var(--gray)',fontWeight:600,marginTop:6}}>
                     Voice is always {formatRate(VOICE_RATE_PREMIUM)} more than text — change either one and the other adjusts.
                   </div>
                 </>
@@ -1251,7 +1251,7 @@ export default function DashboardPage() {
                   max={MAX_LISTENER_RATE}
                   onChange={e => setEditRate(e.target.value)}
                 />
-                <span style={{fontSize:14,color:'var(--gray)',fontWeight:600}}>p / min</span>
+                <span style={{fontSize:15,color:'var(--gray)',fontWeight:600}}>p / min</span>
               </div>
               )}
               {/* Earnings preview — updates live as rate changes. Shows net-of-service-fee
@@ -1269,12 +1269,12 @@ export default function DashboardPage() {
                   ? <>💬 <strong style={{color:'var(--navy)'}}>{formatGBP(net(mins))}</strong> · 📞 <strong style={{color:'var(--navy)'}}>{formatGBP(net(mins, r + VOICE_RATE_PREMIUM))}</strong></>
                   : <strong style={{color:'var(--navy)'}}>{formatGBP(net(mins))}</strong>
                 return (
-                  <div style={{marginTop:10,background:'var(--light)',borderRadius:12,padding:'10px 14px',fontSize:12,color:'var(--gray)',fontWeight:600,lineHeight:1.9}}>
+                  <div style={{marginTop:10,background:'var(--light)',borderRadius:12,padding:'10px 14px',fontSize:13,color:'var(--gray)',fontWeight:600,lineHeight:1.9}}>
                     📅 Sessions are <strong style={{color:'var(--navy)'}}>8 / 16 / 32 min</strong>
                     <br/>8 min → you earn {earn(8)}
                     <br/>16 min → you earn {earn(16)}
                     <br/>32 min → you earn {earn(32)}
-                    <br/><span style={{fontSize:11,opacity:0.85}}>You keep {Math.round((1 - effectiveFeeRate)*100)}% of your rate on every paid session — How Was Your Day&apos;s {Math.round(effectiveFeeRate*100)}% service fee supports bringing seekers to How Was Your Day, payments, safety and support.</span>
+                    <br/><span style={{fontSize:12,opacity:0.85}}>You keep {Math.round((1 - effectiveFeeRate)*100)}% of your rate on every paid session — How Was Your Day&apos;s {Math.round(effectiveFeeRate*100)}% service fee supports bringing seekers to How Was Your Day, payments, safety and support.</span>
                   </div>
                 )
               })()}
@@ -1328,7 +1328,7 @@ export default function DashboardPage() {
               <div className={`avail-dot ${avail ? 'on' : 'off'}`} />
               {avail ? 'Go offline' : 'Go online'}
             </button>
-            <span style={{fontSize:10,color:'var(--gray)',fontWeight:500,textAlign:'right',maxWidth:140,lineHeight:1.3}}>
+            <span style={{fontSize:11,color:'var(--gray)',fontWeight:500,textAlign:'right',maxWidth:140,lineHeight:1.3}}>
               {avail ? 'Seekers can find and book you now' : 'Go online to receive session requests'}
             </span>
           </div>
@@ -1338,21 +1338,21 @@ export default function DashboardPage() {
             How Was Your Day in the background. Before, a missing/blocked permission failed
             silently and listeners only found out by missing requests. */}
         {profile.is_approved !== false && alertStatus && alertStatus !== 'not_configured' && (
-          <div style={{background: alertStatus === 'granted' && pushRegistered !== false ? '#F0FFF4' : '#FFF8EC', border: `1.5px solid ${alertStatus === 'granted' && pushRegistered !== false ? '#B7EBC6' : '#FFD9A0'}`, borderRadius:14, padding:'12px 14px', marginBottom:18, fontSize:12.5, lineHeight:1.55, color:'#172B4D'}}>
+          <div style={{background: alertStatus === 'granted' && pushRegistered !== false ? '#F0FFF4' : '#FFF8EC', border: `1.5px solid ${alertStatus === 'granted' && pushRegistered !== false ? '#B7EBC6' : '#FFD9A0'}`, borderRadius:14, padding:'12px 14px', marginBottom:18, fontSize:13.5, lineHeight:1.55, color:'#172B4D'}}>
             {alertStatus === 'granted' && pushRegistered !== false ? (
               <>
                 <div style={{fontWeight:800, color:'#276749', marginBottom:2}}>🔔 Request alerts are on for this device</div>
                 <div>Requests ring this device even with your screen locked or another app open, so you stay online for up to {AWAY_WITH_ALERTS_MINS} minutes with How Was Your Day in the background. Answer quickly when it rings: a request left unanswered while you&apos;re away sets you offline. Closing How Was Your Day sets you offline about {LEAVE_GRACE_SECS / 60} minutes later.</div>
                 <div style={{display:'flex', gap:8, flexWrap:'wrap', marginTop:10}}>
-                  <button onClick={sendTestAlert} disabled={testingAlert} style={{flex:'1 1 140px', background:'white', border:'1.5px solid #38A169', color:'#276749', borderRadius:50, padding:'9px 14px', fontWeight:800, fontSize:13, cursor:'pointer', fontFamily:'inherit'}}>
+                  <button onClick={sendTestAlert} disabled={testingAlert} style={{flex:'1 1 140px', background:'white', border:'1.5px solid #38A169', color:'#276749', borderRadius:50, padding:'9px 14px', fontWeight:800, fontSize:14, cursor:'pointer', fontFamily:'inherit'}}>
                     {testingAlert ? 'Checking…' : 'Send a test alert'}
                   </button>
-                  <a href="/alerts-setup" style={{flex:'1 1 140px', textAlign:'center', background:'#38A169', color:'white', borderRadius:50, padding:'9px 14px', fontWeight:800, fontSize:13, textDecoration:'none'}}>Step-by-step check</a>
+                  <a href="/alerts-setup" style={{flex:'1 1 140px', textAlign:'center', background:'#38A169', color:'white', borderRadius:50, padding:'9px 14px', fontWeight:800, fontSize:14, textDecoration:'none'}}>Step-by-step check</a>
                 </div>
                 {testResult && (
-                  <div style={{marginTop:10, fontSize:12.5, lineHeight:1.5, padding:'10px 12px', borderRadius:10, background: testResult.ok ? '#E6F6EC' : '#FFF1F0', color: testResult.ok ? '#22543D' : '#9B2C2C'}}>
+                  <div style={{marginTop:10, fontSize:13.5, lineHeight:1.5, padding:'10px 12px', borderRadius:10, background: testResult.ok ? '#E6F6EC' : '#FFF1F0', color: testResult.ok ? '#22543D' : '#9B2C2C'}}>
                     {testResult.text}
-                    <a href="/alerts-setup" style={{display:'block', marginTop:8, textAlign:'center', background: testResult.ok ? '#38A169' : '#E53E3E', color:'white', borderRadius:50, padding:'9px 14px', fontWeight:800, fontSize:13, textDecoration:'none'}}>Fix it step by step →</a>
+                    <a href="/alerts-setup" style={{display:'block', marginTop:8, textAlign:'center', background: testResult.ok ? '#38A169' : '#E53E3E', color:'white', borderRadius:50, padding:'9px 14px', fontWeight:800, fontSize:14, textDecoration:'none'}}>Fix it step by step →</a>
                   </div>
                 )}
               </>
@@ -1360,7 +1360,7 @@ export default function DashboardPage() {
               <>
                 <div style={{fontWeight:800, color:'#9A5B00', marginBottom:2}}>🔕 Request alerts are off on this device</div>
                 <div>
-                  {alertStatus === 'granted' && <>This device couldn&apos;t connect for request alerts.{getLastPushFailure() && <span style={{display:'block', marginTop:2, fontSize:11, color:'var(--gray)'}}>Error: {getLastPushFailure()}</span>}</>}
+                  {alertStatus === 'granted' && <>This device couldn&apos;t connect for request alerts.{getLastPushFailure() && <span style={{display:'block', marginTop:2, fontSize:12, color:'var(--gray)'}}>Error: {getLastPushFailure()}</span>}</>}
                   {alertStatus === 'prompt' && <>Turn them on so requests reach you while you use other apps.</>}
                   {alertStatus === 'denied' && <>Notifications are blocked for How Was Your Day {inInstalledApp ? 'in the How Was Your Day app' : 'in your browser'}. The step-by-step check shows exactly where to allow them.</>}
                   {alertStatus === 'ios_install' && <>On iPhone, alerts only work from the home-screen app.</>}
@@ -1369,11 +1369,11 @@ export default function DashboardPage() {
                 </div>
                 <div style={{display:'flex', gap:8, flexWrap:'wrap', marginTop:10}}>
                   {(alertStatus === 'prompt' || alertStatus === 'granted') && (
-                    <button onClick={enableAlerts} style={{flex:'1 1 140px', background:'white', border:'1.5px solid #E65A22', color:'#B35C00', borderRadius:50, padding:'9px 14px', fontWeight:800, fontSize:13, cursor:'pointer', fontFamily:'inherit'}}>
+                    <button onClick={enableAlerts} style={{flex:'1 1 140px', background:'white', border:'1.5px solid #E65A22', color:'#B35C00', borderRadius:50, padding:'9px 14px', fontWeight:800, fontSize:14, cursor:'pointer', fontFamily:'inherit'}}>
                       {alertStatus === 'granted' ? 'Try again' : 'Turn on alerts'}
                     </button>
                   )}
-                  <a href="/alerts-setup" style={{flex:'1 1 140px', textAlign:'center', background:'#E65A22', color:'white', borderRadius:50, padding:'9px 14px', fontWeight:800, fontSize:13, textDecoration:'none'}}>Fix it step by step →</a>
+                  <a href="/alerts-setup" style={{flex:'1 1 140px', textAlign:'center', background:'#E65A22', color:'white', borderRadius:50, padding:'9px 14px', fontWeight:800, fontSize:14, textDecoration:'none'}}>Fix it step by step →</a>
                 </div>
               </>
             )}
@@ -1381,7 +1381,7 @@ export default function DashboardPage() {
         )}
 
         {profile.is_approved === false && (
-          <div style={{background:'#FFFBF0',border:'1.5px solid #FFE0B2',borderRadius:14,padding:'14px 16px',marginBottom:18,fontSize:13,fontWeight:700,color:'#b35c00',lineHeight:1.6}}>
+          <div style={{background:'#FFFBF0',border:'1.5px solid #FFE0B2',borderRadius:14,padding:'14px 16px',marginBottom:18,fontSize:14,fontWeight:700,color:'#b35c00',lineHeight:1.6}}>
             ⏳ Your listener application is under review. You can edit your profile, but you won&apos;t
             appear in search or receive sessions until you&apos;re approved.{' '}
             <a href="/become-listener/status" style={{color:'#172B4D',textDecoration:'underline'}}>Check status →</a>
@@ -1393,10 +1393,10 @@ export default function DashboardPage() {
         {/* Skip while a new selfie is awaiting admin review (pending_avatar_url). */}
         {!profile.avatar_url && !(profile as { pending_avatar_url?: string | null }).pending_avatar_url && (
           <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap',background:'var(--light)',border:'1.5px solid var(--border)',borderRadius:14,padding:'12px 16px',marginBottom:16}}>
-            <div style={{fontSize:13,fontWeight:700,color:'var(--navy)',lineHeight:1.5,flex:1,minWidth:200}}>
+            <div style={{fontSize:14,fontWeight:700,color:'var(--navy)',lineHeight:1.5,flex:1,minWidth:200}}>
               📷 Add a profile photo — seekers find it easier to choose someone they can see.
             </div>
-            <button onClick={openEdit} style={{background:'var(--navy)',color:'white',border:'none',borderRadius:50,minHeight:44,padding:'0 18px',fontFamily:"Karla,sans-serif",fontWeight:800,fontSize:13,cursor:'pointer'}}>
+            <button onClick={openEdit} style={{background:'var(--navy)',color:'white',border:'none',borderRadius:50,minHeight:44,padding:'0 18px',fontFamily:"Karla,sans-serif",fontWeight:800,fontSize:14,cursor:'pointer'}}>
               Add photo →
             </button>
           </div>
@@ -1418,10 +1418,10 @@ export default function DashboardPage() {
             <div role="region" aria-label="Pricing update" style={{marginBottom:20,background:'linear-gradient(135deg,#FFF6E8,#FFF8EC)',border:'1.5px solid var(--border)',borderRadius:18,padding:'18px 20px',position:'relative'}}>
               <button onClick={dismiss} aria-label="Dismiss"
                 style={{position:'absolute',top:12,right:12,background:'transparent',border:'none',color:'var(--gray)',fontSize:20,fontWeight:900,cursor:'pointer',lineHeight:1,padding:4}}>×</button>
-              <div style={{fontSize:16,fontWeight:900,color:'var(--navy)',marginBottom:12,paddingRight:24}}>
+              <div style={{fontSize:17,fontWeight:900,color:'var(--navy)',marginBottom:12,paddingRight:24}}>
                 📣 {VOICE_PRICING_ENABLED ? 'Two updates' : 'An update'} to how you earn on How Was Your Day
               </div>
-              <div style={{fontSize:13,color:'#24395C',lineHeight:1.65,fontWeight:500,display:'grid',gap:10}}>
+              <div style={{fontSize:14,color:'#24395C',lineHeight:1.65,fontWeight:500,display:'grid',gap:10}}>
                 {VOICE_PRICING_ENABLED && <div>
                   <strong style={{color:'var(--navy)'}}>📞 Voice calls now earn you more.</strong> Seekers can now pick text chat
                   or a voice call, and voice is always priced {formatRate(VOICE_RATE_PREMIUM)} above your text rate — automatically.
@@ -1442,11 +1442,11 @@ export default function DashboardPage() {
               </div>
               <div style={{display:'flex',gap:10,marginTop:14,flexWrap:'wrap'}}>
                 <button onClick={() => { dismiss(); openEdit() }}
-                  style={{background:'var(--navy)',color:'white',border:'none',borderRadius:50,padding:'10px 18px',fontFamily:"Karla,sans-serif",fontWeight:800,fontSize:13,cursor:'pointer'}}>
+                  style={{background:'var(--navy)',color:'white',border:'none',borderRadius:50,padding:'10px 18px',fontFamily:"Karla,sans-serif",fontWeight:800,fontSize:14,cursor:'pointer'}}>
                   Review my pricing →
                 </button>
                 <button onClick={dismiss}
-                  style={{background:'white',color:'var(--navy)',border:'1.5px solid var(--border)',borderRadius:50,padding:'10px 18px',fontFamily:"Karla,sans-serif",fontWeight:700,fontSize:13,cursor:'pointer'}}>
+                  style={{background:'white',color:'var(--navy)',border:'1.5px solid var(--border)',borderRadius:50,padding:'10px 18px',fontFamily:"Karla,sans-serif",fontWeight:700,fontSize:14,cursor:'pointer'}}>
                   Got it
                 </button>
               </div>
@@ -1485,7 +1485,7 @@ export default function DashboardPage() {
           <div className="progress-bar">
             <div className="progress-fill" style={{ width: `${progressPct}%` }} />
           </div>
-          <div style={{ fontSize: 12, color: 'var(--gray)', fontWeight: 600, marginTop: 6 }}>
+          <div style={{ fontSize: 13, color: 'var(--gray)', fontWeight: 600, marginTop: 6 }}>
             {totalSessions} / {nextTierAt} sessions to unlock higher rate
           </div>
         </div>
@@ -1494,11 +1494,11 @@ export default function DashboardPage() {
         {profile.account_holder_name === null && (
           <div style={{ background: '#FFF8EC', border: '1.5px solid #FFD9A0', borderRadius: 14, padding: '14px 16px', marginBottom: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
             <div>
-              <div style={{ fontSize: 14, fontWeight: 800, color: '#7A5C00' }}>⚠️ Add your account holder name</div>
-              <div style={{ fontSize: 12, color: '#7A5C00', marginTop: 2 }}>Your bank account holder name is missing. We need this to verify payouts match your bank records before processing.</div>
+              <div style={{ fontSize: 15, fontWeight: 800, color: '#7A5C00' }}>⚠️ Add your account holder name</div>
+              <div style={{ fontSize: 13, color: '#7A5C00', marginTop: 2 }}>Your bank account holder name is missing. We need this to verify payouts match your bank records before processing.</div>
             </div>
             <button
-              style={{ background: '#E65A22', color: 'white', border: 'none', borderRadius: 10, padding: '8px 16px', fontFamily: 'inherit', fontWeight: 800, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap' }}
+              style={{ background: '#E65A22', color: 'white', border: 'none', borderRadius: 10, padding: '8px 16px', fontFamily: 'inherit', fontWeight: 800, fontSize: 14, cursor: 'pointer', whiteSpace: 'nowrap' }}
               onClick={async () => {
                 const n = window.prompt('Enter the name exactly as it appears on your bank account:')
                 if (!n?.trim()) return
@@ -1524,7 +1524,7 @@ export default function DashboardPage() {
             </button>
           </div>
           <p className="payout-note">Transfers to your registered bank account within 3 business days.</p>
-          <a href="/history" style={{display:'block',textAlign:'center',marginTop:10,fontSize:13,fontWeight:700,color:'var(--teal)',textDecoration:'none'}}>
+          <a href="/history" style={{display:'block',textAlign:'center',marginTop:10,fontSize:14,fontWeight:700,color:'var(--teal)',textDecoration:'none'}}>
             View full session history →
           </a>
         </div>
@@ -1565,14 +1565,14 @@ export default function DashboardPage() {
               <div style={{ background: 'white', borderRadius: 20, padding: '28px 24px', maxWidth: 380, width: '100%', textAlign: 'center' }}>
                 <div style={{ fontSize: 36, marginBottom: 12 }}>⚠️</div>
                 <h3 style={{ fontSize: 18, fontWeight: 800, color: '#B71C1C', marginBottom: 8 }}>Delete your account?</h3>
-                <p style={{ fontSize: 13, color: '#4A5A73', fontWeight: 600, lineHeight: 1.6, marginBottom: 16 }}>
+                <p style={{ fontSize: 14, color: '#4A5A73', fontWeight: 600, lineHeight: 1.6, marginBottom: 16 }}>
                   This is permanent and cannot be undone. Your name, phone number, bank details, profile, and all personal data will be permanently erased. Your listener profile will be removed from How Was Your Day.
                 </p>
-                <p style={{ fontSize: 13, fontWeight: 700, color: '#172B4D', marginBottom: 10 }}>
+                <p style={{ fontSize: 14, fontWeight: 700, color: '#172B4D', marginBottom: 10 }}>
                   Type <strong>DELETE</strong> to confirm
                 </p>
                 <input
-                  style={{ width: '100%', padding: '10px 14px', border: '2px solid #EEDFCB', borderRadius: 10, fontSize: 16, fontWeight: 700, textAlign: 'center', fontFamily: 'Karla, sans-serif', letterSpacing: 2 }}
+                  style={{ width: '100%', padding: '10px 14px', border: '2px solid #EEDFCB', borderRadius: 10, fontSize: 17, fontWeight: 700, textAlign: 'center', fontFamily: 'Karla, sans-serif', letterSpacing: 2 }}
                   value={deleteInput}
                   onChange={e => setDeleteInput(e.target.value.toUpperCase())}
                   placeholder="DELETE"
@@ -1580,14 +1580,14 @@ export default function DashboardPage() {
                 />
                 <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
                   <button
-                    style={{ flex: 1, padding: '12px 0', background: deleteInput === 'DELETE' ? '#B71C1C' : '#ccc', color: 'white', border: 'none', borderRadius: 12, fontSize: 14, fontWeight: 800, cursor: deleteInput === 'DELETE' ? 'pointer' : 'not-allowed', fontFamily: 'Karla, sans-serif' }}
+                    style={{ flex: 1, padding: '12px 0', background: deleteInput === 'DELETE' ? '#B71C1C' : '#ccc', color: 'white', border: 'none', borderRadius: 12, fontSize: 15, fontWeight: 800, cursor: deleteInput === 'DELETE' ? 'pointer' : 'not-allowed', fontFamily: 'Karla, sans-serif' }}
                     onClick={deleteAccount}
                     disabled={deactivating || deleteInput !== 'DELETE'}
                   >
                     {deactivating ? 'Deleting...' : 'Permanently delete'}
                   </button>
                   <button
-                    style={{ flex: 1, padding: '12px 0', background: 'white', color: '#172B4D', border: '2px solid #EEDFCB', borderRadius: 12, fontSize: 14, fontWeight: 800, cursor: 'pointer', fontFamily: 'Karla, sans-serif' }}
+                    style={{ flex: 1, padding: '12px 0', background: 'white', color: '#172B4D', border: '2px solid #EEDFCB', borderRadius: 12, fontSize: 15, fontWeight: 800, cursor: 'pointer', fontFamily: 'Karla, sans-serif' }}
                     onClick={() => setShowDeactivateConfirm(false)}
                   >
                     Cancel
@@ -1609,11 +1609,11 @@ export default function DashboardPage() {
                     <div className="session-user" style={{ color: '#B71C1C' }}>⏰ Missed request</div>
                     <div className="session-meta">{s.duration_mins} min · {s.session_type} · {fmtDate(s.created_at)}</div>
                   </div>
-                  <div style={{ fontSize: 12, color: '#B71C1C', fontWeight: 700 }}>No response</div>
+                  <div style={{ fontSize: 13, color: '#B71C1C', fontWeight: 700 }}>No response</div>
                 </div>
               ))}
             </div>
-            <div style={{ fontSize: 12, color: 'var(--gray)', fontWeight: 600, marginTop: -14, marginBottom: 24 }}>
+            <div style={{ fontSize: 13, color: 'var(--gray)', fontWeight: 600, marginTop: -14, marginBottom: 24 }}>
               💡 Stay online and respond within 3 minutes so you don&apos;t miss seekers who want to talk.
             </div>
           </>
@@ -1626,10 +1626,10 @@ export default function DashboardPage() {
             style={{ width:'100%', background:'#F3E8FF', border:'1.5px solid #D8B4FE', borderRadius:18, padding:'16px 20px', marginBottom:16, display:'flex', alignItems:'center', justifyContent:'space-between', cursor:'pointer', textAlign:'left' }}
           >
             <div>
-              <div style={{ fontSize:15, fontWeight:800, color:'#6B21A8' }}>
+              <div style={{ fontSize:16, fontWeight:800, color:'#6B21A8' }}>
                 ✉️ {unreadMsgCount} unread message{unreadMsgCount > 1 ? 's' : ''}
               </div>
-              <div style={{ fontSize:13, color:'#7C3AED', fontWeight:600, marginTop:2 }}>
+              <div style={{ fontSize:14, color:'#7C3AED', fontWeight:600, marginTop:2 }}>
                 Seekers left you a message while you were offline
               </div>
             </div>
@@ -1643,8 +1643,8 @@ export default function DashboardPage() {
           style={{ width:'100%', background:'white', border:'1.5px solid var(--border)', borderRadius:18, padding:'16px 20px', marginBottom:12, display:'flex', alignItems:'center', justifyContent:'space-between', cursor:'pointer', textAlign:'left' }}
         >
           <div>
-            <div style={{ fontSize:16, fontWeight:800, color:'var(--navy)' }}>My Chats</div>
-            <div style={{ fontSize:13, color:'var(--gray)', fontWeight:600, marginTop:2 }}>View all conversations and session history</div>
+            <div style={{ fontSize:17, fontWeight:800, color:'var(--navy)' }}>My Chats</div>
+            <div style={{ fontSize:14, color:'var(--gray)', fontWeight:600, marginTop:2 }}>View all conversations and session history</div>
           </div>
           <span style={{ fontSize:20 }}>💬</span>
         </button>
@@ -1663,10 +1663,10 @@ export default function DashboardPage() {
                   style={{ position:'absolute', top:10, right:12, background:'none', border:'none', fontSize:18, color:'#4A5A73', cursor:'pointer', lineHeight:1 }}
                   aria-label="Dismiss"
                 >✕</button>
-                <div style={{ fontSize:15, fontWeight:800, color:'#172B4D', marginBottom:4 }}>
+                <div style={{ fontSize:16, fontWeight:800, color:'#172B4D', marginBottom:4 }}>
                   🛋️ New: Listener Lounge is here!
                 </div>
-                <div style={{ fontSize:13, color:'#24395C', fontWeight:600, lineHeight:1.6, marginBottom:10 }}>
+                <div style={{ fontSize:14, color:'#24395C', fontWeight:600, lineHeight:1.6, marginBottom:10 }}>
                   A private space just for listeners — ask questions, share experiences, and support each other. No seeker details, just real talk between peers.
                 </div>
                 <button
@@ -1679,7 +1679,7 @@ export default function DashboardPage() {
                     } catch (_) {}
                     router.push('/listener-lounge')
                   }}
-                  style={{ background:'#C2471A', color:'white', border:'none', borderRadius:50, padding:'9px 20px', fontFamily:'Karla,sans-serif', fontWeight:800, fontSize:13, cursor:'pointer' }}
+                  style={{ background:'#C2471A', color:'white', border:'none', borderRadius:50, padding:'9px 20px', fontFamily:'Karla,sans-serif', fontWeight:800, fontSize:14, cursor:'pointer' }}
                 >
                   Open Listener Lounge →
                 </button>
@@ -1696,13 +1696,13 @@ export default function DashboardPage() {
               style={{ width:'100%', background:'linear-gradient(135deg,#FFF6E8,#FFF6E8)', border:`1.5px solid ${loungeHasNew ? '#C2471A' : 'var(--border)'}`, borderRadius:18, padding:'16px 20px', marginBottom:20, display:'flex', alignItems:'center', justifyContent:'space-between', cursor:'pointer', textAlign:'left', position:'relative' }}
             >
               <div>
-                <div style={{ fontSize:16, fontWeight:800, color:'var(--navy)', display:'flex', alignItems:'center', gap:8 }}>
+                <div style={{ fontSize:17, fontWeight:800, color:'var(--navy)', display:'flex', alignItems:'center', gap:8 }}>
                   Listener Lounge
                   {loungeHasNew && (
                     <span style={{ display:'inline-block', width:9, height:9, borderRadius:'50%', background:'#FF5252', flexShrink:0 }} />
                   )}
                 </div>
-                <div style={{ fontSize:13, color: loungeHasNew ? '#C2471A' : 'var(--gray)', fontWeight:600, marginTop:2 }}>
+                <div style={{ fontSize:14, color: loungeHasNew ? '#C2471A' : 'var(--gray)', fontWeight:600, marginTop:2 }}>
                   {loungeHasNew ? 'New messages from fellow listeners' : 'Chat with other listeners · Ask questions · Share knowledge'}
                 </div>
               </div>
@@ -1744,13 +1744,13 @@ export default function DashboardPage() {
         )}
 
         {sessions.length === 0 && (
-          <div style={{ textAlign: 'center', padding: '32px 0', color: 'var(--gray)', fontSize: 14, fontWeight: 600 }}>
+          <div style={{ textAlign: 'center', padding: '32px 0', color: 'var(--gray)', fontSize: 15, fontWeight: 600 }}>
             No sessions yet — go available to start receiving requests.
           </div>
         )}
 
         {sessions.length === 0 && SHOW_LISTENER_GROWTH_NOTICE && (
-          <div style={{marginTop:8,background:'rgba(230,90,34,0.08)',border:'1.5px solid rgba(230,90,34,0.25)',borderRadius:12,padding:'12px 14px',fontSize:13,color:'#7A5200',lineHeight:1.6,fontWeight:500}}>
+          <div style={{marginTop:8,background:'rgba(230,90,34,0.08)',border:'1.5px solid rgba(230,90,34,0.25)',borderRadius:12,padding:'12px 14px',fontSize:14,color:'#7A5200',lineHeight:1.6,fontWeight:500}}>
             <strong style={{fontWeight:800}}>A heads up:</strong> How Was Your Day is a growing platform with a smaller user base right now. Your first session request might take a few days — session volume depends on how many seekers are active when you&apos;re online. Keep your availability on and we&apos;ll notify you the moment someone books.
           </div>
         )}

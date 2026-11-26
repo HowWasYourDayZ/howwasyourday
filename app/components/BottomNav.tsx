@@ -43,7 +43,7 @@ export default function BottomNav() {
         .nav-tab{
           flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
           padding:10px 0 8px;cursor:pointer;border:none;background:transparent;
-          font-family:Karla,sans-serif;font-weight:600;font-size:11px;
+          font-family:Karla,sans-serif;font-weight:600;font-size:12px;
           color:#4A5A73;transition:color .15s;gap:3px;
         }
         .nav-tab.active{color:#172B4D;}

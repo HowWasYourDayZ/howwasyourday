@@ -32,7 +32,7 @@ export default function FloatingCTA() {
         color: 'white',
         fontFamily: "Karla, sans-serif",
         fontWeight: 800,
-        fontSize: 14,
+        fontSize: 15,
         padding: '13px 22px',
         borderRadius: 50,
         boxShadow: '0 4px 20px rgba(230,90,34,0.45)',

@@ -62,61 +62,61 @@ const S = `
   .lounge-back{background:none;border:none;color:white;font-size:22px;cursor:pointer;padding:6px;line-height:1;border-radius:8px;}
   .lounge-back:hover{background:rgba(255,255,255,0.1);}
   .lounge-title{flex:1;}
-  .lounge-title h1{font-size:17px;font-weight:800;line-height:1.2;}
-  .lounge-title p{font-size:12px;color:rgba(251,224,204,0.80);font-weight:600;margin-top:2px;}
-  .lounge-status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:rgba(251,224,204,0.90);}
+  .lounge-title h1{font-size:18px;font-weight:800;line-height:1.2;}
+  .lounge-title p{font-size:13px;color:rgba(251,224,204,0.80);font-weight:600;margin-top:2px;}
+  .lounge-status{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:rgba(251,224,204,0.90);}
   .dot{width:8px;height:8px;border-radius:50%;background:#4CAF50;flex-shrink:0;}
   .dot.off{background:#8F9BB0;}
   .search-bar{flex-shrink:0;padding:10px 16px;background:var(--light);border-bottom:1.5px solid var(--border);display:flex;gap:8px;align-items:center;}
-  .search-input{flex:1;border:1.5px solid var(--border);border-radius:50px;padding:8px 14px;font-family:Karla,sans-serif;font-size:14px;font-weight:600;color:var(--navy);outline:none;background:white;}
+  .search-input{flex:1;border:1.5px solid var(--border);border-radius:50px;padding:8px 14px;font-family:Karla,sans-serif;font-size:15px;font-weight:600;color:var(--navy);outline:none;background:white;}
   .search-input:focus{border-color:var(--teal);}
   .search-clear{background:none;border:none;color:var(--gray);font-size:18px;cursor:pointer;padding:4px;line-height:1;}
   .lounge-rules{flex-shrink:0;background:#FFF8E1;border-bottom:1.5px solid #FFE082;padding:10px 16px;}
-  .lounge-rules p{font-size:12px;color:#5D4037;font-weight:600;line-height:1.6;}
+  .lounge-rules p{font-size:13px;color:#5D4037;font-weight:600;line-height:1.6;}
   .msgs{flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:4px;}
   .msgs::-webkit-scrollbar{width:4px;}
   .msgs::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
-  .day-divider{text-align:center;font-size:11px;font-weight:700;color:var(--gray);padding:10px 0 6px;letter-spacing:0.04em;text-transform:uppercase;}
+  .day-divider{text-align:center;font-size:12px;font-weight:700;color:var(--gray);padding:10px 0 6px;letter-spacing:0.04em;text-transform:uppercase;}
   .msg-wrap{display:flex;flex-direction:column;max-width:75%;margin-bottom:2px;position:relative;}
   .msg-wrap.me{align-self:flex-end;align-items:flex-end;}
   .msg-wrap.them{align-self:flex-start;align-items:flex-start;}
   .msg-wrap:hover .msg-actions{opacity:1;}
   .msg-actions{opacity:0;transition:opacity 0.15s;display:flex;gap:4px;margin-bottom:3px;}
-  .msg-action-btn{background:none;border:1.5px solid var(--border);border-radius:50px;padding:3px 8px;font-size:11px;font-weight:700;color:var(--gray);cursor:pointer;background:white;}
+  .msg-action-btn{background:none;border:1.5px solid var(--border);border-radius:50px;padding:3px 8px;font-size:12px;font-weight:700;color:var(--gray);cursor:pointer;background:white;}
   .msg-action-btn:hover{border-color:var(--teal);color:var(--teal);}
   .msg-action-btn.del:hover{border-color:#C62828;color:#C62828;}
-  .sender-name{font-size:11px;font-weight:800;color:var(--teal);margin-bottom:3px;padding-left:4px;}
-  .bubble{padding:10px 14px;line-height:1.55;font-size:14.5px;font-weight:500;word-break:break-word;}
+  .sender-name{font-size:12px;font-weight:800;color:var(--teal);margin-bottom:3px;padding-left:4px;}
+  .bubble{padding:10px 14px;line-height:1.55;font-size:15.5px;font-weight:500;word-break:break-word;}
   .bubble.me{background:var(--teal);color:white;border-radius:18px 18px 4px 18px;}
   .bubble.them{background:var(--light);color:var(--navy);border-radius:18px 18px 18px 4px;border:1.5px solid var(--border);}
-  .bubble.deleted{background:#F5F5F5;border:1.5px solid #E0E0E0;border-radius:12px;color:#9E9E9E;font-style:italic;font-size:13px;}
+  .bubble.deleted{background:#F5F5F5;border:1.5px solid #E0E0E0;border-radius:12px;color:#9E9E9E;font-style:italic;font-size:14px;}
   .bubble.temp{opacity:0.65;}
   .bubble-footer{display:flex;align-items:center;gap:4px;margin-top:4px;justify-content:flex-end;}
-  .bubble-time{font-size:10.5px;font-weight:600;opacity:0.75;}
+  .bubble-time{font-size:11.5px;font-weight:600;opacity:0.75;}
   .bubble.me .bubble-time{color:rgba(255,255,255,0.85);}
   .bubble.them .bubble-time{color:var(--gray);}
-  .load-more-btn{align-self:center;background:none;border:1.5px solid var(--border);border-radius:50px;padding:8px 18px;font-family:Karla,sans-serif;font-size:13px;font-weight:700;color:var(--teal);cursor:pointer;margin-bottom:8px;}
+  .load-more-btn{align-self:center;background:none;border:1.5px solid var(--border);border-radius:50px;padding:8px 18px;font-family:Karla,sans-serif;font-size:14px;font-weight:700;color:var(--teal);cursor:pointer;margin-bottom:8px;}
   .load-more-btn:hover{background:var(--light);}
-  .search-result-tag{align-self:center;background:#FFF3CD;border:1.5px solid #FFD54F;border-radius:50px;padding:6px 16px;font-size:12px;font-weight:700;color:#7B4F00;margin-bottom:8px;}
-  .empty{align-self:center;text-align:center;color:var(--gray);font-size:14px;font-weight:600;padding:40px 20px;line-height:1.8;}
+  .search-result-tag{align-self:center;background:#FFF3CD;border:1.5px solid #FFD54F;border-radius:50px;padding:6px 16px;font-size:13px;font-weight:700;color:#7B4F00;margin-bottom:8px;}
+  .empty{align-self:center;text-align:center;color:var(--gray);font-size:15px;font-weight:600;padding:40px 20px;line-height:1.8;}
   .input-bar{flex-shrink:0;background:white;border-top:1.5px solid var(--border);padding:10px 12px;display:flex;align-items:flex-end;gap:8px;}
-  .msg-input{flex:1;border:1.5px solid var(--border);border-radius:18px;padding:10px 14px;font-family:Karla,sans-serif;font-size:14px;font-weight:600;color:var(--navy);outline:none;resize:none;min-height:42px;max-height:120px;line-height:1.5;background:var(--light);}
+  .msg-input{flex:1;border:1.5px solid var(--border);border-radius:18px;padding:10px 14px;font-family:Karla,sans-serif;font-size:15px;font-weight:600;color:var(--navy);outline:none;resize:none;min-height:42px;max-height:120px;line-height:1.5;background:var(--light);}
   .msg-input:focus{border-color:var(--teal);background:white;}
   .send-btn{flex-shrink:0;width:42px;height:42px;background:var(--teal);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(194,71,26,0.30);}
   .send-btn:disabled{background:#8F9BB0;box-shadow:none;cursor:not-allowed;}
   .send-icon{width:18px;height:18px;fill:white;}
-  .lounge-loading{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--gray);}
+  .lounge-loading{flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--gray);}
   /* Report modal */
   .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;}
   .modal{background:white;border-radius:20px;padding:24px;width:100%;max-width:400px;}
-  .modal h2{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:4px;}
-  .modal p{font-size:13px;color:var(--gray);font-weight:600;margin-bottom:16px;line-height:1.5;}
+  .modal h2{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:4px;}
+  .modal p{font-size:14px;color:var(--gray);font-weight:600;margin-bottom:16px;line-height:1.5;}
   .reason-option{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;}
   .reason-option:last-of-type{border-bottom:none;}
   .reason-option input{accent-color:var(--teal);}
-  .reason-label{font-size:14px;font-weight:700;color:var(--navy);}
+  .reason-label{font-size:15px;font-weight:700;color:var(--navy);}
   .modal-actions{display:flex;gap:10px;margin-top:16px;}
-  .modal-btn{flex:1;padding:11px;border-radius:50px;font-family:Karla,sans-serif;font-weight:800;font-size:14px;border:none;cursor:pointer;}
+  .modal-btn{flex:1;padding:11px;border-radius:50px;font-family:Karla,sans-serif;font-weight:800;font-size:15px;border:none;cursor:pointer;}
   .modal-btn.cancel{background:var(--light);color:var(--gray);}
   .modal-btn.submit{background:var(--teal);color:white;}
   .modal-btn:disabled{opacity:0.5;cursor:not-allowed;}
@@ -530,7 +530,7 @@ export default function ListenerLoungePage() {
         />
         {searchQ
           ? <button className="search-clear" onClick={() => { setSearchQ(''); runSearch('') }}>✕</button>
-          : <button className="search-clear" onClick={() => runSearch(searchQ)} style={{ fontSize:16,color:'var(--teal)' }}>⌕</button>
+          : <button className="search-clear" onClick={() => runSearch(searchQ)} style={{ fontSize:17,color:'var(--teal)' }}>⌕</button>
         }
       </div>
 
@@ -606,7 +606,7 @@ export default function ListenerLoungePage() {
                     {!isDeleted && (
                       <div className="bubble-footer">
                         <span className="bubble-time">{fmtTime(msg.created_at)}</span>
-                        {isMe && <span style={{ fontSize:11,opacity:0.7 }}>{msg.temp ? '✓' : '✓✓'}</span>}
+                        {isMe && <span style={{ fontSize:12,opacity:0.7 }}>{msg.temp ? '✓' : '✓✓'}</span>}
                       </div>
                     )}
                   </div>
@@ -620,7 +620,7 @@ export default function ListenerLoungePage() {
 
       {/* Inline send error toast */}
       {sendError && (
-        <div style={{ background:'#FFEBEE', borderTop:'1.5px solid #EF9A9A', padding:'8px 16px', fontSize:13, fontWeight:700, color:'#C62828', flexShrink:0 }}>
+        <div style={{ background:'#FFEBEE', borderTop:'1.5px solid #EF9A9A', padding:'8px 16px', fontSize:14, fontWeight:700, color:'#C62828', flexShrink:0 }}>
           {sendError}
         </div>
       )}
@@ -652,7 +652,7 @@ export default function ListenerLoungePage() {
         <div className="input-bar" style={{ justifyContent:'center' }}>
           <button
             onClick={() => { setSearchQ(''); runSearch('') }}
-            style={{ background:'var(--teal)',color:'white',border:'none',borderRadius:50,padding:'10px 24px',fontFamily:'Karla,sans-serif',fontWeight:800,fontSize:14,cursor:'pointer' }}
+            style={{ background:'var(--teal)',color:'white',border:'none',borderRadius:50,padding:'10px 24px',fontFamily:'Karla,sans-serif',fontWeight:800,fontSize:15,cursor:'pointer' }}
           >← Back to chat</button>
         </div>
       )}

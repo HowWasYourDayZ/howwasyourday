@@ -11,10 +11,10 @@ const S = `
   .logo{height:72px;margin-bottom:24px;opacity:0.7;}
   h1{font-size:80px;font-weight:900;color:#172B4D;line-height:1;margin-bottom:8px;}
   h2{font-size:22px;font-weight:800;color:#172B4D;margin-bottom:12px;}
-  p{font-size:15px;color:#4A5A73;font-weight:500;line-height:1.6;margin-bottom:32px;}
+  p{font-size:16px;color:#4A5A73;font-weight:500;line-height:1.6;margin-bottom:32px;}
   .btns{display:flex;flex-direction:column;gap:10px;max-width:260px;margin:0 auto;}
-  .btn-primary{background:#E65A22;color:white;font-family:Karla,sans-serif;font-weight:800;font-size:16px;padding:15px 28px;border-radius:50px;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(230,90,34,0.3);}
-  .btn-outline{background:transparent;color:#C2471A;font-family:Karla,sans-serif;font-weight:700;font-size:15px;padding:13px 28px;border-radius:50px;border:2px solid #C2471A;cursor:pointer;}
+  .btn-primary{background:#E65A22;color:white;font-family:Karla,sans-serif;font-weight:800;font-size:17px;padding:15px 28px;border-radius:50px;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(230,90,34,0.3);}
+  .btn-outline{background:transparent;color:#C2471A;font-family:Karla,sans-serif;font-weight:700;font-size:16px;padding:13px 28px;border-radius:50px;border:2px solid #C2471A;cursor:pointer;}
 `
 
 export default function NotFound() {

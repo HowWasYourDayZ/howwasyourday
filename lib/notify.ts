@@ -60,7 +60,7 @@ export async function notifySessionComplete(opts: {
           <p style="color:#4A5A73;">You just had a ${esc(durationMins)}-min ${esc(sessionType)} session with <strong>${esc(listenerName)}</strong>.</p>
           <p style="color:#4A5A73;">We hope it helped. You can rate your session and book again anytime.</p>
           <a href="https://howwasyourday.live/sessions" style="display:inline-block;background:#E65A22;color:white;padding:12px 28px;border-radius:50px;font-weight:700;text-decoration:none;margin-top:16px;">View my sessions →</a>
-          <p style="font-size:12px;color:#66768F;margin-top:24px;">In crisis? text SHOUT to 85258 (free, 24/7).</p>
+          <p style="font-size:13px;color:#66768F;margin-top:24px;">In crisis? text SHOUT to 85258 (free, 24/7).</p>
         </div>
       `,
     })
@@ -158,7 +158,7 @@ export async function sendScheduledSessionEmail(opts: {
         <p style="color:#4A5A73;">${esc(opts.durationMins)}-minute ${esc(opts.sessionType)} session on <strong>${esc(opts.when)}</strong> (UK time).</p>
         <p style="color:#4A5A73;">The session page opens 5 minutes before the start. If you can't make it, cancel from your sessions page at least 2 hours before for a full refund.</p>
         <a href="${esc(opts.url)}" style="display:inline-block;background:#E65A22;color:white;padding:12px 28px;border-radius:50px;font-weight:700;text-decoration:none;margin-top:16px;">Open session →</a>
-        <p style="font-size:12px;color:#66768F;margin-top:24px;">In crisis? Call Samaritans on 116 123 or text SHOUT to 85258 (free, 24/7). In an emergency call 999.</p>
+        <p style="font-size:13px;color:#66768F;margin-top:24px;">In crisis? Call Samaritans on 116 123 or text SHOUT to 85258 (free, 24/7). In an emergency call 999.</p>
       </div>
     `,
     ...(opts.ics ? { attachments: [{ filename: 'how-was-your-day-session.ics', content: Buffer.from(opts.ics).toString('base64') }] } : {}),

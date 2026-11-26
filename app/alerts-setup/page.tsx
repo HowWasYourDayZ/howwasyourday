@@ -112,27 +112,27 @@ export default function AlertsSetupPage() {
       <style dangerouslySetInnerHTML={{ __html: `
         .as-wrap{max-width:560px;margin:0 auto;padding:20px 16px 120px;font-family:Karla,system-ui,sans-serif;color:#172B4D;}
         .as-wrap h1{font-size:22px;font-weight:900;color:#172B4D;margin:8px 0 6px;}
-        .as-lead{font-size:14px;color:#4A5A73;line-height:1.55;margin-bottom:18px;}
+        .as-lead{font-size:15px;color:#4A5A73;line-height:1.55;margin-bottom:18px;}
         .as-step{background:#fff;border:1.5px solid #EEDFCB;border-radius:14px;padding:14px;margin-bottom:12px;}
         .as-step.ok{border-color:#B7EBC6;background:#F6FFF8;}
         .as-step.fail{border-color:#F5C2C0;background:#FFF8F7;}
-        .as-head{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:15px;color:#172B4D;}
-        .as-icon{flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;background:#FFF6E8;}
+        .as-head{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:16px;color:#172B4D;}
+        .as-icon{flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;background:#FFF6E8;}
         .ok .as-icon{background:#C6F0D2;} .fail .as-icon{background:#FAD4D2;}
-        .as-body{font-size:13.5px;line-height:1.6;margin:8px 0 0 36px;}
+        .as-body{font-size:14.5px;line-height:1.6;margin:8px 0 0 36px;}
         .as-body ol{margin:6px 0 0 18px;padding:0;} .as-body li{margin-bottom:6px;}
         .as-body b{color:#172B4D;}
-        .as-btn{display:inline-block;margin-top:10px;background:#C2471A;color:#fff;border:none;border-radius:50px;padding:9px 18px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;text-decoration:none;}
+        .as-btn{display:inline-block;margin-top:10px;background:#C2471A;color:#fff;border:none;border-radius:50px;padding:9px 18px;font-weight:800;font-size:14.5px;cursor:pointer;font-family:inherit;text-decoration:none;}
         .as-btn.ghost{background:#fff;color:#C2471A;border:1.5px solid #C2471A;margin-left:6px;}
         .as-btn:disabled{opacity:.6;cursor:default;}
-        .as-err{font-size:11.5px;color:#5A6B85;margin-top:6px;word-break:break-word;}
+        .as-err{font-size:12.5px;color:#5A6B85;margin-top:6px;word-break:break-word;}
         .as-done{background:#E6F6EC;border-radius:14px;padding:14px;font-weight:800;color:#22543D;margin-top:6px;}
         .as-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 16px;}
-        .as-tab{font-size:12px;font-weight:700;border:1.5px solid #EEDFCB;background:#fff;border-radius:50px;padding:4px 12px;cursor:pointer;font-family:inherit;color:#4A5A73;}
+        .as-tab{font-size:13px;font-weight:700;border:1.5px solid #EEDFCB;background:#fff;border-radius:50px;padding:4px 12px;cursor:pointer;font-family:inherit;color:#4A5A73;}
         .as-tab.on{border-color:#C2471A;color:#C2471A;background:#FFF6E8;}
       ` }} />
       <div className="as-wrap">
-        <Link href="/dashboard" style={{ fontSize: 13, color: '#C2471A', fontWeight: 700, textDecoration: 'none' }}>← Back to dashboard</Link>
+        <Link href="/dashboard" style={{ fontSize: 14, color: '#C2471A', fontWeight: 700, textDecoration: 'none' }}>← Back to dashboard</Link>
         <h1>🔔 Turn on How Was Your Day alerts</h1>
         <p className="as-lead">
           Alerts make your phone ring when a seeker requests a session, even when you&apos;re using other apps.
@@ -218,7 +218,7 @@ device === 'desktop'
               {test === 'shown' && sawIt === false && <HiddenSteps device={device} />}
               {test === 'refused' && <>The alert reached this device but wasn&apos;t allowed to show.<BlockedSteps device={device} /></>}
               {test === 'none' && <NotArrivingSteps device={device} />}
-              {test === 'error' && <div className="as-err" style={{ fontSize: 13, color: '#9B2C2C' }}>{testError}</div>}
+              {test === 'error' && <div className="as-err" style={{ fontSize: 14, color: '#9B2C2C' }}>{testError}</div>}
               {!(test === 'shown' && sawIt === null) && (
                 <div><button className="as-btn" disabled={testing} onClick={sendTest}>{testing ? 'Checking…' : test === null ? 'Send a test alert' : 'Send another test'}</button></div>
               )}
@@ -233,7 +233,7 @@ device === 'desktop'
           </div>
         )}
 
-        <p className="as-lead" style={{ marginTop: 18, fontSize: 12.5 }}>
+        <p className="as-lead" style={{ marginTop: 18, fontSize: 13.5 }}>
           Still stuck? Take a screenshot of this page and send it to How Was Your Day support from the <Link href="/contact" style={{ color: '#C2471A', fontWeight: 700 }}>contact page</Link>.
         </p>
       </div>

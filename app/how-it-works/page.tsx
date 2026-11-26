@@ -62,24 +62,24 @@ const S = `
   nav{padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:0 auto;}
   .page{max-width:720px;margin:0 auto;padding:16px 20px 110px;}
   h1{font-size:clamp(26px,5vw,38px);font-weight:900;line-height:1.2;margin-bottom:14px;}
-  .lead{font-size:16px;color:var(--gray);line-height:1.75;margin-bottom:24px;}
+  .lead{font-size:17px;color:var(--gray);line-height:1.75;margin-bottom:24px;}
   .sec{background:white;border:1.5px solid var(--border);border-radius:20px;padding:22px;margin-bottom:16px;}
   .sec h2{font-size:19px;font-weight:900;margin-bottom:10px;}
-  .sec p,.sec li{font-size:14.5px;color:#24395C;line-height:1.72;}
+  .sec p,.sec li{font-size:15.5px;color:#24395C;line-height:1.72;}
   .sec p+p{margin-top:8px;}
   .sec ul{margin:8px 0 0 20px;list-style:disc;}
   .sec li{margin-bottom:5px;}
   .sec a{color:var(--teal);font-weight:800;}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
   @media(max-width:620px){.two{grid-template-columns:1fr;}}
-  .note{background:#FFF8EC;border:1.5px solid #FFD9A0;border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:13.5px;color:#7A5C00;font-weight:600;line-height:1.6;}
-  .crisis{background:#FFF0F0;border:2px solid #FFCDD2;border-radius:16px;padding:16px 18px;margin-bottom:16px;font-size:14px;color:#7A2020;font-weight:600;line-height:1.65;}
+  .note{background:#FFF8EC;border:1.5px solid #FFD9A0;border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:14.5px;color:#7A5C00;font-weight:600;line-height:1.6;}
+  .crisis{background:#FFF0F0;border:2px solid #FFCDD2;border-radius:16px;padding:16px 18px;margin-bottom:16px;font-size:15px;color:#7A2020;font-weight:600;line-height:1.65;}
   .crisis a{color:#C0392B;text-decoration:underline;}
-  .faq h3{font-size:15px;font-weight:800;margin:14px 0 4px;}
+  .faq h3{font-size:16px;font-weight:800;margin:14px 0 4px;}
   .cta{text-align:center;background:var(--navy);border-radius:24px;padding:30px 22px;color:white;margin-top:8px;}
   .cta h2{font-size:21px;font-weight:900;margin-bottom:8px;}
-  .cta p{font-size:14px;opacity:.85;margin-bottom:18px;}
-  .btn{display:inline-block;background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:15px;padding:13px 26px;border-radius:50px;border:none;cursor:pointer;margin:4px;}
+  .cta p{font-size:15px;opacity:.85;margin-bottom:18px;}
+  .btn{display:inline-block;background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:16px;padding:13px 26px;border-radius:50px;border:none;cursor:pointer;margin:4px;}
   .btn.alt{background:white;color:var(--navy);}
 `
 
@@ -91,7 +91,7 @@ export default function HowItWorksPage() {
       <style dangerouslySetInnerHTML={{ __html: S }} />
       <nav>
         <a href="/"><img src="/brand/logo.png?v=3" alt="How Was Your Day" style={{ height: 48 }} /></a>
-        <a href="/talk"><button className="btn" style={{ fontSize: 13, padding: '8px 18px', margin: 0 }}>Talk now</button></a>
+        <a href="/talk"><button className="btn" style={{ fontSize: 14, padding: '8px 18px', margin: 0 }}>Talk now</button></a>
       </nav>
       <main className="page">
         <h1>How the app works</h1>

@@ -85,25 +85,25 @@ const S = `
   a{text-decoration:none;color:inherit;}
   .nav{padding:0 28px;height:72px;display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto;}
   .nav-logo{height:56px;width:auto;}
-  .btn-nav{background:var(--teal);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:14px;padding:10px 22px;border-radius:50px;border:none;cursor:pointer;}
+  .btn-nav{background:var(--teal);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:15px;padding:10px 22px;border-radius:50px;border:none;cursor:pointer;}
   .page{max-width:760px;margin:0 auto;padding:16px 24px 100px;}
-  .breadcrumb{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--gray);margin-bottom:32px;flex-wrap:wrap;}
+  .breadcrumb{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--gray);margin-bottom:32px;flex-wrap:wrap;}
   .breadcrumb span{color:var(--border);}
   h1{font-size:clamp(26px,5.5vw,40px);font-weight:900;color:var(--navy);line-height:1.18;margin-bottom:16px;}
   h1 em{color:var(--teal);font-style:normal;}
-  .lead{font-size:17px;color:var(--gray);line-height:1.78;font-weight:500;max-width:620px;margin-bottom:36px;}
+  .lead{font-size:18px;color:var(--gray);line-height:1.78;font-weight:500;max-width:620px;margin-bottom:36px;}
   .answer-box{background:var(--light);border-left:4px solid var(--teal);border-radius:0 16px 16px 0;padding:24px 28px;margin-bottom:40px;}
-  .answer-box p{font-size:16px;line-height:1.8;font-weight:600;color:var(--navy);}
+  .answer-box p{font-size:17px;line-height:1.8;font-weight:600;color:var(--navy);}
   .section{margin-bottom:48px;}
   h2{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:20px;}
   .faq-item{border-bottom:1.5px solid var(--border);padding:20px 0;}
   .faq-item:last-child{border-bottom:none;}
-  .faq-q{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:8px;}
-  .faq-a{font-size:15px;color:var(--gray);line-height:1.75;font-weight:500;}
+  .faq-q{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;}
+  .faq-a{font-size:16px;color:var(--gray);line-height:1.75;font-weight:500;}
   .cta-card{background:var(--navy);border-radius:24px;padding:40px 32px;text-align:center;margin-bottom:24px;}
   .cta-card h2{font-size:22px;font-weight:900;color:white;margin-bottom:12px;}
-  .cta-card p{font-size:15px;color:rgba(251,224,204,0.85);font-weight:500;margin-bottom:28px;line-height:1.7;}
-  .btn-cta{display:inline-block;background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:15px;padding:14px 28px;border-radius:50px;box-shadow:0 4px 20px rgba(230,90,34,0.35);}
+  .cta-card p{font-size:16px;color:rgba(251,224,204,0.85);font-weight:500;margin-bottom:28px;line-height:1.7;}
+  .btn-cta{display:inline-block;background:var(--orange);color:white;font-family:Karla,sans-serif;font-weight:800;font-size:16px;padding:14px 28px;border-radius:50px;box-shadow:0 4px 20px rgba(230,90,34,0.35);}
 `
 
 export default function HowWasYourDayIsNotAJobPage() {
@@ -132,8 +132,8 @@ export default function HowWasYourDayIsNotAJobPage() {
 
         <div className="section">
           <h2>What How Was Your Day actually is</h2>
-          <p style={{fontSize:16,lineHeight:1.8,color:'var(--gray)',marginBottom:16}}>How Was Your Day connects people who want emotional support with real human peer listeners — by private text or voice, with no appointment needed. The person who needs support is the customer. They browse listener profiles, choose who they want to talk to, and pay per session.</p>
-          <p style={{fontSize:16,lineHeight:1.8,color:'var(--gray)'}}>Every new account gets sessions from 8 minutes. Paid sessions start at £4.20 for 8 minutes. No subscriptions. No lock-in.</p>
+          <p style={{fontSize:17,lineHeight:1.8,color:'var(--gray)',marginBottom:16}}>How Was Your Day connects people who want emotional support with real human peer listeners — by private text or voice, with no appointment needed. The person who needs support is the customer. They browse listener profiles, choose who they want to talk to, and pay per session.</p>
+          <p style={{fontSize:17,lineHeight:1.8,color:'var(--gray)'}}>Every new account gets sessions from 8 minutes. Paid sessions start at £4.20 for 8 minutes. No subscriptions. No lock-in.</p>
         </div>
 
         <div className="section">
@@ -153,7 +153,7 @@ export default function HowWasYourDayIsNotAJobPage() {
         </div>
 
         <div className="section" style={{textAlign:'center'}}>
-          <p style={{fontSize:14,color:'var(--gray)'}}>
+          <p style={{fontSize:15,color:'var(--gray)'}}>
             <a href="/talk-to-a-real-person-online" style={{color:"var(--teal)",fontWeight:800}}>Talk to a real person →</a>
             {' · '}
             <a href="/browse" style={{color:'var(--teal)',fontWeight:800}}>Browse listeners →</a>

@@ -154,40 +154,40 @@ const S = `
   .page{max-width:1100px;margin:0 auto;padding:0 20px 80px;}
   .topbar{padding:24px 0 16px;display:flex;align-items:center;justify-content:space-between;}
   .topbar h1{font-size:26px;font-weight:900;color:var(--navy);}
-  .topbar p{font-size:13px;color:var(--gray);font-weight:600;margin-top:4px;}
+  .topbar p{font-size:14px;color:var(--gray);font-weight:600;margin-top:4px;}
   .tab-row{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap;}
-  .tab-btn{padding:8px 16px;border-radius:50px;border:none;cursor:pointer;font-family:Karla,sans-serif;font-weight:800;font-size:13px;transition:all .15s;}
+  .tab-btn{padding:8px 16px;border-radius:50px;border:none;cursor:pointer;font-family:Karla,sans-serif;font-weight:800;font-size:14px;transition:all .15s;}
   .tab-btn.active{background:var(--navy);color:white;}
   .tab-btn:not(.active){background:white;color:var(--gray);border:1.5px solid var(--border);}
   .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:32px;}
   @media(min-width:640px){.kpi-grid{grid-template-columns:repeat(3,1fr);}}
   @media(min-width:900px){.kpi-grid{grid-template-columns:repeat(4,1fr);}}
   .kpi-card{background:white;border:1.5px solid var(--border);border-radius:16px;padding:16px 18px;}
-  .kpi-label{font-size:11px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+  .kpi-label{font-size:12px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
   .kpi-value{font-size:28px;font-weight:900;color:var(--navy);line-height:1;}
-  .kpi-sub{font-size:12px;color:var(--gray);font-weight:600;margin-top:4px;}
-  .section-title{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:10px;}
-  .count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;background:var(--orange);color:white;font-size:11px;font-weight:800;border-radius:50px;padding:0 6px;}
+  .kpi-sub{font-size:13px;color:var(--gray);font-weight:600;margin-top:4px;}
+  .section-title{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:10px;}
+  .count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;background:var(--orange);color:white;font-size:12px;font-weight:800;border-radius:50px;padding:0 6px;}
   .filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
-  .filter-btn{padding:5px 14px;border-radius:50px;border:1.5px solid var(--border);background:white;font-family:Karla,sans-serif;font-weight:700;font-size:12px;cursor:pointer;color:var(--gray);transition:all .15s;}
+  .filter-btn{padding:5px 14px;border-radius:50px;border:1.5px solid var(--border);background:white;font-family:Karla,sans-serif;font-weight:700;font-size:13px;cursor:pointer;color:var(--gray);transition:all .15s;}
   .filter-btn.active{background:var(--teal);color:white;border-color:var(--teal);}
-  .search-input{flex:1;min-width:160px;padding:7px 14px;border:1.5px solid var(--border);border-radius:50px;font-family:Karla,sans-serif;font-size:13px;outline:none;color:var(--navy);}
+  .search-input{flex:1;min-width:160px;padding:7px 14px;border:1.5px solid var(--border);border-radius:50px;font-family:Karla,sans-serif;font-size:14px;outline:none;color:var(--navy);}
   .search-input:focus{border-color:var(--teal);}
   .table-wrap{overflow-x:auto;background:white;border:1.5px solid var(--border);border-radius:16px;}
   table{width:100%;border-collapse:collapse;}
-  th{font-size:11px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;padding:12px 14px;text-align:left;border-bottom:2px solid var(--border);white-space:nowrap;}
-  td{font-size:13px;font-weight:600;color:var(--navy);padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+  th{font-size:12px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;padding:12px 14px;text-align:left;border-bottom:2px solid var(--border);white-space:nowrap;}
+  td{font-size:14px;font-weight:600;color:var(--navy);padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
   tr:last-child td{border-bottom:none;}
   tr.pending-row{background:#FFFBF0;}
   tr.rejected-row{background:#FFF5F5;}
-  .badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:800;}
+  .badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:50px;font-size:12px;font-weight:800;}
   .badge-green{background:rgba(52,199,89,.15);color:#1a7a2a;}
   .badge-red{background:rgba(255,59,48,.15);color:#c0392b;}
   .badge-orange{background:rgba(230,90,34,.15);color:#b35c00;}
   .badge-gray{background:rgba(90,122,138,.12);color:var(--gray);}
   .badge-teal{background:rgba(194,71,26,.12);color:#A33B14;}
   .action-row{display:flex;gap:6px;flex-wrap:wrap;}
-  .btn{font-family:Karla,sans-serif;font-weight:800;font-size:12px;padding:6px 14px;border-radius:8px;border:none;cursor:pointer;transition:all .15s;white-space:nowrap;}
+  .btn{font-family:Karla,sans-serif;font-weight:800;font-size:13px;padding:6px 14px;border-radius:8px;border:none;cursor:pointer;transition:all .15s;white-space:nowrap;}
   .btn:disabled{opacity:.45;cursor:not-allowed;}
   .btn-green{background:var(--green);color:white;}
   .btn-green:hover:not(:disabled){background:#2aad4a;}
@@ -200,34 +200,34 @@ const S = `
   .btn-gray{background:var(--light);color:var(--gray);border:1.5px solid var(--border);}
   .btn-gray:hover:not(:disabled){background:var(--border);}
   .pagination{display:flex;justify-content:space-between;align-items:center;margin-top:12px;}
-  .pagination span{font-size:13px;color:var(--gray);font-weight:600;}
-  .empty{text-align:center;padding:32px 20px;color:var(--gray);font-size:14px;font-weight:600;}
+  .pagination span{font-size:14px;color:var(--gray);font-weight:600;}
+  .empty{text-align:center;padding:32px 20px;color:var(--gray);font-size:15px;font-weight:600;}
   /* Unspent-balance banner. Amber, not red: this is money to safeguard, not an error. */
   .liability-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
     background:#FFF6E8;border:1.5px solid #FFD79A;border-left:5px solid var(--orange);
     border-radius:12px;padding:14px 18px;margin-bottom:16px;}
-  .liability-label{font-size:13px;font-weight:800;color:#8A5A00;text-transform:uppercase;letter-spacing:.04em;}
-  .liability-sub{font-size:12px;font-weight:600;color:var(--gray);margin-top:3px;}
+  .liability-label{font-size:14px;font-weight:800;color:#8A5A00;text-transform:uppercase;letter-spacing:.04em;}
+  .liability-sub{font-size:13px;font-weight:600;color:var(--gray);margin-top:3px;}
   .liability-amount{font-size:24px;font-weight:900;color:#8A5A00;white-space:nowrap;}
   .card{background:white;border:1.5px solid var(--border);border-radius:16px;padding:18px 20px;margin-bottom:12px;}
   .card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;}
-  .name-text{font-size:15px;font-weight:800;color:var(--navy);}
-  .meta-text{font-size:12px;color:var(--gray);font-weight:600;margin-top:2px;}
+  .name-text{font-size:16px;font-weight:800;color:var(--navy);}
+  .meta-text{font-size:13px;color:var(--gray);font-weight:600;margin-top:2px;}
   .skeleton{background:linear-gradient(90deg,#e8e8e4 25%,#f2f2ee 50%,#e8e8e4 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:14px;}
   @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
-  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;font-family:Karla,sans-serif;font-weight:700;font-size:14px;padding:12px 28px;border-radius:50px;box-shadow:0 4px 24px rgba(23,43,77,.3);z-index:9999;animation:toastIn .25s ease;white-space:nowrap;}
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;font-family:Karla,sans-serif;font-weight:700;font-size:15px;padding:12px 28px;border-radius:50px;box-shadow:0 4px 24px rgba(23,43,77,.3);z-index:9999;animation:toastIn .25s ease;white-space:nowrap;}
   .modal-overlay{position:fixed;inset:0;background:rgba(15,34,51,0.55);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;}
   .modal-card{background:white;border-radius:16px;padding:20px 22px;max-width:560px;width:100%;max-height:80vh;overflow-y:auto;}
   .transcript-card{max-width:640px;}
   .transcript-list{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
   .transcript-msg{border-radius:12px;padding:10px 14px;background:var(--light);border:1.5px solid var(--border);}
   .transcript-msg.listener{background:#F3F0FF;border-color:#E2D9FF;}
-  .transcript-msg-meta{font-size:11px;font-weight:700;color:var(--gray);margin-bottom:4px;}
-  .transcript-msg-text{font-size:14px;color:var(--navy);font-weight:500;line-height:1.5;white-space:pre-wrap;word-break:break-word;}
+  .transcript-msg-meta{font-size:12px;font-weight:700;color:var(--gray);margin-bottom:4px;}
+  .transcript-msg-text{font-size:15px;color:var(--navy);font-weight:500;line-height:1.5;white-space:pre-wrap;word-break:break-word;}
   @keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(14px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
   .error-page{text-align:center;padding:80px 20px;}
   .error-page h2{font-size:22px;font-weight:900;color:var(--navy);margin-bottom:10px;}
-  .reject-input{width:100%;padding:7px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:Karla,sans-serif;font-size:12px;margin-bottom:8px;outline:none;color:var(--navy);}
+  .reject-input{width:100%;padding:7px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:Karla,sans-serif;font-size:13px;margin-bottom:8px;outline:none;color:var(--navy);}
   .reject-input:focus{border-color:var(--red);}
 `
 
@@ -269,25 +269,25 @@ function TalkMetricsCard({ headers }: { headers: () => Record<string, string> })
   const pct = (n: number, d: number) => (d > 0 ? `${Math.round((n / d) * 100)}%` : '—')
   const box = (label: string, value: string | number, sub?: string) => (
     <div style={{ background: '#fff', border: '1.5px solid #EEDFCB', borderRadius: 12, padding: '10px 12px', minWidth: 120, flex: '1 1 120px' }}>
-      <div style={{ fontSize: 11, color: 'var(--gray)', fontWeight: 700 }}>{label}</div>
+      <div style={{ fontSize: 12, color: 'var(--gray)', fontWeight: 700 }}>{label}</div>
       <div style={{ fontSize: 20, fontWeight: 800 }}>{value}</div>
-      {sub && <div style={{ fontSize: 11, color: 'var(--gray)' }}>{sub}</div>}
+      {sub && <div style={{ fontSize: 12, color: 'var(--gray)' }}>{sub}</div>}
     </div>
   )
   return (
     <div style={{ background: '#FFFBF3', border: '1.5px solid #EEDFCB', borderRadius: 14, padding: 14, marginBottom: 14 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
         <strong>⚡ Talk now</strong>
-        <span style={{ fontSize: 12, color: 'var(--gray)' }}>signed-in searches · a hop = one request to one listener</span>
+        <span style={{ fontSize: 13, color: 'var(--gray)' }}>signed-in searches · a hop = one request to one listener</span>
         <span style={{ marginLeft: 'auto', display: 'flex', gap: 4 }}>
           {[1, 7, 30].map(d => (
             <button key={d} className={`filter-btn${days === d ? ' active' : ''}`} onClick={() => setDays(d)}>{d === 1 ? '24h' : `${d}d`}</button>
           ))}
         </span>
       </div>
-      {failed ? <div style={{ fontSize: 13, color: 'var(--red)' }}>Could not load Talk now metrics.</div>
+      {failed ? <div style={{ fontSize: 14, color: 'var(--red)' }}>Could not load Talk now metrics.</div>
         : !m ? <div className="skeleton" style={{ height: 60 }} />
-        : !m.ready ? <div style={{ fontSize: 13, color: 'var(--gray)' }}>{m.message}</div>
+        : !m.ready ? <div style={{ fontSize: 14, color: 'var(--gray)' }}>{m.message}</div>
         : (
           <>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -302,7 +302,7 @@ function TalkMetricsCard({ headers }: { headers: () => Record<string, string> })
               {box('Chats completed', m.completed, `avg ${m.avgMins} min`)}
               {box('Free → paid', m.converted, `${pct(m.converted, m.freeMatchedSeekers)} of ${m.freeMatchedSeekers} free-trial seekers`)}
             </div>
-            <div style={{ fontSize: 12, color: 'var(--gray)', marginTop: 8 }}>
+            <div style={{ fontSize: 13, color: 'var(--gray)', marginTop: 8 }}>
               Completed chats ended: {Object.entries(m.endedBy).map(([k, v]) => `${({ time_up: 'full time', seeker: 'seeker early', listener: 'listener early', dropped: 'dropped', unknown: 'not recorded' } as Record<string, string>)[k] ?? k} ${v}`).join(' · ') || '—'}
               {' · '}Sessions started from /browse in the same period: {m.browseStarted}
             </div>
@@ -961,7 +961,7 @@ export default function AdminPage() {
       <style dangerouslySetInnerHTML={{ __html: S }} />
       <div style={{display:'flex',alignItems:'center',justifyContent:'center',height:'100vh',fontFamily:'Karla,sans-serif',flexDirection:'column',gap:12}}>
         <div style={{fontSize:32}}>🔐</div>
-        <p style={{fontWeight:700,fontSize:16,color:'#172B4D'}}>Verifying access…</p>
+        <p style={{fontWeight:700,fontSize:17,color:'#172B4D'}}>Verifying access…</p>
       </div>
     </>
   )
@@ -974,7 +974,7 @@ export default function AdminPage() {
         <div style={{background:'white',borderRadius:24,padding:'40px 32px',boxShadow:'0 8px 40px rgba(23,43,77,0.12)',maxWidth:360,width:'100%',textAlign:'center'}}>
           <div style={{fontSize:40,marginBottom:16}}>🔒</div>
           <h2 style={{fontSize:22,fontWeight:900,color:'#172B4D',marginBottom:8}}>Admin PIN Required</h2>
-          <p style={{fontSize:14,color:'#4A5A73',marginBottom:24,lineHeight:1.6}}>Enter your admin PIN to access the dashboard.</p>
+          <p style={{fontSize:15,color:'#4A5A73',marginBottom:24,lineHeight:1.6}}>Enter your admin PIN to access the dashboard.</p>
           <input
             type="password"
             placeholder="Enter PIN"
@@ -984,8 +984,8 @@ export default function AdminPage() {
             style={{width:'100%',padding:'14px 16px',borderRadius:14,border:'2px solid #EEDFCB',fontFamily:'Karla,sans-serif',fontSize:18,fontWeight:700,letterSpacing:'0.2em',textAlign:'center',outline:'none',boxSizing:'border-box',marginBottom:8}}
             autoFocus
           />
-          {pinError && <p style={{color:'#FF3B30',fontSize:13,fontWeight:700,marginBottom:8}}>{pinError}</p>}
-          <button onClick={verifyPin} style={{width:'100%',padding:'14px',background:'#172B4D',color:'white',border:'none',borderRadius:50,fontFamily:'Karla,sans-serif',fontWeight:800,fontSize:15,cursor:'pointer',marginTop:8}}>
+          {pinError && <p style={{color:'#FF3B30',fontSize:14,fontWeight:700,marginBottom:8}}>{pinError}</p>}
+          <button onClick={verifyPin} style={{width:'100%',padding:'14px',background:'#172B4D',color:'white',border:'none',borderRadius:50,fontFamily:'Karla,sans-serif',fontWeight:800,fontSize:16,cursor:'pointer',marginTop:8}}>
             Unlock Dashboard
           </button>
         </div>
@@ -1002,7 +1002,7 @@ export default function AdminPage() {
           <div style={{textAlign:'center',padding:'40px 24px',maxWidth:380}}>
             <div style={{fontSize:48,marginBottom:16}}>🔒</div>
             <h2 style={{fontSize:22,fontWeight:900,color:'#172B4D',marginBottom:10}}>Access Denied</h2>
-            <p style={{fontSize:14,color:'#4A5A73',fontWeight:600,lineHeight:1.7}}>
+            <p style={{fontSize:15,color:'#4A5A73',fontWeight:600,lineHeight:1.7}}>
               Your account does not have admin access.
             </p>
           </div>
@@ -1011,12 +1011,12 @@ export default function AdminPage() {
           <div style={{textAlign:'center',padding:'40px 24px',maxWidth:380}}>
             <div style={{fontSize:48,marginBottom:16}}>🔐</div>
             <h2 style={{fontSize:22,fontWeight:900,color:'#172B4D',marginBottom:10}}>Sign in required</h2>
-            <p style={{fontSize:14,color:'#4A5A73',fontWeight:600,lineHeight:1.7,marginBottom:24}}>
+            <p style={{fontSize:15,color:'#4A5A73',fontWeight:600,lineHeight:1.7,marginBottom:24}}>
               Sign in to your How Was Your Day account first, then return to this page.
             </p>
             <a
               href="/auth?redirect=/admin"
-              style={{display:'block',padding:'14px',background:'#172B4D',color:'white',textDecoration:'none',borderRadius:50,fontFamily:'Karla,sans-serif',fontWeight:800,fontSize:15}}
+              style={{display:'block',padding:'14px',background:'#172B4D',color:'white',textDecoration:'none',borderRadius:50,fontFamily:'Karla,sans-serif',fontWeight:800,fontSize:16}}
             >
               Sign in →
             </a>
@@ -1054,7 +1054,7 @@ export default function AdminPage() {
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <button
               className="btn btn-teal"
-              style={{ fontSize: 13, opacity: kpisLoading ? 0.6 : 1 }}
+              style={{ fontSize: 14, opacity: kpisLoading ? 0.6 : 1 }}
               disabled={kpisLoading}
               onClick={loadKPIs}
             >
@@ -1062,7 +1062,7 @@ export default function AdminPage() {
             </button>
             <button
               className="btn"
-              style={{ fontSize: 13, background: 'white', color: 'var(--gray)', border: '1.5px solid var(--border)' }}
+              style={{ fontSize: 14, background: 'white', color: 'var(--gray)', border: '1.5px solid var(--border)' }}
               onClick={async () => {
                 const sb = createClient()
                 await sb.auth.signOut()
@@ -1104,7 +1104,7 @@ export default function AdminPage() {
               <>
                 {pendingApprovals.length > 0 && (
                   <>
-                    <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--orange)', marginBottom: 10 }}>
+                    <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--orange)', marginBottom: 10 }}>
                       ⏳ Pending listener approvals — action needed
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 24 }}>
@@ -1117,11 +1117,11 @@ export default function AdminPage() {
                             </div>
                             <div style={{ minWidth: 180, flex: 1 }}>
                               <div style={{ fontWeight: 800 }}>{u?.name || '—'}</div>
-                              <div style={{ fontSize: 12, color: 'var(--gray)' }}>
+                              <div style={{ fontSize: 13, color: 'var(--gray)' }}>
                                 {u?.phone || u?.email || '—'} · {formatRate(l.rate_per_min ?? '—')}
                               </div>
                               {/* Education (public on the profile) and payout account holder (KYC: should match the name above). */}
-                              <div style={{ fontSize: 12, marginTop: 4, color: 'var(--navy)', fontWeight: 700 }}>
+                              <div style={{ fontSize: 13, marginTop: 4, color: 'var(--navy)', fontWeight: 700 }}>
                                 🎓 {l.review?.education_level ? labelOf(EDUCATION_LEVELS, l.review.education_level) : 'Education not provided'}
                                 {l.review?.education_field ? ` · ${labelOf(EDUCATION_FIELDS, l.review.education_field)}` : ''}
                               </div>
@@ -1130,7 +1130,7 @@ export default function AdminPage() {
                                 const norm = (x?: string | null) => (x ?? '').toLowerCase().replace(/[^a-z]/g, '')
                                 const mismatch = !!holder && !!u?.name && norm(holder) !== norm(u.name)
                                 return (
-                                  <div style={{ fontSize: 12, marginTop: 4, color: 'var(--navy)', fontWeight: 700 }}>
+                                  <div style={{ fontSize: 13, marginTop: 4, color: 'var(--navy)', fontWeight: 700 }}>
                                     🏦 {holder || 'Account holder name not provided'}
                                     {l.application?.bank_account ? ` · ••••${String(l.application.bank_account).slice(-4)}` : ''}
                                     {l.application?.ifsc_code ? ` · ${l.application.ifsc_code}` : ''}
@@ -1139,16 +1139,16 @@ export default function AdminPage() {
                                 )
                               })()}
                               {/* Aadhaar — show masked last-4 only; full number is now stored as a hash */}
-                              <div style={{ fontSize: 12, marginTop: 4, fontFamily: 'monospace', letterSpacing: 0.5, color: 'var(--navy)', fontWeight: 700 }}>
+                              <div style={{ fontSize: 13, marginTop: 4, fontFamily: 'monospace', letterSpacing: 0.5, color: 'var(--navy)', fontWeight: 700 }}>
                                 Aadhaar: {l.application?.aadhaar_last4 ? `••••••••${l.application.aadhaar_last4}` : '— not provided'}
                               </div>
                               {(l.specialty_tags?.length ?? 0) > 0 && (
-                                <div style={{ fontSize: 11, color: 'var(--teal)', fontWeight: 700, marginTop: 4 }}>
+                                <div style={{ fontSize: 12, color: 'var(--teal)', fontWeight: 700, marginTop: 4 }}>
                                   {l.specialty_tags!.join(' · ')}
                                 </div>
                               )}
                               {l.bio && (
-                                <div style={{ fontSize: 12, color: 'var(--gray)', maxWidth: 520, marginTop: 4, lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
+                                <div style={{ fontSize: 13, color: 'var(--gray)', maxWidth: 520, marginTop: 4, lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
                                   {l.bio}
                                 </div>
                               )}
@@ -1163,12 +1163,12 @@ export default function AdminPage() {
                                   { label: '📝 Bio/info', text: 'Please update your bio or application details.' },
                                   { label: '🏦 Bank details', text: 'Please provide a valid UK sort code and account number.' },
                                 ] as { label: string; text: string }[]).map(({ label, text }) => (
-                                  <button key={label} type="button" style={{ fontSize: 10, padding: '3px 9px', borderRadius: 20, border: '1.5px solid var(--border)', background: 'var(--light)', cursor: 'pointer', fontFamily: 'Karla,sans-serif', fontWeight: 700, color: 'var(--navy)' }}
+                                  <button key={label} type="button" style={{ fontSize: 11, padding: '3px 9px', borderRadius: 20, border: '1.5px solid var(--border)', background: 'var(--light)', cursor: 'pointer', fontFamily: 'Karla,sans-serif', fontWeight: 700, color: 'var(--navy)' }}
                                     onClick={() => setRejectNotesOverview(prev => { const e = prev[l.user_id]?.trim(); return { ...prev, [l.user_id]: e ? `${e} ${text}` : text } })}>
                                     {label}
                                   </button>
                                 ))}
-                                <button type="button" style={{ fontSize: 10, padding: '3px 9px', borderRadius: 20, border: `1.5px solid ${retakeSelfie[l.user_id] ? '#d4a017' : 'var(--border)'}`, background: retakeSelfie[l.user_id] ? '#FFF3CD' : 'var(--light)', cursor: 'pointer', fontFamily: 'Karla,sans-serif', fontWeight: 700, color: retakeSelfie[l.user_id] ? '#856404' : 'var(--navy)' }}
+                                <button type="button" style={{ fontSize: 11, padding: '3px 9px', borderRadius: 20, border: `1.5px solid ${retakeSelfie[l.user_id] ? '#d4a017' : 'var(--border)'}`, background: retakeSelfie[l.user_id] ? '#FFF3CD' : 'var(--light)', cursor: 'pointer', fontFamily: 'Karla,sans-serif', fontWeight: 700, color: retakeSelfie[l.user_id] ? '#856404' : 'var(--navy)' }}
                                   title="Requires a new verification selfie" onClick={() => setRetakeSelfie(prev => ({ ...prev, [l.user_id]: !prev[l.user_id] }))}>
                                   {retakeSelfie[l.user_id] ? '✓ ' : ''}🪪 New verification selfie
                                 </button>
@@ -1185,9 +1185,9 @@ export default function AdminPage() {
                               </button>
                               {confirmRejectOverviewId === l.user_id ? (
                                 <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
-                                  <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--red)' }}>Permanently reject?</span>
-                                  <button className="btn btn-red" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => { setConfirmRejectOverviewId(null); userAction(l.user_id, 'reject_listener', rejectNotesOverview[l.user_id]) }}>Yes, reject</button>
-                                  <button className="btn btn-gray" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => setConfirmRejectOverviewId(null)}>Cancel</button>
+                                  <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--red)' }}>Permanently reject?</span>
+                                  <button className="btn btn-red" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => { setConfirmRejectOverviewId(null); userAction(l.user_id, 'reject_listener', rejectNotesOverview[l.user_id]) }}>Yes, reject</button>
+                                  <button className="btn btn-gray" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => setConfirmRejectOverviewId(null)}>Cancel</button>
                                 </span>
                               ) : (
                                 <button className="btn btn-red" disabled={busy !== null || !rejectNotesOverview[l.user_id]?.trim()} onClick={() => setConfirmRejectOverviewId(l.user_id)} title="Permanently reject — reason required">
@@ -1201,7 +1201,7 @@ export default function AdminPage() {
                     </div>
                   </>
                 )}
-                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--gray)', marginBottom: 10 }}>Users</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--gray)', marginBottom: 10 }}>Users</div>
                 {/* Seeker funnel — the real adoption metric: distinct people at each step, all time. */}
                 {kpis.funnel && (() => {
                   const f = kpis.funnel
@@ -1216,18 +1216,18 @@ export default function AdminPage() {
                   ]
                   return (
                     <div style={{ background: 'white', border: '1.5px solid var(--border)', borderRadius: 16, padding: '12px 14px', marginBottom: 14 }}>
-                      <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--navy)', marginBottom: 8 }}>Seeker funnel (unique people, all time)</div>
+                      <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--navy)', marginBottom: 8 }}>Seeker funnel (unique people, all time)</div>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(140px,1fr))', gap: 8 }}>
                         {steps.map(([label, n, sub], i) => (
                           <div key={label} style={{ background: i >= 3 ? '#FFF6E8' : 'var(--light)', borderRadius: 12, padding: '8px 10px' }}>
-                            <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--gray)' }}>{i + 1}. {label}</div>
+                            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--gray)' }}>{i + 1}. {label}</div>
                             <div style={{ fontSize: 22, fontWeight: 900, color: i >= 3 ? 'var(--teal)' : 'var(--navy)' }}>{fmt(n)}</div>
-                            <div style={{ fontSize: 11, color: 'var(--gray)', fontWeight: 600 }}>{sub}</div>
+                            <div style={{ fontSize: 12, color: 'var(--gray)', fontWeight: 600 }}>{sub}</div>
                           </div>
                         ))}
                       </div>
                       {f.rechargedNotPaid > 0 && (
-                        <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--orange)', marginTop: 8 }}>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--orange)', marginTop: 8 }}>
                           ⚠️ {f.rechargedNotPaid} {f.rechargedNotPaid === 1 ? 'person' : 'people'} recharged but never completed a paid session — worth a personal follow-up.
                         </div>
                       )}
@@ -1239,18 +1239,18 @@ export default function AdminPage() {
                   const d = (x: string | null) => x ? new Date(x).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '—'
                   const real = customers.filter(c => !c.flags.includes('deleted') && !c.flags.includes('also listener'))
                   const shown = showAllCustomers ? customers : customers.slice(0, 10)
-                  const td: React.CSSProperties = { padding: '8px 10px', borderTop: '1px solid var(--border)', fontSize: 12, verticalAlign: 'top', whiteSpace: 'nowrap' }
+                  const td: React.CSSProperties = { padding: '8px 10px', borderTop: '1px solid var(--border)', fontSize: 13, verticalAlign: 'top', whiteSpace: 'nowrap' }
                   return (
                     <div style={{ background: 'white', border: '1.5px solid var(--border)', borderRadius: 16, padding: '12px 14px', marginBottom: 14 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
-                        <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--navy)' }}>Paying customers ({customers.length})</div>
-                        <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--gray)' }}>
+                        <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--navy)' }}>Paying customers ({customers.length})</div>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--gray)' }}>
                           Excluding deleted accounts &amp; listeners: <strong style={{ color: 'var(--teal)' }}>{real.length}</strong> people · {fmtRs(real.reduce((t, c) => t + c.recharged, 0))} recharged · {real.reduce((t, c) => t + c.paid_sessions, 0)} paid sessions
                         </div>
                       </div>
                       <div className="table-wrap" style={{ margin: 0 }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                          <thead><tr style={{ background: 'var(--light)', fontSize: 11, textAlign: 'left' }}>
+                          <thead><tr style={{ background: 'var(--light)', fontSize: 12, textAlign: 'left' }}>
                             <th style={{ padding: '6px 10px' }}>Customer</th><th style={{ padding: '6px 10px' }}>Recharged</th><th style={{ padding: '6px 10px' }}>Paid sessions</th>
                             <th style={{ padding: '6px 10px' }}>Booked</th><th style={{ padding: '6px 10px' }}>Balance</th><th style={{ padding: '6px 10px' }}>Last paid</th><th style={{ padding: '6px 10px' }}>Notes</th>
                           </tr></thead>
@@ -1264,7 +1264,7 @@ export default function AdminPage() {
                                 <td style={td}>{fmtRs(c.wallet_balance)}</td>
                                 <td style={td}>{d(c.last_paid_session)}</td>
                                 <td style={{ ...td, whiteSpace: 'normal', minWidth: 140 }}>
-                                  {c.flags.map(f => <span key={f} style={{ display: 'inline-block', margin: '0 4px 4px 0', padding: '2px 8px', borderRadius: 999, fontSize: 11, fontWeight: 800,
+                                  {c.flags.map(f => <span key={f} style={{ display: 'inline-block', margin: '0 4px 4px 0', padding: '2px 8px', borderRadius: 999, fontSize: 12, fontWeight: 800,
                                     background: f === 'spent more than wallet inflows' || f === 'paid without recharging' ? '#FFF0EE' : '#FFF6E8',
                                     color: f === 'spent more than wallet inflows' || f === 'paid without recharging' ? '#c0392b' : 'var(--navy)' }}>{f}</span>)}
                                   {c.other_credits > 0 && <div style={{ color: 'var(--gray)' }}>other credits {fmtRs(c.other_credits)}{c.earned_as_listener ? ' (incl. listener earnings)' : ''}</div>}
@@ -1275,7 +1275,7 @@ export default function AdminPage() {
                         </table>
                       </div>
                       {customers.length > 10 && (
-                        <button className="btn btn-gray" style={{ fontSize: 12, marginTop: 8 }} onClick={() => setShowAllCustomers(v => !v)}>
+                        <button className="btn btn-gray" style={{ fontSize: 13, marginTop: 8 }} onClick={() => setShowAllCustomers(v => !v)}>
                           {showAllCustomers ? 'Show top 10' : `Show all ${customers.length}`}
                         </button>
                       )}
@@ -1302,7 +1302,7 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--gray)', marginBottom: 10 }}>Listeners</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--gray)', marginBottom: 10 }}>Listeners</div>
                 <div className="kpi-grid" style={{ marginBottom: 20 }}>
                   <div className="kpi-card">
                     <div className="kpi-label">Listener Profiles</div>
@@ -1351,41 +1351,41 @@ export default function AdminPage() {
                 </div>
 
                 {/* ── SESSIONS — free trials vs paid, Today / Month / Total ── */}
-                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--gray)', marginBottom: 10 }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--gray)', marginBottom: 10 }}>
                   Sessions
                   {kpis.sessions.active > 0 && (
-                    <span style={{ marginLeft: 10, fontWeight: 800, color: 'var(--teal)', fontSize: 12 }}>
+                    <span style={{ marginLeft: 10, fontWeight: 800, color: 'var(--teal)', fontSize: 13 }}>
                       🟢 {kpis.sessions.active} live now
                     </span>
                   )}
                 </div>
                 {/* 3-column comparison table: Today | This Month | Total */}
                 <div style={{ background: 'white', border: '1.5px solid var(--border)', borderRadius: 16, overflow: 'hidden', marginBottom: 20 }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
                     <thead>
                       <tr style={{ background: 'var(--light)' }}>
-                        <th style={{ padding: '10px 16px', textAlign: 'left', fontWeight: 700, color: 'var(--gray)', fontSize: 12, width: '34%' }}></th>
-                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>Today</th>
-                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>This Month</th>
-                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>Total</th>
+                        <th style={{ padding: '10px 16px', textAlign: 'left', fontWeight: 700, color: 'var(--gray)', fontSize: 13, width: '34%' }}></th>
+                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 13 }}>Today</th>
+                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 13 }}>This Month</th>
+                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 13 }}>Total</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr style={{ borderTop: '1px solid var(--border)' }}>
-                        <td style={{ padding: '12px 16px', fontWeight: 700, color: 'var(--gray)', fontSize: 13 }}>Free Trials</td>
+                        <td style={{ padding: '12px 16px', fontWeight: 700, color: 'var(--gray)', fontSize: 14 }}>Free Trials</td>
                         <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 800, fontSize: 18, color: 'var(--navy)' }}>{fmt(kpis.sessions.freeTrialToday ?? 0)}</td>
                         <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 800, fontSize: 18, color: 'var(--navy)' }}>{fmt(kpis.sessions.freeTrialThisMonth ?? 0)}</td>
-                        <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 700, fontSize: 15, color: 'var(--gray)' }}>{fmt(kpis.sessions.freeTrial)}</td>
+                        <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 700, fontSize: 16, color: 'var(--gray)' }}>{fmt(kpis.sessions.freeTrial)}</td>
                       </tr>
                       <tr style={{ borderTop: '1px solid var(--border)', background: '#FFFBF3' }}>
-                        <td style={{ padding: '12px 16px', fontWeight: 700, color: 'var(--gray)', fontSize: 13 }}>Paid Sessions</td>
+                        <td style={{ padding: '12px 16px', fontWeight: 700, color: 'var(--gray)', fontSize: 14 }}>Paid Sessions</td>
                         <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 800, fontSize: 18, color: 'var(--teal)' }}>{fmt(kpis.sessions.paidToday ?? 0)}</td>
                         <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 800, fontSize: 18, color: 'var(--teal)' }}>{fmt(kpis.sessions.paidThisMonth ?? 0)}</td>
-                        <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 700, fontSize: 15, color: 'var(--gray)' }}>{fmt(kpis.sessions.paid)}</td>
+                        <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 700, fontSize: 16, color: 'var(--gray)' }}>{fmt(kpis.sessions.paid)}</td>
                       </tr>
                     </tbody>
                   </table>
-                  <div style={{ padding: '8px 16px', borderTop: '1px solid var(--border)', fontSize: 12, color: 'var(--gray)', display: 'flex', gap: 20, flexWrap: 'wrap' }}>
+                  <div style={{ padding: '8px 16px', borderTop: '1px solid var(--border)', fontSize: 13, color: 'var(--gray)', display: 'flex', gap: 20, flexWrap: 'wrap' }}>
                     <span>Avg booked duration: <strong>{kpis.sessions.avgDurationMins} min</strong></span>
                     <span>All created today: <strong>{fmt(kpis.sessions.today)}</strong></span>
                     <span>Created this month: <strong>{fmt(kpis.sessions.thisMonth)}</strong></span>
@@ -1394,21 +1394,21 @@ export default function AdminPage() {
                 </div>
 
                 {/* ── WALLET RECHARGES — seeker money coming in ── */}
-                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--gray)', marginBottom: 10 }}>Wallet Recharges (money in)</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--gray)', marginBottom: 10 }}>Wallet Recharges (money in)</div>
                 <div style={{ background: 'white', border: '1.5px solid var(--border)', borderRadius: 16, overflow: 'hidden', marginBottom: 12 }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
                     <thead>
                       <tr style={{ background: 'var(--light)' }}>
-                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>Today</th>
-                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>This Month</th>
-                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>Total</th>
+                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 13 }}>Today</th>
+                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 13 }}>This Month</th>
+                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 13 }}>Total</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
                         <td style={{ padding: '14px 16px', textAlign: 'center', fontWeight: 800, fontSize: 20, color: 'var(--teal)' }}>{fmtRs(kpis.revenue.todayRupees)}</td>
                         <td style={{ padding: '14px 16px', textAlign: 'center', fontWeight: 800, fontSize: 20, color: 'var(--navy)' }}>{fmtRs(kpis.revenue.thisMonthRupees)}</td>
-                        <td style={{ padding: '14px 16px', textAlign: 'center', fontWeight: 700, fontSize: 16, color: 'var(--gray)' }}>{fmtRs(kpis.revenue.totalRechargedRupees)}</td>
+                        <td style={{ padding: '14px 16px', textAlign: 'center', fontWeight: 700, fontSize: 17, color: 'var(--gray)' }}>{fmtRs(kpis.revenue.totalRechargedRupees)}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1483,25 +1483,25 @@ export default function AdminPage() {
                 )}
 
                 {/* ── NEW LISTENERS — Today / Month / Total ── */}
-                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--gray)', marginBottom: 10 }}>New Listeners</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--gray)', marginBottom: 10 }}>New Listeners</div>
                 <div style={{ background: 'white', border: '1.5px solid var(--border)', borderRadius: 16, overflow: 'hidden', marginBottom: 20 }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
                     <thead>
                       <tr style={{ background: 'var(--light)' }}>
-                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>Today</th>
-                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>This Month</th>
-                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>Total</th>
+                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 13 }}>Today</th>
+                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 13 }}>This Month</th>
+                        <th style={{ padding: '10px 16px', textAlign: 'center', fontWeight: 800, color: 'var(--navy)', fontSize: 13 }}>Total</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
                         <td style={{ padding: '14px 16px', textAlign: 'center', fontWeight: 800, fontSize: 20, color: 'var(--navy)' }}>{fmt(kpis.listeners.newToday ?? 0)}</td>
                         <td style={{ padding: '14px 16px', textAlign: 'center', fontWeight: 800, fontSize: 20, color: 'var(--navy)' }}>{fmt(kpis.listeners.newThisMonth ?? 0)}</td>
-                        <td style={{ padding: '14px 16px', textAlign: 'center', fontWeight: 700, fontSize: 16, color: 'var(--gray)' }}>{fmt(kpis.listeners.total)}</td>
+                        <td style={{ padding: '14px 16px', textAlign: 'center', fontWeight: 700, fontSize: 17, color: 'var(--gray)' }}>{fmt(kpis.listeners.total)}</td>
                       </tr>
                     </tbody>
                   </table>
-                  <div style={{ padding: '8px 16px', borderTop: '1px solid var(--border)', fontSize: 12, color: 'var(--gray)', display: 'flex', gap: 20 }}>
+                  <div style={{ padding: '8px 16px', borderTop: '1px solid var(--border)', fontSize: 13, color: 'var(--gray)', display: 'flex', gap: 20 }}>
                     <span>Active (approved): <strong>{fmt(kpis.listeners.active)}</strong></span>
                     <span>Online now: <strong style={{ color: 'var(--green)' }}>{fmt(kpis.listeners.online)}</strong></span>
                     {kpis.listeners.pending > 0 && (
@@ -1518,7 +1518,7 @@ export default function AdminPage() {
                 {/* ── GROSS PLATFORM REVENUE (platform fee) ── */}
                 {kpis.platformEarnings && (
                   <>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--gray)', marginBottom: 10 }}>How Was Your Day Revenue — before gateway costs (£1 flat platform fee + listener service fee — {Math.round(LISTENER_SERVICE_FEE_RATE * 100)}%)</div>
+                    <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--gray)', marginBottom: 10 }}>How Was Your Day Revenue — before gateway costs (£1 flat platform fee + listener service fee — {Math.round(LISTENER_SERVICE_FEE_RATE * 100)}%)</div>
                     <div className="kpi-grid" style={{ marginBottom: 20 }}>
                       <div className="kpi-card" style={{ borderLeft: '5px solid var(--green)' }}>
                         <div className="kpi-label">All Time</div>
@@ -1555,9 +1555,9 @@ export default function AdminPage() {
                   <div className="kpi-card">
                     <div className="kpi-label">Gateway Fees (Razorpay offset)</div>
                     <div style={{ display: 'flex', gap: 12, marginTop: 4, flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: 11, color: 'var(--gray)' }}>Today <strong style={{ color: 'var(--navy)' }}>{fmtRs(kpis.gatewayFees?.today ?? 0)}</strong></span>
-                      <span style={{ fontSize: 11, color: 'var(--gray)' }}>Month <strong style={{ color: 'var(--navy)' }}>{fmtRs(kpis.gatewayFees?.thisMonth ?? 0)}</strong></span>
-                      <span style={{ fontSize: 11, color: 'var(--gray)' }}>Total <strong style={{ color: 'var(--navy)' }}>{fmtRs(kpis.gatewayFees?.allTime ?? 0)}</strong></span>
+                      <span style={{ fontSize: 12, color: 'var(--gray)' }}>Today <strong style={{ color: 'var(--navy)' }}>{fmtRs(kpis.gatewayFees?.today ?? 0)}</strong></span>
+                      <span style={{ fontSize: 12, color: 'var(--gray)' }}>Month <strong style={{ color: 'var(--navy)' }}>{fmtRs(kpis.gatewayFees?.thisMonth ?? 0)}</strong></span>
+                      <span style={{ fontSize: 12, color: 'var(--gray)' }}>Total <strong style={{ color: 'var(--navy)' }}>{fmtRs(kpis.gatewayFees?.allTime ?? 0)}</strong></span>
                     </div>
                   </div>
                 </div>
@@ -1670,7 +1670,7 @@ export default function AdminPage() {
                               <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
                                 <input
                                   className="search-input"
-                                  style={{ minWidth: 120, width: 140, padding: '4px 10px', fontSize: 13 }}
+                                  style={{ minWidth: 120, width: 140, padding: '4px 10px', fontSize: 14 }}
                                   value={editingNameValue}
                                   onChange={e => setEditingNameValue(e.target.value)}
                                   onKeyDown={e => {
@@ -1679,8 +1679,8 @@ export default function AdminPage() {
                                   }}
                                   autoFocus
                                 />
-                                <button className="btn btn-teal" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => { setEditingNameId(null); userAction(u.id, 'rename', undefined, editingNameValue.trim()) }}>Save</button>
-                                <button className="btn btn-gray" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => setEditingNameId(null)}>Cancel</button>
+                                <button className="btn btn-teal" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => { setEditingNameId(null); userAction(u.id, 'rename', undefined, editingNameValue.trim()) }}>Save</button>
+                                <button className="btn btn-gray" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => setEditingNameId(null)}>Cancel</button>
                               </span>
                             ) : (
                               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -1688,14 +1688,14 @@ export default function AdminPage() {
                                 <button
                                   title="Edit username"
                                   onClick={() => { setEditingNameId(u.id); setEditingNameValue(u.name || '') }}
-                                  style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: 'var(--teal)', padding: '0 2px', lineHeight: 1 }}
+                                  style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 14, color: 'var(--teal)', padding: '0 2px', lineHeight: 1 }}
                                 >✎</button>
                               </span>
                             )}
                           </td>
-                          <td style={{ color: 'var(--gray)', fontSize: 13 }}>{u.phone || '—'}</td>
+                          <td style={{ color: 'var(--gray)', fontSize: 14 }}>{u.phone || '—'}</td>
                           <td style={{ color: 'var(--gray)' }}>{fmtDate(u.created_at)}</td>
-                          <td style={{ color: 'var(--gray)', fontSize: 12 }}>{fmtDateTime(u.last_sign_in_at)}</td>
+                          <td style={{ color: 'var(--gray)', fontSize: 13 }}>{fmtDateTime(u.last_sign_in_at)}</td>
                           <td>{formatGBP(u.wallet_balance ?? 0)}</td>
                           <td>
                             {u.phone?.startsWith('DELETE')
@@ -1712,12 +1712,12 @@ export default function AdminPage() {
                               {!u.phone?.startsWith('DELETE') && (
                                 confirmForceRefundId === u.id ? (
                                   <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
-                                    <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--teal)' }}>Refund {formatGBP(u.wallet_balance ?? 0)}?</span>
-                                    <button className="btn btn-teal" style={{ fontSize: 11, padding: '4px 8px' }} disabled={busy !== null || (u.wallet_balance ?? 0) <= 0} onClick={() => { setConfirmForceRefundId(null); userAction(u.id, 'force_refund') }}>Yes, refund</button>
-                                    <button className="btn btn-gray" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => setConfirmForceRefundId(null)}>Cancel</button>
+                                    <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--teal)' }}>Refund {formatGBP(u.wallet_balance ?? 0)}?</span>
+                                    <button className="btn btn-teal" style={{ fontSize: 12, padding: '4px 8px' }} disabled={busy !== null || (u.wallet_balance ?? 0) <= 0} onClick={() => { setConfirmForceRefundId(null); userAction(u.id, 'force_refund') }}>Yes, refund</button>
+                                    <button className="btn btn-gray" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => setConfirmForceRefundId(null)}>Cancel</button>
                                   </span>
                                 ) : (
-                                  <button className="btn btn-teal" style={{ fontSize: 12 }} disabled={busy !== null || (u.wallet_balance ?? 0) <= 0} onClick={() => setConfirmForceRefundId(u.id)} title={(u.wallet_balance ?? 0) > 0 ? 'Refund the whole wallet balance to the original Razorpay payment(s). Does NOT ban or suspend the account.' : 'No balance to refund'}>
+                                  <button className="btn btn-teal" style={{ fontSize: 13 }} disabled={busy !== null || (u.wallet_balance ?? 0) <= 0} onClick={() => setConfirmForceRefundId(u.id)} title={(u.wallet_balance ?? 0) > 0 ? 'Refund the whole wallet balance to the original Razorpay payment(s). Does NOT ban or suspend the account.' : 'No balance to refund'}>
                                     Refund {(u.wallet_balance ?? 0) > 0 ? `${formatGBP(u.wallet_balance)}` : '£0'}
                                   </button>
                                 )
@@ -1743,17 +1743,17 @@ export default function AdminPage() {
                                   Hidden when already suspended. */}
                               {!u.is_suspended && (confirmBanId === u.id ? (
                                 <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
-                                  <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--red)' }}>Ban this account?</span>
-                                  <button className="btn btn-red" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => { setConfirmBanId(null); userAction(u.id, 'ban') }}>Yes, ban</button>
-                                  <button className="btn btn-gray" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => setConfirmBanId(null)}>Cancel</button>
+                                  <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--red)' }}>Ban this account?</span>
+                                  <button className="btn btn-red" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => { setConfirmBanId(null); userAction(u.id, 'ban') }}>Yes, ban</button>
+                                  <button className="btn btn-gray" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => setConfirmBanId(null)}>Cancel</button>
                                 </span>
                               ) : (
                                 <button className="btn btn-red" disabled={busy !== null} onClick={() => setConfirmBanId(u.id)}>Ban</button>
                               ))}
                               {u.phone?.startsWith('DELETE') ? (
-                                <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--red)', opacity: 0.6 }}>Account deleted</span>
+                                <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--red)', opacity: 0.6 }}>Account deleted</span>
                               ) : (
-                                <button className="btn btn-red" style={{ fontSize: 11, opacity: 0.7 }} disabled={busy !== null} onClick={() => { setDeleteConfirmInput(''); setConfirmDeleteUserId(u.id) }}>Delete Account</button>
+                                <button className="btn btn-red" style={{ fontSize: 12, opacity: 0.7 }} disabled={busy !== null} onClick={() => { setDeleteConfirmInput(''); setConfirmDeleteUserId(u.id) }}>Delete Account</button>
                               )}
                             </div>
                           </td>
@@ -1909,7 +1909,7 @@ export default function AdminPage() {
                                       width: 44, height: 44, borderRadius: 8, display: 'flex',
                                       alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
                                       background: 'var(--light)', border: isNew ? '2px solid #d4a017' : '1.5px solid var(--border)',
-                                      fontSize: 9, color: 'var(--gray)', fontWeight: 700, textAlign: 'center',
+                                      fontSize: 10, color: 'var(--gray)', fontWeight: 700, textAlign: 'center',
                                       cursor: shown ? 'zoom-in' : 'default', textDecoration: 'none',
                                     }}
                                   >
@@ -1917,7 +1917,7 @@ export default function AdminPage() {
                                       // eslint-disable-next-line @next/next/no-img-element
                                       ? <img src={shown} alt={`${u?.name || 'Listener'} ${isNew ? 'new' : 'profile'} photo`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                       : 'None'}
-                                    {isNew && <span style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: '#d4a017', color: 'white', fontSize: 8, fontWeight: 900, lineHeight: '11px' }}>NEW</span>}
+                                    {isNew && <span style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: '#d4a017', color: 'white', fontSize: 9, fontWeight: 900, lineHeight: '11px' }}>NEW</span>}
                                   </a>
                                 )
                               })()}
@@ -1927,7 +1927,7 @@ export default function AdminPage() {
                                 <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center', flexWrap: 'wrap' }}>
                                   <input
                                     className="search-input"
-                                    style={{ minWidth: 120, width: 140, padding: '4px 10px', fontSize: 13 }}
+                                    style={{ minWidth: 120, width: 140, padding: '4px 10px', fontSize: 14 }}
                                     value={editingNameValue}
                                     onChange={e => setEditingNameValue(e.target.value)}
                                     onKeyDown={e => {
@@ -1936,8 +1936,8 @@ export default function AdminPage() {
                                     }}
                                     autoFocus
                                   />
-                                  <button className="btn btn-teal" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => { setEditingNameId(null); userAction(l.user_id, 'rename', undefined, editingNameValue.trim()) }}>Save</button>
-                                  <button className="btn btn-gray" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => setEditingNameId(null)}>Cancel</button>
+                                  <button className="btn btn-teal" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => { setEditingNameId(null); userAction(l.user_id, 'rename', undefined, editingNameValue.trim()) }}>Save</button>
+                                  <button className="btn btn-gray" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => setEditingNameId(null)}>Cancel</button>
                                 </span>
                               ) : (
                                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -1945,35 +1945,35 @@ export default function AdminPage() {
                                   <button
                                     title="Edit username"
                                     onClick={() => { setEditingNameId(l.user_id); setEditingNameValue(u?.name || '') }}
-                                    style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: 'var(--teal)', padding: '0 2px', lineHeight: 1 }}
+                                    style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 14, color: 'var(--teal)', padding: '0 2px', lineHeight: 1 }}
                                   >✎</button>
                                 </span>
                               )}
-                              {isSelf && <span className="badge badge-orange" style={{ marginLeft: 6, fontSize: 10 }}>YOU</span>}
-                              {l.is_verified && <span className="badge badge-teal" style={{ marginLeft: 6, fontSize: 10 }}>Verified</span>}
+                              {isSelf && <span className="badge badge-orange" style={{ marginLeft: 6, fontSize: 11 }}>YOU</span>}
+                              {l.is_verified && <span className="badge badge-teal" style={{ marginLeft: 6, fontSize: 11 }}>Verified</span>}
                               {(l.specialty_tags?.length ?? 0) > 0 && (
-                                <div style={{ fontSize: 10, color: 'var(--teal)', fontWeight: 700, marginTop: 2 }}>
+                                <div style={{ fontSize: 11, color: 'var(--teal)', fontWeight: 700, marginTop: 2 }}>
                                   {l.specialty_tags!.join(' · ')}
                                 </div>
                               )}
                               {l.bio && (
                                 <div
                                   title={l.bio}
-                                  style={{ fontSize: 11, color: 'var(--gray)', fontWeight: 500, marginTop: 3, lineHeight: 1.5, whiteSpace: 'normal' }}
+                                  style={{ fontSize: 12, color: 'var(--gray)', fontWeight: 500, marginTop: 3, lineHeight: 1.5, whiteSpace: 'normal' }}
                                 >
                                   {l.bio.length > 160 ? `${l.bio.slice(0, 160)}…` : l.bio}
                                 </div>
                               )}
                             </td>
-                            <td style={{ color: 'var(--gray)', fontSize: 12 }}>
+                            <td style={{ color: 'var(--gray)', fontSize: 13 }}>
                               {u?.phone || '—'}
                             </td>
-                            <td style={{ fontSize: 12, fontFamily: 'monospace', letterSpacing: 0.5 }}>
+                            <td style={{ fontSize: 13, fontFamily: 'monospace', letterSpacing: 0.5 }}>
                               {l.application?.aadhaar_last4 ? `••••••••${l.application.aadhaar_last4}` : '—'}
                             </td>
-                            <td style={{ fontSize: 11, minWidth: 160 }}>
+                            <td style={{ fontSize: 12, minWidth: 160 }}>
                               {l.application?.account_holder_name && (
-                                <div style={{ marginBottom: 4, fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>
+                                <div style={{ marginBottom: 4, fontWeight: 800, color: 'var(--navy)', fontSize: 13 }}>
                                   {l.application.account_holder_name}
                                 </div>
                               )}
@@ -2005,7 +2005,7 @@ export default function AdminPage() {
                                 </div>
                               )}
                               {l.application === null && (
-                                <span style={{ color: '#C0392B', fontWeight: 700, fontSize: 11 }}>
+                                <span style={{ color: '#C0392B', fontWeight: 700, fontSize: 12 }}>
                                   ⚠️ No application on file — ask to resubmit at /become-listener
                                 </span>
                               )}
@@ -2013,8 +2013,8 @@ export default function AdminPage() {
                                 <span style={{ color: 'var(--gray)', fontStyle: 'italic' }}>—</span>
                               )}
                             </td>
-                            <td style={{ color: 'var(--gray)', fontSize: 12 }}>{fmtDate(u?.created_at)}</td>
-                            <td style={{ color: 'var(--gray)', fontSize: 12 }}>{fmtDateTime(l.last_sign_in_at)}</td>
+                            <td style={{ color: 'var(--gray)', fontSize: 13 }}>{fmtDate(u?.created_at)}</td>
+                            <td style={{ color: 'var(--gray)', fontSize: 13 }}>{fmtDateTime(l.last_sign_in_at)}</td>
                             <td>{formatRate(l.rate_per_min ?? '—')}</td>
                             <td>{l.rating ? `${l.rating.toFixed(1)} ★` : '—'}</td>
                             <td>{l.total_sessions ?? 0}</td>
@@ -2023,7 +2023,7 @@ export default function AdminPage() {
                               {/* Settled = cleared and payable. Only worth calling out
                                   when it differs from the total. */}
                               {(l.earned_settled ?? 0) !== (l.earned_total ?? 0) && (
-                                <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--gray)' }}>
+                                <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--gray)' }}>
                                   {formatGBP((l.earned_settled ?? 0))} settled
                                 </div>
                               )}
@@ -2056,10 +2056,10 @@ export default function AdminPage() {
                               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                                 {isNeedsResubmission && u?.avatar_url && (['photo', 'selfie', 'image', 'picture', 'display'].some(kw => (l.application?.admin_notes ?? '').toLowerCase().includes(kw))) && (
                                   <div style={{ background: '#FFF8E1', border: '1.5px solid #FFB300', borderRadius: 8, padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 2 }}>
-                                    <div style={{ fontSize: 11, fontWeight: 800, color: '#7A4500' }}>
+                                    <div style={{ fontSize: 12, fontWeight: 800, color: '#7A4500' }}>
                                       ⚠️ Previously approved — stuck due to photo rejection bug
                                     </div>
-                                    <div style={{ fontSize: 11, color: '#5A3300', lineHeight: 1.5 }}>
+                                    <div style={{ fontSize: 12, color: '#5A3300', lineHeight: 1.5 }}>
                                       Click <strong>Restore Approval</strong> to reinstate their account. They will be asked to upload a new photo from their dashboard.
                                     </div>
                                     <button className="btn btn-teal" disabled={busy !== null} onClick={() => userAction(l.user_id, 'restore_listener')}>
@@ -2074,19 +2074,19 @@ export default function AdminPage() {
                                     </button>
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'flex-start' }}>
                                       {/* Quick-fill chips — each appends a standard phrase to the notes input */}
-                                      <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--gray)' }}>What needs fixing? (click to add):</div>
+                                      <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--gray)' }}>What needs fixing? (click to add):</div>
                                       <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                                         {([
                                           { label: '📷 Profile photo', text: 'Please upload a clearer profile photo of yourself.' },
                                           { label: '📝 Bio/info', text: 'Please update your bio or application details.' },
                                           { label: '🏦 Bank details', text: 'Please provide a valid UK sort code and account number.' },
                                         ] as { label: string; text: string }[]).map(({ label, text }) => (
-                                          <button key={label} type="button" style={{ fontSize: 10, padding: '3px 9px', borderRadius: 20, border: '1.5px solid var(--border)', background: 'var(--light)', cursor: 'pointer', fontFamily: 'Karla,sans-serif', fontWeight: 700, color: 'var(--navy)' }}
+                                          <button key={label} type="button" style={{ fontSize: 11, padding: '3px 9px', borderRadius: 20, border: '1.5px solid var(--border)', background: 'var(--light)', cursor: 'pointer', fontFamily: 'Karla,sans-serif', fontWeight: 700, color: 'var(--navy)' }}
                                             onClick={() => setRejectNotesListeners(prev => { const e = prev[l.user_id]?.trim(); return { ...prev, [l.user_id]: e ? `${e} ${text}` : text } })}>
                                             {label}
                                           </button>
                                         ))}
-                                        <button type="button" style={{ fontSize: 10, padding: '3px 9px', borderRadius: 20, border: `1.5px solid ${retakeSelfie[l.user_id] ? '#d4a017' : 'var(--border)'}`, background: retakeSelfie[l.user_id] ? '#FFF3CD' : 'var(--light)', cursor: 'pointer', fontFamily: 'Karla,sans-serif', fontWeight: 700, color: retakeSelfie[l.user_id] ? '#856404' : 'var(--navy)' }}
+                                        <button type="button" style={{ fontSize: 11, padding: '3px 9px', borderRadius: 20, border: `1.5px solid ${retakeSelfie[l.user_id] ? '#d4a017' : 'var(--border)'}`, background: retakeSelfie[l.user_id] ? '#FFF3CD' : 'var(--light)', cursor: 'pointer', fontFamily: 'Karla,sans-serif', fontWeight: 700, color: retakeSelfie[l.user_id] ? '#856404' : 'var(--navy)' }}
                                           title="Requires the applicant to take a new verification selfie"
                                           onClick={() => setRetakeSelfie(prev => ({ ...prev, [l.user_id]: !prev[l.user_id] }))}>
                                           {retakeSelfie[l.user_id] ? '✓ ' : ''}🪪 New verification selfie
@@ -2105,9 +2105,9 @@ export default function AdminPage() {
                                       </button>
                                       {confirmRejectListenersId === l.user_id ? (
                                         <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
-                                          <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--red)' }}>Permanently reject?</span>
-                                          <button className="btn btn-red" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => { setConfirmRejectListenersId(null); userAction(l.user_id, 'reject_listener', rejectNotesListeners[l.user_id]) }}>Yes, reject</button>
-                                          <button className="btn btn-gray" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => setConfirmRejectListenersId(null)}>Cancel</button>
+                                          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--red)' }}>Permanently reject?</span>
+                                          <button className="btn btn-red" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => { setConfirmRejectListenersId(null); userAction(l.user_id, 'reject_listener', rejectNotesListeners[l.user_id]) }}>Yes, reject</button>
+                                          <button className="btn btn-gray" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => setConfirmRejectListenersId(null)}>Cancel</button>
                                         </span>
                                       ) : (
                                         <button className="btn btn-red" disabled={busy !== null || !rejectNotesListeners[l.user_id]?.trim()} onClick={() => setConfirmRejectListenersId(l.user_id)} title="Permanently reject — reason required">
@@ -2121,7 +2121,7 @@ export default function AdminPage() {
                                 {isRejected && (
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                                     {l.application?.admin_notes && (
-                                      <div style={{ background: '#FFF5F5', border: '1.5px solid #FFBDBD', borderRadius: 8, padding: '7px 10px', fontSize: 12, color: '#7a1a1a', fontWeight: 600, lineHeight: 1.5 }}>
+                                      <div style={{ background: '#FFF5F5', border: '1.5px solid #FFBDBD', borderRadius: 8, padding: '7px 10px', fontSize: 13, color: '#7a1a1a', fontWeight: 600, lineHeight: 1.5 }}>
                                         <span style={{ fontWeight: 800, color: '#c0392b' }}>Rejection reason: </span>{l.application.admin_notes}
                                       </div>
                                     )}
@@ -2129,7 +2129,7 @@ export default function AdminPage() {
                                       <button className="btn btn-green" disabled={busy !== null} onClick={() => userAction(l.user_id, 'approve_listener')}>
                                         {busy === `approve_listener:${l.user_id}` ? 'Approving…' : 'Re-approve'}
                                       </button>
-                                      <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--gray)' }}>Or give them a chance to fix and resubmit:</div>
+                                      <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--gray)' }}>Or give them a chance to fix and resubmit:</div>
                                       <div style={{ display: 'flex', gap: 4, alignItems: 'center', flexWrap: 'wrap' }}>
                                       <input
                                         className="reject-input"
@@ -2138,13 +2138,13 @@ export default function AdminPage() {
                                         value={rejectNotesListeners[l.user_id] || ''}
                                         onChange={e => setRejectNotesListeners(prev => ({ ...prev, [l.user_id]: e.target.value }))}
                                       />
-                                      <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 700, color: 'var(--navy)', cursor: 'pointer' }} title="Identity or photo concern — the applicant must take a fresh verification selfie">
+                                      <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 700, color: 'var(--navy)', cursor: 'pointer' }} title="Identity or photo concern — the applicant must take a fresh verification selfie">
                                 <input type="checkbox" checked={!!retakeSelfie[l.user_id]} onChange={e => setRetakeSelfie(prev => ({ ...prev, [l.user_id]: e.target.checked }))} />
                                 New selfie
                               </label>
                               <button
                                         className="btn btn-orange"
-                                        style={{ fontSize: 11 }}
+                                        style={{ fontSize: 12 }}
                                         disabled={busy !== null || !rejectNotesListeners[l.user_id]?.trim()}
                                         title="Give this applicant another chance to fix and resubmit"
                                         onClick={() => userAction(l.user_id, 'request_resubmission', rejectNotesListeners[l.user_id], undefined, { retake_selfie: !!retakeSelfie[l.user_id] })}
@@ -2158,9 +2158,9 @@ export default function AdminPage() {
                                 {l.is_approved && l.pending_avatar_url && (
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 4 }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                                      <span style={{ background: '#fff3cd', color: '#856404', border: '1px solid #ffc107', borderRadius: 4, fontSize: 10, fontWeight: 800, padding: '2px 6px', textTransform: 'uppercase' }}>Pending photo</span>
+                                      <span style={{ background: '#fff3cd', color: '#856404', border: '1px solid #ffc107', borderRadius: 4, fontSize: 11, fontWeight: 800, padding: '2px 6px', textTransform: 'uppercase' }}>Pending photo</span>
                                       {fmtWhen(photoUploadedAt(l.pending_avatar_url)) && (
-                                        <span style={{ fontSize: 10, color: 'var(--gray)', fontWeight: 700 }}>uploaded {fmtWhen(photoUploadedAt(l.pending_avatar_url))}</span>
+                                        <span style={{ fontSize: 11, color: 'var(--gray)', fontWeight: 700 }}>uploaded {fmtWhen(photoUploadedAt(l.pending_avatar_url))}</span>
                                       )}
                                     </div>
                                     {/* Current (live) vs new, side by side, so the admin can compare.
@@ -2174,30 +2174,30 @@ export default function AdminPage() {
                                         return [{ label: 'Current', url: currentUrl }, { label: 'New', url: l.pending_avatar_url }]
                                       })().map(p => (
                                         <a key={p.label} href={p.url || undefined} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', textAlign: 'center' }}>
-                                          <div style={{ width: 72, height: 72, borderRadius: 8, overflow: 'hidden', background: 'var(--light)', border: p.label === 'New' ? '2px solid #d4a017' : '1.5px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, color: 'var(--gray)', fontWeight: 700 }}>
+                                          <div style={{ width: 72, height: 72, borderRadius: 8, overflow: 'hidden', background: 'var(--light)', border: p.label === 'New' ? '2px solid #d4a017' : '1.5px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, color: 'var(--gray)', fontWeight: 700 }}>
                                             {p.url
                                               // eslint-disable-next-line @next/next/no-img-element
                                               ? <img src={p.url} alt={`${p.label} photo`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                               : 'None'}
                                           </div>
-                                          <div style={{ fontSize: 10, fontWeight: 800, color: p.label === 'New' ? '#856404' : 'var(--gray)', marginTop: 2 }}>{p.label}</div>
+                                          <div style={{ fontSize: 11, fontWeight: 800, color: p.label === 'New' ? '#856404' : 'var(--gray)', marginTop: 2 }}>{p.label}</div>
                                         </a>
                                       ))}
                                     </div>
                                     <div className="action-row">
-                                      <button className="btn btn-green" style={{ fontSize: 11 }} disabled={busy !== null} onClick={() => userAction(l.user_id, 'approve_selfie')}>
+                                      <button className="btn btn-green" style={{ fontSize: 12 }} disabled={busy !== null} onClick={() => userAction(l.user_id, 'approve_selfie')}>
                                         {busy === `approve_selfie:${l.user_id}` ? '…' : 'Approve photo'}
                                       </button>
                                     </div>
                                     <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginTop: 6 }}>
                                       <input
                                         className="search-input"
-                                        style={{ flex: 1, padding: '4px 8px', fontSize: 12 }}
+                                        style={{ flex: 1, padding: '4px 8px', fontSize: 13 }}
                                         placeholder="Reason for rejection (required)"
                                         value={photoRejectNotes[l.user_id] || ''}
                                         onChange={e => setPhotoRejectNotes(v => ({ ...v, [l.user_id]: e.target.value }))}
                                       />
-                                      <button className="btn btn-red" style={{ fontSize: 11 }} disabled={busy !== null || !photoRejectNotes[l.user_id]?.trim()} onClick={() => userAction(l.user_id, 'reject_selfie', photoRejectNotes[l.user_id])}>
+                                      <button className="btn btn-red" style={{ fontSize: 12 }} disabled={busy !== null || !photoRejectNotes[l.user_id]?.trim()} onClick={() => userAction(l.user_id, 'reject_selfie', photoRejectNotes[l.user_id])}>
                                         {busy === `reject_selfie:${l.user_id}` ? '…' : 'Reject photo'}
                                       </button>
                                     </div>
@@ -2209,12 +2209,12 @@ export default function AdminPage() {
                                   <div>
                                     {editingBankId === l.user_id ? (
                                       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 2 }}>
-                                        <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 12 }} placeholder="Account holder name" value={bankEditValues.holderName} onChange={e => setBankEditValues(v => ({ ...v, holderName: e.target.value }))} />
-                                        <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 12 }} placeholder="Bank account number *" value={bankEditValues.bank} onChange={e => setBankEditValues(v => ({ ...v, bank: e.target.value }))} />
-                                        <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 12 }} placeholder="IFSC code *" value={bankEditValues.ifsc} onChange={e => setBankEditValues(v => ({ ...v, ifsc: e.target.value.toUpperCase() }))} />
-                                        <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 12 }} placeholder="UPI ID (optional)" value={bankEditValues.upi} onChange={e => setBankEditValues(v => ({ ...v, upi: e.target.value }))} />
+                                        <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 13 }} placeholder="Account holder name" value={bankEditValues.holderName} onChange={e => setBankEditValues(v => ({ ...v, holderName: e.target.value }))} />
+                                        <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 13 }} placeholder="Bank account number *" value={bankEditValues.bank} onChange={e => setBankEditValues(v => ({ ...v, bank: e.target.value }))} />
+                                        <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 13 }} placeholder="IFSC code *" value={bankEditValues.ifsc} onChange={e => setBankEditValues(v => ({ ...v, ifsc: e.target.value.toUpperCase() }))} />
+                                        <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 13 }} placeholder="UPI ID (optional)" value={bankEditValues.upi} onChange={e => setBankEditValues(v => ({ ...v, upi: e.target.value }))} />
                                         <div style={{ display: 'flex', gap: 4 }}>
-                                          <button className="btn btn-teal" style={{ fontSize: 11, padding: '4px 8px' }} disabled={busy !== null || (!bankEditValues.bank.trim() && !bankEditValues.ifsc.trim() && !bankEditValues.holderName.trim() && !bankEditValues.upi.trim())} onClick={() => {
+                                          <button className="btn btn-teal" style={{ fontSize: 12, padding: '4px 8px' }} disabled={busy !== null || (!bankEditValues.bank.trim() && !bankEditValues.ifsc.trim() && !bankEditValues.holderName.trim() && !bankEditValues.upi.trim())} onClick={() => {
                                             setEditingBankId(null)
                                             const payload: Record<string, string | null> = { userId: l.user_id, action: 'update_bank_details' }
                                             if (bankEditValues.holderName.trim()) payload.account_holder_name = bankEditValues.holderName.trim()
@@ -2224,11 +2224,11 @@ export default function AdminPage() {
                                             fetch('/api/admin/users', { method: 'PATCH', headers: { 'Content-Type': 'application/json', ...adminHeaders() }, body: JSON.stringify(payload) })
                                               .then(r => r.json()).then(j => { if (j.ok) { showToast('Payout details saved'); loadListeners(); loadPayouts() } else showToast(j.error || 'Failed to save') })
                                           }}>Save</button>
-                                          <button className="btn btn-gray" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => setEditingBankId(null)}>Cancel</button>
+                                          <button className="btn btn-gray" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => setEditingBankId(null)}>Cancel</button>
                                         </div>
                                       </div>
                                     ) : (
-                                      <button className="btn btn-teal" style={{ fontSize: 11 }} disabled={busy !== null} onClick={() => {
+                                      <button className="btn btn-teal" style={{ fontSize: 12 }} disabled={busy !== null} onClick={() => {
                                         setBankEditValues({
                                           holderName: (l.application as { account_holder_name?: string } | null)?.account_holder_name || '',
                                           bank: l.application?.bank_account || '',
@@ -2253,13 +2253,13 @@ export default function AdminPage() {
                                         value={rejectNotesListeners[l.user_id] || ''}
                                         onChange={e => setRejectNotesListeners(prev => ({ ...prev, [l.user_id]: e.target.value }))}
                                       />
-                                      <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 700, color: 'var(--navy)', cursor: 'pointer' }} title="Identity or photo concern — the applicant must take a fresh verification selfie">
+                                      <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 700, color: 'var(--navy)', cursor: 'pointer' }} title="Identity or photo concern — the applicant must take a fresh verification selfie">
                                 <input type="checkbox" checked={!!retakeSelfie[l.user_id]} onChange={e => setRetakeSelfie(prev => ({ ...prev, [l.user_id]: e.target.checked }))} />
                                 New selfie
                               </label>
                               <button
                                         className="btn btn-orange"
-                                        style={{ fontSize: 11 }}
+                                        style={{ fontSize: 12 }}
                                         disabled={busy !== null || !rejectNotesListeners[l.user_id]?.trim()}
                                         title="Move to Needs Fix so they can resubmit"
                                         onClick={() => userAction(l.user_id, 'request_resubmission', rejectNotesListeners[l.user_id], undefined, { retake_selfie: !!retakeSelfie[l.user_id] })}
@@ -2272,7 +2272,7 @@ export default function AdminPage() {
                                 {/* Per-listener service fee rate override */}
                                 {l.is_approved && (
                                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
-                                    <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--gray)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Service fee</span>
+                                    <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--gray)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Service fee</span>
                                     {editingFeeRateId === l.user_id ? (
                                       <>
                                         <input
@@ -2290,28 +2290,28 @@ export default function AdminPage() {
                                             }
                                             if (e.key === 'Escape') setEditingFeeRateId(null)
                                           }}
-                                          style={{ width: 80, padding: '3px 6px', border: '1.5px solid var(--teal)', borderRadius: 6, fontSize: 12, fontFamily: 'inherit' }}
+                                          style={{ width: 80, padding: '3px 6px', border: '1.5px solid var(--teal)', borderRadius: 6, fontSize: 13, fontFamily: 'inherit' }}
                                           autoFocus
                                         />
-                                        <button className="btn btn-teal" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => {
+                                        <button className="btn btn-teal" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => {
                                           const pct = feeRateInputValue.trim()
                                           const rate = pct === '' ? null : Number(pct) / 100
                                           if (rate !== null && (Number.isNaN(rate) || rate < 0 || rate > 1)) return
                                           setEditingFeeRateId(null)
                                           userAction(l.user_id, 'set_custom_fee_rate', undefined, undefined, { custom_service_fee_rate: rate })
                                         }}>Save</button>
-                                        <button className="btn btn-gray" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => setEditingFeeRateId(null)}>Cancel</button>
+                                        <button className="btn btn-gray" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => setEditingFeeRateId(null)}>Cancel</button>
                                       </>
                                     ) : (
                                       <>
-                                        <span style={{ fontSize: 12, fontWeight: 700, color: l.custom_service_fee_rate != null ? '#856404' : 'var(--gray)', background: l.custom_service_fee_rate != null ? '#fff3cd' : 'transparent', border: l.custom_service_fee_rate != null ? '1px solid #ffc107' : 'none', borderRadius: 4, padding: l.custom_service_fee_rate != null ? '1px 5px' : '0' }}>
+                                        <span style={{ fontSize: 13, fontWeight: 700, color: l.custom_service_fee_rate != null ? '#856404' : 'var(--gray)', background: l.custom_service_fee_rate != null ? '#fff3cd' : 'transparent', border: l.custom_service_fee_rate != null ? '1px solid #ffc107' : 'none', borderRadius: 4, padding: l.custom_service_fee_rate != null ? '1px 5px' : '0' }}>
                                           {l.custom_service_fee_rate != null ? `${Math.round(l.custom_service_fee_rate * 100)}% (custom)` : `${Math.round(LISTENER_SERVICE_FEE_RATE * 100)}% (global default)`}
                                         </span>
-                                        <button className="btn btn-gray" style={{ fontSize: 11, padding: '3px 7px' }} onClick={() => { setFeeRateInputValue(l.custom_service_fee_rate != null ? String(Math.round(l.custom_service_fee_rate * 100)) : ''); setEditingFeeRateId(l.user_id) }}>
+                                        <button className="btn btn-gray" style={{ fontSize: 12, padding: '3px 7px' }} onClick={() => { setFeeRateInputValue(l.custom_service_fee_rate != null ? String(Math.round(l.custom_service_fee_rate * 100)) : ''); setEditingFeeRateId(l.user_id) }}>
                                           {l.custom_service_fee_rate != null ? 'Edit' : 'Override'}
                                         </button>
                                         {l.custom_service_fee_rate != null && (
-                                          <button className="btn btn-gray" style={{ fontSize: 11, padding: '3px 7px', opacity: 0.7 }} onClick={() => userAction(l.user_id, 'set_custom_fee_rate', undefined, undefined, { custom_service_fee_rate: null })}>
+                                          <button className="btn btn-gray" style={{ fontSize: 12, padding: '3px 7px', opacity: 0.7 }} onClick={() => userAction(l.user_id, 'set_custom_fee_rate', undefined, undefined, { custom_service_fee_rate: null })}>
                                             Clear (revert to global)
                                           </button>
                                         )}
@@ -2324,12 +2324,12 @@ export default function AdminPage() {
                                   {!l.users?.phone?.startsWith('DELETE') && (
                                     confirmForcePayoutId === l.user_id ? (
                                       <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
-                                        <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--teal)' }}>Queue {formatGBP(l.payout_available ?? '?')} payout?</span>
-                                        <button className="btn btn-teal" style={{ fontSize: 11, padding: '4px 8px' }} disabled={busy !== null || (l.payout_available ?? 0) <= 0} onClick={() => { setConfirmForcePayoutId(null); userAction(l.user_id, 'force_payout') }}>Yes, queue</button>
-                                        <button className="btn btn-gray" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => setConfirmForcePayoutId(null)}>Cancel</button>
+                                        <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--teal)' }}>Queue {formatGBP(l.payout_available ?? '?')} payout?</span>
+                                        <button className="btn btn-teal" style={{ fontSize: 12, padding: '4px 8px' }} disabled={busy !== null || (l.payout_available ?? 0) <= 0} onClick={() => { setConfirmForcePayoutId(null); userAction(l.user_id, 'force_payout') }}>Yes, queue</button>
+                                        <button className="btn btn-gray" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => setConfirmForcePayoutId(null)}>Cancel</button>
                                       </span>
                                     ) : (
-                                      <button className="btn btn-teal" style={{ fontSize: 12 }} disabled={busy !== null || (l.payout_available ?? 0) <= 0} onClick={() => setConfirmForcePayoutId(l.user_id)} title={(l.payout_available ?? 0) > 0 ? `Pays what is still owed: wallet ${formatGBP(Number((l.users as { wallet_balance?: number } | undefined)?.wallet_balance ?? 0))}, settled earnings ${formatGBP(l.earned_settled ?? 0)} − already paid/requested ${formatGBP(l.payout_claimed ?? 0)}` : 'Nothing owed — already paid out (or no settled earnings)'}>
+                                      <button className="btn btn-teal" style={{ fontSize: 13 }} disabled={busy !== null || (l.payout_available ?? 0) <= 0} onClick={() => setConfirmForcePayoutId(l.user_id)} title={(l.payout_available ?? 0) > 0 ? `Pays what is still owed: wallet ${formatGBP(Number((l.users as { wallet_balance?: number } | undefined)?.wallet_balance ?? 0))}, settled earnings ${formatGBP(l.earned_settled ?? 0)} − already paid/requested ${formatGBP(l.payout_claimed ?? 0)}` : 'Nothing owed — already paid out (or no settled earnings)'}>
                                         Payout {l.payout_available == null ? '' : `${formatGBP(l.payout_available)}`}
                                       </button>
                                     )
@@ -2357,9 +2357,9 @@ export default function AdminPage() {
                                         </button>
                                         {confirmBanId === l.user_id ? (
                                           <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
-                                            <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--red)' }}>Ban this account?</span>
-                                            <button className="btn btn-red" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => { setConfirmBanId(null); userAction(l.user_id, 'ban') }}>Yes, ban</button>
-                                            <button className="btn btn-gray" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => setConfirmBanId(null)}>Cancel</button>
+                                            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--red)' }}>Ban this account?</span>
+                                            <button className="btn btn-red" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => { setConfirmBanId(null); userAction(l.user_id, 'ban') }}>Yes, ban</button>
+                                            <button className="btn btn-gray" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => setConfirmBanId(null)}>Cancel</button>
                                           </span>
                                         ) : (
                                           <button className="btn btn-red" disabled={busy !== null} onClick={() => setConfirmBanId(l.user_id)}>Ban</button>
@@ -2368,9 +2368,9 @@ export default function AdminPage() {
                                     )
                                   )}
                                   {l.users?.phone?.startsWith('DELETE') ? (
-                                    <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--red)', opacity: 0.6 }}>Account deleted</span>
+                                    <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--red)', opacity: 0.6 }}>Account deleted</span>
                                   ) : (
-                                    <button className="btn btn-red" style={{ fontSize: 11, opacity: 0.7 }} disabled={busy !== null} onClick={() => { setDeleteConfirmInput(''); setConfirmDeleteUserId(l.user_id) }}>
+                                    <button className="btn btn-red" style={{ fontSize: 12, opacity: 0.7 }} disabled={busy !== null} onClick={() => { setDeleteConfirmInput(''); setConfirmDeleteUserId(l.user_id) }}>
                                       Delete Account
                                     </button>
                                   )}
@@ -2417,7 +2417,7 @@ export default function AdminPage() {
               {sessionsTotal > 0 && <span className="count-badge">{sessionsTotal}</span>}
             </div>
             {unsettledIds.size > 0 && (
-              <div style={{ background: '#FFF3CD', border: '1.5px solid #FFCA28', borderRadius: 12, padding: '10px 16px', marginBottom: 16, fontSize: 13, fontWeight: 700, color: '#7A4A00' }}>
+              <div style={{ background: '#FFF3CD', border: '1.5px solid #FFCA28', borderRadius: 12, padding: '10px 16px', marginBottom: 16, fontSize: 14, fontWeight: 700, color: '#7A4A00' }}>
                 ⚠️ {unsettledIds.size} session{unsettledIds.size > 1 ? 's' : ''} where the listener was never credited (credit_wallet failed). Look for <strong>⚠️ Fix settlement</strong> buttons below.
               </div>
             )}
@@ -2437,7 +2437,7 @@ export default function AdminPage() {
                     loadSessions(sessionsStatus, sessionsSort, 0, sessionsSortBy, v)
                   }, 400)
                 }}
-                style={{ width: '100%', padding: '9px 14px', borderRadius: 10, border: '1.5px solid #EEDFCB', fontSize: 14, fontFamily: 'inherit', outline: 'none' }}
+                style={{ width: '100%', padding: '9px 14px', borderRadius: 10, border: '1.5px solid #EEDFCB', fontSize: 15, fontFamily: 'inherit', outline: 'none' }}
               />
             </div>
             <div className="filter-row">
@@ -2498,21 +2498,21 @@ export default function AdminPage() {
                   <tbody>
                     {sessions.map((s: SessionRow) => (
                       <tr key={s.id} style={s.crisis_flagged ? { background: '#FFF0F0' } : undefined}>
-                        <td style={{ color: 'var(--gray)', fontSize: 12 }}>{fmtDate(s.created_at)}</td>
+                        <td style={{ color: 'var(--gray)', fontSize: 13 }}>{fmtDate(s.created_at)}</td>
                         <td>
                           <div>{s.seeker?.name || s.seeker_id.slice(0, 8) + '…'}</div>
-                          {s.seeker?.phone && <div style={{ fontSize: 11, color: 'var(--gray)' }}>{s.seeker.phone}</div>}
+                          {s.seeker?.phone && <div style={{ fontSize: 12, color: 'var(--gray)' }}>{s.seeker.phone}</div>}
                         </td>
                         <td>
                           <div>{s.listener?.name || s.listener_id.slice(0, 8) + '…'}</div>
-                          {s.listener?.phone && <div style={{ fontSize: 11, color: 'var(--gray)' }}>{s.listener.phone}</div>}
+                          {s.listener?.phone && <div style={{ fontSize: 12, color: 'var(--gray)' }}>{s.listener.phone}</div>}
                         </td>
                         <td>
                           {s.booked_via === 'talk'
                             ? <span className="badge badge-orange" title="Booked through Talk now (/talk). Hop = which listener this was in that search.">⚡ Talk now{s.talk_hop ? ` · hop ${s.talk_hop}` : ''}</span>
                             : s.booked_via === 'browse'
                               ? <span className="badge badge-gray" title="Booked directly from a listener's profile (/browse)">Browse</span>
-                              : <span style={{ fontSize: 11, color: 'var(--gray)' }} title="Booked before this was recorded (migration 071, 16 Oct 2026)">not recorded</span>}
+                              : <span style={{ fontSize: 12, color: 'var(--gray)' }} title="Booked before this was recorded (migration 071, 16 Oct 2026)">not recorded</span>}
                         </td>
                         <td><span className="badge badge-teal">{s.session_type}</span></td>
                         <td>{(() => {
@@ -2526,7 +2526,7 @@ export default function AdminPage() {
                               return (
                                 <span title={`Booked: ${s.duration_mins} min — Actual: ${billedMins} min`}>
                                   <span style={{ color: 'var(--orange)', fontWeight: 600 }}>{billedMins}</span>
-                                  <span style={{ color: 'var(--gray)', fontSize: 11 }}>/{s.duration_mins} min</span>
+                                  <span style={{ color: 'var(--gray)', fontSize: 12 }}>/{s.duration_mins} min</span>
                                 </span>
                               )
                             }
@@ -2581,10 +2581,10 @@ export default function AdminPage() {
 
                                   return (
                                     <span title={tooltip}>
-                                      {isNri && <span style={{ fontSize: 9, background: '#FFF6E8', color: '#C2471A', borderRadius: 3, padding: '1px 4px', marginRight: 4, fontWeight: 800 }}>NRI</span>}
+                                      {isNri && <span style={{ fontSize: 10, background: '#FFF6E8', color: '#C2471A', borderRadius: 3, padding: '1px 4px', marginRight: 4, fontWeight: 800 }}>NRI</span>}
                                       {formatGBP(listenerNet)}
-                                      <span style={{ fontSize: 10, color: 'var(--green)', marginLeft: 3 }}>+{formatGBP(howWasYourDayEarned)}</span>
-                                      {isEarlyExit && <span style={{ fontSize: 10, color: 'var(--orange)', marginLeft: 3 }}>↩{formatGBP(refund)}</span>}
+                                      <span style={{ fontSize: 11, color: 'var(--green)', marginLeft: 3 }}>+{formatGBP(howWasYourDayEarned)}</span>
+                                      {isEarlyExit && <span style={{ fontSize: 11, color: 'var(--orange)', marginLeft: 3 }}>↩{formatGBP(refund)}</span>}
                                     </span>
                                   )
                                 }
@@ -2621,7 +2621,7 @@ export default function AdminPage() {
                                   return (
                                     <span title={`Seeker held ${formatGBP(s.amount_held)} · Projected listener ${formatGBP(listenerNet)} (${Math.round(activeFeeRate * 100)}% svc fee ${formatGBP(serviceFee)})${isNriActive ? ` · NRI margin ${formatGBP(nriMargin)}` : ''} · How Was Your Day ~${formatGBP(platformTotal)}`}>
                                       ~{formatGBP(listenerNet)}
-                                      <span style={{ fontSize: 10, color: 'var(--green)', marginLeft: 3 }}>+{formatGBP(platformTotal)}</span>
+                                      <span style={{ fontSize: 11, color: 'var(--green)', marginLeft: 3 }}>+{formatGBP(platformTotal)}</span>
                                     </span>
                                   )
                                 }
@@ -2645,8 +2645,8 @@ export default function AdminPage() {
                                 return (
                                   <span title={`Seeker held ${formatGBP(s.amount_held)}${isEarlyExit ? ` · ${billedMins}/${s.duration_mins} min used · Listener earned ${formatGBP(listenerEarning)} · Refund ${formatGBP(refund)}` : ` · Listener earned ${formatGBP(listenerEarning)}`} · Platform fee ${formatGBP(platformFee)}`}>
                                     {formatGBP(listenerEarning)}
-                                    {platformFee > 0 && <span style={{ fontSize: 10, color: 'var(--gray)', marginLeft: 3 }}>+{formatGBP(platformFee)}</span>}
-                                    {isEarlyExit && <span style={{ fontSize: 10, color: 'var(--orange)', marginLeft: 3 }}>↩{formatGBP(refund)}</span>}
+                                    {platformFee > 0 && <span style={{ fontSize: 11, color: 'var(--gray)', marginLeft: 3 }}>+{formatGBP(platformFee)}</span>}
+                                    {isEarlyExit && <span style={{ fontSize: 11, color: 'var(--orange)', marginLeft: 3 }}>↩{formatGBP(refund)}</span>}
                                   </span>
                                 )
                               })()
@@ -2661,7 +2661,7 @@ export default function AdminPage() {
                               : <span className="badge badge-gray">{s.status}</span>}
                           {(() => {
                             const e = sessionEndLabel(s)
-                            return e ? <div style={{ fontSize: 11, fontWeight: 700, marginTop: 4, color: e.color }}>{e.text}{e.hint && <span style={{ fontWeight: 500, color: 'var(--gray)' }}> · {e.hint}</span>}</div> : null
+                            return e ? <div style={{ fontSize: 12, fontWeight: 700, marginTop: 4, color: e.color }}>{e.text}{e.hint && <span style={{ fontWeight: 500, color: 'var(--gray)' }}> · {e.hint}</span>}</div> : null
                           })()}
                           {s.request_push && (() => {
                             const p = s.request_push
@@ -2673,7 +2673,7 @@ export default function AdminPage() {
                               : ok ? `Alert sent to ${delivered}/${devices} device${devices === 1 ? '' : 's'}`
                               : `Alert failed: ${p.errors?.[0] || 'unknown'}`
                             const why = devices === 0 ? s.listener_push_error : null
-                            return <div style={{ fontSize: 11, fontWeight: 700, marginTop: 4, color: ok ? 'var(--teal)' : 'var(--red)' }}>{ok ? '🔔' : '🔕'} {text}
+                            return <div style={{ fontSize: 12, fontWeight: 700, marginTop: 4, color: ok ? 'var(--teal)' : 'var(--red)' }}>{ok ? '🔔' : '🔕'} {text}
                               {why && <div style={{ fontWeight: 500, color: 'var(--gray)', maxWidth: 260, wordBreak: 'break-word' }}>Why: {why.error}{why.at ? ` (${new Date(why.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })})` : ''}</div>}
                             </div>
                           })()}
@@ -2681,7 +2681,7 @@ export default function AdminPage() {
                             <div style={{ marginTop: 4 }}>
                               <button
                                 className="btn btn-orange"
-                                style={{ padding: '3px 10px', fontSize: 11 }}
+                                style={{ padding: '3px 10px', fontSize: 12 }}
                                 disabled={fixingSettlement === s.id}
                                 title="Listener was never credited — click to rerun settlement"
                                 onClick={async () => {
@@ -2710,7 +2710,7 @@ export default function AdminPage() {
                         </td>
                         {isPrimaryAdmin && (
                           <td>
-                            <button className="btn btn-gray" style={{ padding: '4px 12px', fontSize: 12 }} onClick={() => loadTranscript(s)}>
+                            <button className="btn btn-gray" style={{ padding: '4px 12px', fontSize: 13 }} onClick={() => loadTranscript(s)}>
                               View
                             </button>
                           </td>
@@ -2782,7 +2782,7 @@ export default function AdminPage() {
                     })()}
                   </div>
                 </div>
-                <button className="btn btn-gray" style={{ padding: '4px 12px', fontSize: 12 }} onClick={() => setTranscriptSession(null)}>Close</button>
+                <button className="btn btn-gray" style={{ padding: '4px 12px', fontSize: 13 }} onClick={() => setTranscriptSession(null)}>Close</button>
               </div>
               {transcriptLoading ? (
                 <div className="skeleton" style={{ height: 120 }} />
@@ -2855,8 +2855,8 @@ export default function AdminPage() {
                   </span>
                 </div>
                 <div style={{ background: 'var(--light)', borderRadius: 10, padding: '10px 12px', marginBottom: 12 }}>
-                  <div style={{ fontSize: 13, color: '#3A4A66', lineHeight: 1.6 }}>{r.description}</div>
-                  <div style={{ fontSize: 11, color: 'var(--gray)', marginTop: 6, fontWeight: 600 }}>{fmtDate(r.created_at)}</div>
+                  <div style={{ fontSize: 14, color: '#3A4A66', lineHeight: 1.6 }}>{r.description}</div>
+                  <div style={{ fontSize: 12, color: 'var(--gray)', marginTop: 6, fontWeight: 600 }}>{fmtDate(r.created_at)}</div>
                 </div>
                 {r.status === 'pending' && (
                   <div className="action-row">
@@ -2884,22 +2884,22 @@ export default function AdminPage() {
               {payouts.length > 0 && <span className="count-badge">{payouts.length}</span>}
             </div>
             {rzpxEnabled ? (
-              <div style={{ background: '#EDFAF3', border: '1.5px solid #A7E3C4', borderRadius: 12, padding: '12px 16px', marginBottom: 16, fontSize: 13, fontWeight: 600, color: '#14532D', lineHeight: 1.6 }}>
+              <div style={{ background: '#EDFAF3', border: '1.5px solid #A7E3C4', borderRadius: 12, padding: '12px 16px', marginBottom: 16, fontSize: 14, fontWeight: 600, color: '#14532D', lineHeight: 1.6 }}>
                 <strong>⚡ RazorpayX automated payouts active:</strong> clicking <strong>Pay via UPI</strong> transfers the money to the listener&apos;s UPI id directly from your RazorpayX balance and marks the request paid. Keep the RazorpayX balance topped up — low-balance payouts queue until the next top-up.
               </div>
             ) : (
-              <div style={{ background: '#FFF8E7', border: '1.5px solid #FFD580', borderRadius: 12, padding: '12px 16px', marginBottom: 16, fontSize: 13, fontWeight: 600, color: '#7A5000', lineHeight: 1.6 }}>
+              <div style={{ background: '#FFF8E7', border: '1.5px solid #FFD580', borderRadius: 12, padding: '12px 16px', marginBottom: 16, fontSize: 14, fontWeight: 600, color: '#7A5000', lineHeight: 1.6 }}>
                 <strong>Manual payout process:</strong> Payouts are NOT processed automatically. Transfer funds via UPI/NEFT to the UPI id shown on each request, then click <strong>Mark Paid</strong> to update the internal ledger. (To automate: activate RazorpayX and set <code>RAZORPAYX_ACCOUNT_NUMBER</code> in Vercel.)
               </div>
             )}
             {kpis && payouts.length > 0 && (
               <div style={{ background: 'white', border: '1.5px solid var(--border)', borderRadius: 12, padding: '12px 18px', marginBottom: 16, display: 'flex', gap: 32 }}>
                 <div>
-                  <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--gray)', textTransform: 'uppercase', letterSpacing: '.06em' }}>Total Pending</div>
+                  <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--gray)', textTransform: 'uppercase', letterSpacing: '.06em' }}>Total Pending</div>
                   <div style={{ fontSize: 22, fontWeight: 900, color: 'var(--orange)' }}>{fmtRs(kpis.payouts.pendingAmountRupees)}</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--gray)', textTransform: 'uppercase', letterSpacing: '.06em' }}>Total Paid Out</div>
+                  <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--gray)', textTransform: 'uppercase', letterSpacing: '.06em' }}>Total Paid Out</div>
                   <div style={{ fontSize: 22, fontWeight: 900, color: 'var(--navy)' }}>{fmtRs(kpis.payouts.totalPaidRupees)}</div>
                 </div>
               </div>
@@ -2914,10 +2914,10 @@ export default function AdminPage() {
               <div key={p.id} style={{ background: 'white', border: `1.5px solid ${p.bank?.account_holder_name ? 'var(--border)' : '#FFD9A0'}`, borderRadius: 16, padding: '16px 20px', marginBottom: 12, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
                 <div style={{ flex: 1 }}>
                   {/* Listener display name + phone + date */}
-                  <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--navy)' }}>{p.users?.name || '—'}
-                    <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--gray)', marginLeft: 8 }}>(display name)</span>
+                  <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--navy)' }}>{p.users?.name || '—'}
+                    <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--gray)', marginLeft: 8 }}>(display name)</span>
                   </div>
-                  <div style={{ fontSize: 12, color: 'var(--gray)', fontWeight: 600, marginTop: 2 }}>
+                  <div style={{ fontSize: 13, color: 'var(--gray)', fontWeight: 600, marginTop: 2 }}>
                     {p.users?.phone ? <span style={{ marginRight: 8 }}>Phone: {p.users.phone}</span> : null}
                     {p.users?.email ? <span style={{ marginRight: 8 }}>{p.users.email}</span> : null}
                     {p.created_at ? <span>Requested {fmtDate(p.created_at)}</span> : null}
@@ -2926,27 +2926,27 @@ export default function AdminPage() {
                   {/* Account holder name — the legal name on the bank account */}
                   <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                     {p.bank?.account_holder_name ? (
-                      <div style={{ fontSize: 14, fontWeight: 800, color: '#1A5F1A', background: '#E8F8E8', border: '1px solid #B2DEB2', borderRadius: 8, padding: '4px 10px' }}>
+                      <div style={{ fontSize: 15, fontWeight: 800, color: '#1A5F1A', background: '#E8F8E8', border: '1px solid #B2DEB2', borderRadius: 8, padding: '4px 10px' }}>
                         A/C Holder: {p.bank.account_holder_name}
                       </div>
                     ) : (
-                      <div style={{ fontSize: 13, fontWeight: 700, color: '#7A5C00', background: '#FFF8EC', border: '1px solid #FFD9A0', borderRadius: 8, padding: '4px 10px', display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <div style={{ fontSize: 14, fontWeight: 700, color: '#7A5C00', background: '#FFF8EC', border: '1px solid #FFD9A0', borderRadius: 8, padding: '4px 10px', display: 'flex', alignItems: 'center', gap: 6 }}>
                         ⚠️ Account holder name missing
                         {editingPayoutHolderNameId === p.id ? (
                           <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
-                            <input className="search-input" style={{ minWidth: 160, padding: '3px 8px', fontSize: 12 }} placeholder="Legal name on bank account" value={payoutHolderNameValue} onChange={e => setPayoutHolderNameValue(e.target.value)} autoFocus />
-                            <button style={{ fontSize: 11, fontWeight: 800, color: 'white', background: 'var(--teal)', border: 'none', borderRadius: 6, padding: '3px 10px', cursor: 'pointer' }} disabled={!payoutHolderNameValue.trim()} onClick={() => {
+                            <input className="search-input" style={{ minWidth: 160, padding: '3px 8px', fontSize: 13 }} placeholder="Legal name on bank account" value={payoutHolderNameValue} onChange={e => setPayoutHolderNameValue(e.target.value)} autoFocus />
+                            <button style={{ fontSize: 12, fontWeight: 800, color: 'white', background: 'var(--teal)', border: 'none', borderRadius: 6, padding: '3px 10px', cursor: 'pointer' }} disabled={!payoutHolderNameValue.trim()} onClick={() => {
                               const n = payoutHolderNameValue.trim()
                               setEditingPayoutHolderNameId(null)
                               setPayoutHolderNameValue('')
                               fetch('/api/admin/users', { method: 'PATCH', headers: adminHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify({ userId: p.user_id, action: 'update_bank_details', account_holder_name: n }) })
                                 .then(r => r.json()).then(j => { if (j.ok) { setPayouts(prev => prev.map(x => x.id === p.id ? { ...x, bank: { ...x.bank, account_holder_name: n } } : x)); setToast('Saved.') } else setToast(j.error || 'Failed') })
                             }}>Save</button>
-                            <button style={{ fontSize: 11, fontWeight: 800, color: 'var(--gray)', background: 'transparent', border: '1px solid var(--border)', borderRadius: 6, padding: '3px 8px', cursor: 'pointer' }} onClick={() => { setEditingPayoutHolderNameId(null); setPayoutHolderNameValue('') }}>Cancel</button>
+                            <button style={{ fontSize: 12, fontWeight: 800, color: 'var(--gray)', background: 'transparent', border: '1px solid var(--border)', borderRadius: 6, padding: '3px 8px', cursor: 'pointer' }} onClick={() => { setEditingPayoutHolderNameId(null); setPayoutHolderNameValue('') }}>Cancel</button>
                           </span>
                         ) : (
                           <button
-                            style={{ fontSize: 11, fontWeight: 800, color: 'var(--teal)', background: 'transparent', border: '1px solid var(--teal)', borderRadius: 6, padding: '1px 8px', cursor: 'pointer' }}
+                            style={{ fontSize: 12, fontWeight: 800, color: 'var(--teal)', background: 'transparent', border: '1px solid var(--teal)', borderRadius: 6, padding: '1px 8px', cursor: 'pointer' }}
                             onClick={() => { setPayoutHolderNameValue(''); setEditingPayoutHolderNameId(p.id) }}
                           >+ Add name</button>
                         )}
@@ -2970,12 +2970,12 @@ export default function AdminPage() {
                     return (
                       <>
                         {isVpa && (
-                          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--teal)', marginTop: 4, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                          <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--teal)', marginTop: 4, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                             UPI: <span style={pill}>{p.upi_id}</span>
                             {!rzpxEnabled && (
                               <a
                                 href={`upi://pay?pa=${encodeURIComponent(p.upi_id!)}&pn=${encodeURIComponent(p.bank?.account_holder_name || p.users?.name || 'How Was Your Day Listener')}&am=${encodeURIComponent(String(p.amount))}&cu=INR&tn=${encodeURIComponent('How Was Your Day listener payout')}`}
-                                style={{ background: 'var(--teal)', color: 'white', padding: '3px 12px', borderRadius: 20, fontSize: 12, fontWeight: 800, textDecoration: 'none' }}
+                                style={{ background: 'var(--teal)', color: 'white', padding: '3px 12px', borderRadius: 20, fontSize: 13, fontWeight: 800, textDecoration: 'none' }}
                               >
                                 📲 Pay in UPI app
                               </a>
@@ -2983,14 +2983,14 @@ export default function AdminPage() {
                           </div>
                         )}
                         {acct && ifsc && (
-                          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--navy)', marginTop: 4, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                          <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--navy)', marginTop: 4, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                             🏦 A/C: <span style={pill}>{acct}</span>
                             Sort code: <span style={pill}>{ifsc}</span>
-                            <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--gray)' }}>transfer via your bank app (IMPS/NEFT), then Mark Paid</span>
+                            <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--gray)' }}>transfer via your bank app (IMPS/NEFT), then Mark Paid</span>
                           </div>
                         )}
                         {!isVpa && !(acct && ifsc) && (
-                          <div style={{ fontSize: 13, fontWeight: 700, color: '#C0392B', marginTop: 4 }}>
+                          <div style={{ fontSize: 14, fontWeight: 700, color: '#C0392B', marginTop: 4 }}>
                             ⚠️ No payout method on file — check their listener application or contact them for UPI/bank details.
                           </div>
                         )}
@@ -3006,10 +3006,10 @@ export default function AdminPage() {
                   </button>
                   {confirmRejectPayoutId === p.id ? (
                     <span style={{ display: 'inline-flex', flexDirection: 'column', gap: 4, alignItems: 'flex-end' }}>
-                      <input className="search-input" style={{ minWidth: 180, padding: '3px 8px', fontSize: 12 }} placeholder="Reason (shown to listener)" value={rejectPayoutReason} onChange={e => setRejectPayoutReason(e.target.value)} autoFocus />
+                      <input className="search-input" style={{ minWidth: 180, padding: '3px 8px', fontSize: 13 }} placeholder="Reason (shown to listener)" value={rejectPayoutReason} onChange={e => setRejectPayoutReason(e.target.value)} autoFocus />
                       <span style={{ display: 'inline-flex', gap: 4 }}>
-                        <button className="btn btn-red" style={{ fontSize: 11, padding: '4px 8px' }} disabled={busy !== null} onClick={() => { const r = rejectPayoutReason; setConfirmRejectPayoutId(null); setRejectPayoutReason(''); adminAction('reject_payout', p.id, `Rejected ${formatGBP(p.amount)} payout — balance returned`, r || undefined) }}>Confirm Reject</button>
-                        <button className="btn btn-gray" style={{ fontSize: 11, padding: '4px 8px' }} onClick={() => { setConfirmRejectPayoutId(null); setRejectPayoutReason('') }}>Cancel</button>
+                        <button className="btn btn-red" style={{ fontSize: 12, padding: '4px 8px' }} disabled={busy !== null} onClick={() => { const r = rejectPayoutReason; setConfirmRejectPayoutId(null); setRejectPayoutReason(''); adminAction('reject_payout', p.id, `Rejected ${formatGBP(p.amount)} payout — balance returned`, r || undefined) }}>Confirm Reject</button>
+                        <button className="btn btn-gray" style={{ fontSize: 12, padding: '4px 8px' }} onClick={() => { setConfirmRejectPayoutId(null); setRejectPayoutReason('') }}>Cancel</button>
                       </span>
                     </span>
                   ) : (
@@ -3040,28 +3040,28 @@ export default function AdminPage() {
             ) : refunds.map((r: RefundRow) => (
               <div key={r.id} style={{ background: 'white', border: '1.5px solid var(--border)', borderRadius: 16, padding: '16px 20px', marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--navy)' }}>{r.users?.name || '—'}</div>
-                  <div style={{ fontSize: 12, color: 'var(--gray)', fontWeight: 600, marginTop: 2 }}>
+                  <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--navy)' }}>{r.users?.name || '—'}</div>
+                  <div style={{ fontSize: 13, color: 'var(--gray)', fontWeight: 600, marginTop: 2 }}>
                     {r.users?.email ? <span style={{ marginRight: 8 }}>{r.users.email}</span> : null}
                     {r.created_at ? <span>Requested {fmtDate(r.created_at)}</span> : null}
                   </div>
                   {r.reason && (
-                    <div style={{ fontSize: 13, color: 'var(--gray)', marginTop: 4 }}>Reason: {r.reason}</div>
+                    <div style={{ fontSize: 14, color: 'var(--gray)', marginTop: 4 }}>Reason: {r.reason}</div>
                   )}
                   {r.razorpay_payment_id ? (
-                    <div style={{ fontSize: 11, color: 'var(--teal)', marginTop: 4, fontWeight: 700 }}>
+                    <div style={{ fontSize: 12, color: 'var(--teal)', marginTop: 4, fontWeight: 700 }}>
                       Latest recharge: <span style={{ fontFamily: 'monospace' }}>{r.razorpay_payment_id}</span>
                       <span style={{ marginLeft: 6, color: 'var(--gray)' }}>· refund is split across recharges if needed</span>
                     </div>
                   ) : (
-                    <div style={{ fontSize: 11, color: 'var(--orange)', marginTop: 4, fontWeight: 700 }}>
+                    <div style={{ fontSize: 12, color: 'var(--orange)', marginTop: 4, fontWeight: 700 }}>
                       ⚠ No payment ID — issue refund manually in Razorpay dashboard
                     </div>
                   )}
                   {r.admin_notes && (
-                    <div style={{ fontSize: 12, color: 'var(--red)', marginTop: 6, fontWeight: 700 }}>{r.admin_notes}</div>
+                    <div style={{ fontSize: 13, color: 'var(--red)', marginTop: 6, fontWeight: 700 }}>{r.admin_notes}</div>
                   )}
-                  <div style={{ fontSize: 11, color: 'var(--gray)', marginTop: 4 }}>
+                  <div style={{ fontSize: 12, color: 'var(--gray)', marginTop: 4 }}>
                     This amount is already out of the user&apos;s wallet. Rejecting puts it back.
                   </div>
                 </div>
@@ -3114,24 +3114,24 @@ export default function AdminPage() {
               <span className="count-badge">{completedPayouts.length}</span>
             </div>
             <div style={{ background: 'white', border: '1.5px solid var(--border)', borderRadius: 16, overflow: 'hidden' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
                 <thead>
                   <tr style={{ background: 'var(--light)' }}>
-                    <th style={{ padding: '10px 14px', textAlign: 'left', fontWeight: 800, color: 'var(--navy)', fontSize: 11 }}>Name</th>
-                    <th style={{ padding: '10px 14px', textAlign: 'left', fontWeight: 800, color: 'var(--navy)', fontSize: 11 }}>Phone</th>
-                    <th style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 800, color: 'var(--navy)', fontSize: 11 }}>Amount</th>
-                    <th style={{ padding: '10px 14px', textAlign: 'left', fontWeight: 800, color: 'var(--navy)', fontSize: 11 }}>Requested</th>
-                    <th style={{ padding: '10px 14px', textAlign: 'left', fontWeight: 800, color: 'var(--navy)', fontSize: 11 }}>Paid</th>
+                    <th style={{ padding: '10px 14px', textAlign: 'left', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>Name</th>
+                    <th style={{ padding: '10px 14px', textAlign: 'left', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>Phone</th>
+                    <th style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>Amount</th>
+                    <th style={{ padding: '10px 14px', textAlign: 'left', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>Requested</th>
+                    <th style={{ padding: '10px 14px', textAlign: 'left', fontWeight: 800, color: 'var(--navy)', fontSize: 12 }}>Paid</th>
                   </tr>
                 </thead>
                 <tbody>
                   {completedPayouts.map(cp => (
                     <tr key={cp.id} style={{ borderTop: '1px solid var(--border)' }}>
                       <td style={{ padding: '10px 14px', fontWeight: 700, color: 'var(--navy)' }}>{cp.name || '—'}</td>
-                      <td style={{ padding: '10px 14px', color: 'var(--gray)', fontWeight: 600, fontFamily: 'monospace', fontSize: 12 }}>{cp.phone || '—'}</td>
+                      <td style={{ padding: '10px 14px', color: 'var(--gray)', fontWeight: 600, fontFamily: 'monospace', fontSize: 13 }}>{cp.phone || '—'}</td>
                       <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 800, color: 'var(--navy)' }}>{formatGBP(fmt(cp.amount))}</td>
-                      <td style={{ padding: '10px 14px', color: 'var(--gray)', fontWeight: 600, fontSize: 12 }}>{fmtDateTime(cp.created_at)}</td>
-                      <td style={{ padding: '10px 14px', color: 'var(--green)', fontWeight: 700, fontSize: 12 }}>{fmtDateTime(cp.processed_at)}</td>
+                      <td style={{ padding: '10px 14px', color: 'var(--gray)', fontWeight: 600, fontSize: 13 }}>{fmtDateTime(cp.created_at)}</td>
+                      <td style={{ padding: '10px 14px', color: 'var(--green)', fontWeight: 700, fontSize: 13 }}>{fmtDateTime(cp.processed_at)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -3177,10 +3177,10 @@ export default function AdminPage() {
                 </div>
                 <div style={{ display: 'flex', gap: 12, marginBottom: 12 }}>
                   {v.selfie_url && (
-                    <a href={v.selfie_url} target="_blank" rel="noopener" style={{ fontSize: 12, fontWeight: 700, color: 'var(--teal)' }}>Selfie</a>
+                    <a href={v.selfie_url} target="_blank" rel="noopener" style={{ fontSize: 13, fontWeight: 700, color: 'var(--teal)' }}>Selfie</a>
                   )}
                   {v.id_doc_url && (
-                    <a href={v.id_doc_url} target="_blank" rel="noopener" style={{ fontSize: 12, fontWeight: 700, color: 'var(--teal)' }}>ID Document</a>
+                    <a href={v.id_doc_url} target="_blank" rel="noopener" style={{ fontSize: 13, fontWeight: 700, color: 'var(--teal)' }}>ID Document</a>
                   )}
                 </div>
                 {v.status === 'pending' && (
@@ -3202,7 +3202,7 @@ export default function AdminPage() {
                   </>
                 )}
                 {v.admin_notes && (
-                  <div style={{ marginTop: 8, fontSize: 12, color: 'var(--gray)', fontWeight: 600 }}>Note: {v.admin_notes}</div>
+                  <div style={{ marginTop: 8, fontSize: 13, color: 'var(--gray)', fontWeight: 600 }}>Note: {v.admin_notes}</div>
                 )}
               </div>
             ))}
@@ -3224,7 +3224,7 @@ export default function AdminPage() {
                 <button className="btn btn-teal" onClick={() => loadLounge()}>↻ Refresh</button>
               </div>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--gray)', fontWeight: 700, marginBottom: 12 }}>
+            <p style={{ fontSize: 13, color: 'var(--gray)', fontWeight: 700, marginBottom: 12 }}>
               Admin-only view. Listeners see each other by display name only — never phone numbers. Deleting removes the message for everyone.
             </p>
             {loungeHasMore && (
@@ -3246,14 +3246,14 @@ export default function AdminPage() {
                     <td style={{ whiteSpace: 'nowrap' }}>{fmtDateTime(m.created_at)}</td>
                     <td>
                       <div style={{ fontWeight: 800, color: 'var(--navy)' }}>{m.sender.name || '—'}</div>
-                      <div style={{ color: 'var(--gray)', fontSize: 12 }}>{m.sender.phone || '—'}</div>
-                      <div style={{ fontSize: 11, fontWeight: 700, color: m.sender.listener_status === 'active listener' && !m.sender.account_suspended ? 'var(--teal)' : 'var(--red)' }}>
+                      <div style={{ color: 'var(--gray)', fontSize: 13 }}>{m.sender.phone || '—'}</div>
+                      <div style={{ fontSize: 12, fontWeight: 700, color: m.sender.listener_status === 'active listener' && !m.sender.account_suspended ? 'var(--teal)' : 'var(--red)' }}>
                         {m.sender.account_suspended ? 'account suspended' : m.sender.listener_status}
                       </div>
                     </td>
                     <td style={{ maxWidth: 480, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
                       {m.content}
-                      {m.deleted_at && <div style={{ fontSize: 11, color: 'var(--red)', fontWeight: 700, marginTop: 4 }}>Deleted {fmtDateTime(m.deleted_at)} by {m.deleted_by}</div>}
+                      {m.deleted_at && <div style={{ fontSize: 12, color: 'var(--red)', fontWeight: 700, marginTop: 4 }}>Deleted {fmtDateTime(m.deleted_at)} by {m.deleted_by}</div>}
                     </td>
                     <td style={{ color: m.reports ? 'var(--red)' : 'var(--gray)', fontWeight: 800 }}>{m.reports || '—'}</td>
                     <td>
@@ -3280,8 +3280,8 @@ export default function AdminPage() {
               </div>
             </div>
             {qualityLoading ? <div className="kpi-grid">{Array.from({length:8}).map((_,i)=><div key={i} className="skeleton" style={{height:90}} />)}</div> : qualitySummary ? <>
-              <p style={{fontSize:12,color:'var(--gray)',fontWeight:700,marginBottom:16}}>Quality for {qualityWindow==='today'?'today':qualityWindow==='7d'?'the last 7 days':qualityWindow==='30d'?'the last 30 days':qualityWindow==='90d'?'the last 90 days':'all time'}. Cohort rates only include matured cohorts.</p>
-              <div className="section-title" style={{fontSize:15}}>Customer outcome</div>
+              <p style={{fontSize:13,color:'var(--gray)',fontWeight:700,marginBottom:16}}>Quality for {qualityWindow==='today'?'today':qualityWindow==='7d'?'the last 7 days':qualityWindow==='30d'?'the last 30 days':qualityWindow==='90d'?'the last 90 days':'all time'}. Cohort rates only include matured cohorts.</p>
+              <div className="section-title" style={{fontSize:16}}>Customer outcome</div>
               <div className="kpi-grid" style={{marginBottom:24}}>
                 <div className="kpi-card"><div className="kpi-label">Trial → Paid · 7d</div><div className="kpi-value">{qualitySummary.trial_to_paid_7d.pct==null?'—':`${qualitySummary.trial_to_paid_7d.pct}%`}</div><div className="kpi-sub">{qualitySummary.trial_to_paid_7d.converted}/{qualitySummary.trial_to_paid_7d.eligible} matured trials</div></div>
                 <div className="kpi-card"><div className="kpi-label">Trial → Paid · 24h</div><div className="kpi-value">{qualitySummary.trial_to_paid_24h.pct==null?'—':`${qualitySummary.trial_to_paid_24h.pct}%`}</div><div className="kpi-sub">{qualitySummary.trial_to_paid_24h.converted}/{qualitySummary.trial_to_paid_24h.eligible} matured trials</div></div>
@@ -3292,12 +3292,12 @@ export default function AdminPage() {
                 <div className="kpi-card"><div className="kpi-label">3+ paid sessions</div><div className="kpi-value">{fmt(qualitySummary.three_plus_paid_seekers)}</div><div className="kpi-sub">{qualitySummary.three_plus_rate_pct==null?'—':`${qualitySummary.three_plus_rate_pct}% of paid seekers`}</div></div>
                 <div className="kpi-card"><div className="kpi-label">5+ paid sessions</div><div className="kpi-value">{fmt(qualitySummary.five_plus_paid_seekers)}</div></div>
               </div>
-              <div className="section-title" style={{fontSize:15}}>Listener quality</div>
+              <div className="section-title" style={{fontSize:16}}>Listener quality</div>
               <div className="table-wrap" style={{marginBottom:28}}><table><thead><tr><th>Listener</th><th>Paid</th><th>Unique seekers</th><th>2nd-session %</th><th>3+ seekers</th><th>Rating</th><th>Rated</th><th>Reports / 100</th><th>Refunds / 100</th><th>Blocks / 100</th><th>Short voice</th><th>Avg duration</th><th>Earnings</th></tr></thead><tbody>
                 {qualityListeners.map(l=><tr key={l.listener_id}><td style={{fontWeight:800}}>{l.name}</td><td>{l.paid_sessions}</td><td>{l.unique_paid_seekers}</td><td>{l.second_session_pct==null?'—':`${l.second_session_pct}%`}</td><td>{l.three_plus_seekers}</td><td>{l.rating==null?'—':`${l.rating} ⭐`}</td><td>{l.rating_count==null?'—':l.rating_count}</td><td>{l.paid_sessions?l.reports_per_100:'—'}</td><td>{l.paid_sessions?l.refunds_per_100:'—'}</td><td>{l.paid_sessions?l.blocks_per_100:'—'}</td><td>{l.paid_sessions?`${l.short_voice_pct??0}%`:'—'}</td><td>{l.avg_duration_mins==null?'—':`${l.avg_duration_mins} min`}</td><td>{formatGBP(fmt(l.earnings))}</td></tr>)}
                 {qualityListeners.length===0&&<tr><td colSpan={13} className="empty">No completed paid-session listener data in this window.</td></tr>}
               </tbody></table></div>
-              <div className="section-title" style={{fontSize:15}}>Session quality</div>
+              <div className="section-title" style={{fontSize:16}}>Session quality</div>
               <div className="kpi-grid" style={{marginBottom:24}}>
                 <div className="kpi-card"><div className="kpi-label">Completion rate</div><div className="kpi-value">{qualitySummary.completion_rate_pct==null?'—':`${qualitySummary.completion_rate_pct}%`}</div><div className="kpi-sub">Completed / terminal</div></div>
                 <div className="kpi-card"><div className="kpi-label">Short voice sessions</div><div className="kpi-value">{qualitySummary.short_voice_pct==null?'—':`${qualitySummary.short_voice_pct}%`}</div><div className="kpi-sub">{qualitySummary.short_voice_sessions} under 2 min; missing telemetry excluded</div></div>
@@ -3308,7 +3308,7 @@ export default function AdminPage() {
                 <div className="kpi-card"><div className="kpi-label">Blocks / 100</div><div className="kpi-value">{qualitySummary.block_rate_per_100_sessions}</div><div className="kpi-sub">{qualitySummary.block_count} blocks</div></div>
                 <div className="kpi-card"><div className="kpi-label">Crisis flags</div><div className="kpi-value">{qualitySummary.crisis_flags}</div></div>
               </div>
-              <div className="section-title" style={{fontSize:15}}>Marketplace health</div>
+              <div className="section-title" style={{fontSize:16}}>Marketplace health</div>
               <div className="kpi-grid" style={{marginBottom:24}}>
                 <div className="kpi-card"><div className="kpi-label">Paid sessions</div><div className="kpi-value">{fmt(qualitySummary.paid_sessions)}</div><div className="kpi-sub">{fmt(qualitySummary.paid_minutes)} paid minutes</div></div>
                 <div className="kpi-card"><div className="kpi-label">Listeners taking sessions</div><div className="kpi-value">{fmt(qualitySummary.listeners_taking_sessions)}</div><div className="kpi-sub">Online now: {fmt(qualitySummary.online_listeners_now)}</div></div>
@@ -3319,7 +3319,7 @@ export default function AdminPage() {
                 <div className="kpi-card"><div className="kpi-label">Avg duration</div><div className="kpi-value">{qualitySummary.avg_session_duration_mins==null?'—':`${qualitySummary.avg_session_duration_mins} min`}</div></div>
                 <div className="kpi-card"><div className="kpi-label">Missing telemetry</div><div className="kpi-value">{fmt(qualitySummary.missing_duration_telemetry)}</div><div className="kpi-sub">Never treated as silent</div></div>
               </div>
-              {qualityPairs.length>0&&<><div className="section-title" style={{fontSize:15}}>Repeat seeker–listener relationships</div><div className="table-wrap"><table><thead><tr><th>Seeker</th><th>Listener</th><th>Paid sessions together</th></tr></thead><tbody>{qualityPairs.map((p,i)=><tr key={i}><td>{p.seeker_name}</td><td style={{fontWeight:800}}>{p.listener_name}</td><td>{p.count}</td></tr>)}</tbody></table></div></>}
+              {qualityPairs.length>0&&<><div className="section-title" style={{fontSize:16}}>Repeat seeker–listener relationships</div><div className="table-wrap"><table><thead><tr><th>Seeker</th><th>Listener</th><th>Paid sessions together</th></tr></thead><tbody>{qualityPairs.map((p,i)=><tr key={i}><td>{p.seeker_name}</td><td style={{fontWeight:800}}>{p.listener_name}</td><td>{p.count}</td></tr>)}</tbody></table></div></>}
             </> : <div className="empty">No quality data available.</div>}
           </>
         )}
@@ -3335,17 +3335,17 @@ export default function AdminPage() {
           <div style={{ background: 'white', borderRadius: 20, padding: '28px 24px', maxWidth: 400, width: '100%', textAlign: 'center' }}>
             <div style={{ fontSize: 36, marginBottom: 12 }}>⚠️</div>
             <h3 style={{ fontSize: 18, fontWeight: 800, color: '#B71C1C', marginBottom: 8 }}>Permanently delete this account?</h3>
-            <p style={{ fontSize: 13, color: '#4A5A73', fontWeight: 600, lineHeight: 1.6, marginBottom: 6 }}>
+            <p style={{ fontSize: 14, color: '#4A5A73', fontWeight: 600, lineHeight: 1.6, marginBottom: 6 }}>
               All personal data (name, phone, bank details, aadhaar, selfie, ID docs) will be permanently erased. Phone number will be replaced with a DELETE + last 5 digits stub for audit trail. Sessions and financial records stay but are anonymized.
             </p>
-            <p style={{ fontSize: 12, color: '#B71C1C', fontWeight: 700, marginBottom: 16 }}>
+            <p style={{ fontSize: 13, color: '#B71C1C', fontWeight: 700, marginBottom: 16 }}>
               This cannot be undone.
             </p>
-            <p style={{ fontSize: 13, fontWeight: 700, color: '#172B4D', marginBottom: 10 }}>
+            <p style={{ fontSize: 14, fontWeight: 700, color: '#172B4D', marginBottom: 10 }}>
               Type <strong>DELETE</strong> to confirm
             </p>
             <input
-              style={{ width: '100%', padding: '10px 14px', border: '2px solid #EEDFCB', borderRadius: 10, fontSize: 16, fontWeight: 700, textAlign: 'center', fontFamily: "Karla, sans-serif", letterSpacing: 2 }}
+              style={{ width: '100%', padding: '10px 14px', border: '2px solid #EEDFCB', borderRadius: 10, fontSize: 17, fontWeight: 700, textAlign: 'center', fontFamily: "Karla, sans-serif", letterSpacing: 2 }}
               value={deleteConfirmInput}
               onChange={e => setDeleteConfirmInput(e.target.value.toUpperCase())}
               placeholder="DELETE"
@@ -3353,14 +3353,14 @@ export default function AdminPage() {
             />
             <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
               <button
-                style={{ flex: 1, padding: '12px 0', background: deleteConfirmInput === 'DELETE' ? '#B71C1C' : '#ccc', color: 'white', border: 'none', borderRadius: 12, fontSize: 14, fontWeight: 800, cursor: deleteConfirmInput === 'DELETE' ? 'pointer' : 'not-allowed', fontFamily: "Karla, sans-serif" }}
+                style={{ flex: 1, padding: '12px 0', background: deleteConfirmInput === 'DELETE' ? '#B71C1C' : '#ccc', color: 'white', border: 'none', borderRadius: 12, fontSize: 15, fontWeight: 800, cursor: deleteConfirmInput === 'DELETE' ? 'pointer' : 'not-allowed', fontFamily: "Karla, sans-serif" }}
                 onClick={() => adminDeleteAccount(confirmDeleteUserId)}
                 disabled={deletingUser || deleteConfirmInput !== 'DELETE'}
               >
                 {deletingUser ? 'Deleting...' : 'Permanently delete'}
               </button>
               <button
-                style={{ flex: 1, padding: '12px 0', background: 'white', color: '#172B4D', border: '2px solid #EEDFCB', borderRadius: 12, fontSize: 14, fontWeight: 800, cursor: 'pointer', fontFamily: "Karla, sans-serif" }}
+                style={{ flex: 1, padding: '12px 0', background: 'white', color: '#172B4D', border: '2px solid #EEDFCB', borderRadius: 12, fontSize: 15, fontWeight: 800, cursor: 'pointer', fontFamily: "Karla, sans-serif" }}
                 onClick={() => { setConfirmDeleteUserId(null); setDeleteConfirmInput('') }}
               >
                 Cancel

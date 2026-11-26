@@ -72,14 +72,14 @@ export default function BookATime({ listenerId, listenerName, voiceDisabled, sig
 
   const chip = (on: boolean): React.CSSProperties => ({
     padding: '8px 12px', borderRadius: 50, border: `1.5px solid ${on ? '#C2471A' : '#EEDFCB'}`, background: on ? '#FFF6E8' : 'white',
-    color: '#172B4D', fontWeight: 800, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap',
+    color: '#172B4D', fontWeight: 800, fontSize: 14, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap',
   })
   const daySlots = days.find(([k]) => k === day)?.[1] ?? []
 
   return (
     <section aria-labelledby="book-a-time" style={{ margin: '0 16px 24px', padding: 16, background: 'white', border: '1.5px solid #EEDFCB', borderRadius: 18, fontFamily: "Karla,sans-serif" }}>
-      <h2 id="book-a-time" style={{ fontSize: 17, fontWeight: 900, color: '#172B4D', margin: '0 0 4px' }}>📅 Book a time</h2>
-      <p style={{ fontSize: 13, color: '#4A5A73', fontWeight: 600, margin: '0 0 12px' }}>
+      <h2 id="book-a-time" style={{ fontSize: 18, fontWeight: 900, color: '#172B4D', margin: '0 0 4px' }}>📅 Book a time</h2>
+      <p style={{ fontSize: 14, color: '#4A5A73', fontWeight: 600, margin: '0 0 12px' }}>
         Pick a slot from {listenerName}&apos;s weekly hours (UK time). The price is held now; cancel at least 2 hours before for a full refund.
       </p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }} role="radiogroup" aria-label="Text or voice">
@@ -91,9 +91,9 @@ export default function BookATime({ listenerId, listenerName, voiceDisabled, sig
         ))}
       </div>
       {loading ? (
-        <p style={{ fontSize: 13, color: '#4A5A73', fontWeight: 700 }}>Loading times…</p>
+        <p style={{ fontSize: 14, color: '#4A5A73', fontWeight: 700 }}>Loading times…</p>
       ) : days.length === 0 ? (
-        <p style={{ fontSize: 13, color: '#4A5A73', fontWeight: 700 }}>No bookable times in the next two weeks. {listenerName} may not have set weekly hours yet.</p>
+        <p style={{ fontSize: 14, color: '#4A5A73', fontWeight: 700 }}>No bookable times in the next two weeks. {listenerName} may not have set weekly hours yet.</p>
       ) : (
         <>
           <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 6, marginBottom: 8 }}>
@@ -106,15 +106,15 @@ export default function BookATime({ listenerId, listenerName, voiceDisabled, sig
               <button key={s} type="button" aria-pressed={slot === s} style={chip(slot === s)} onClick={() => setSlot(s)}>{ukTime(s)}</button>
             ))}
           </div>
-          {error && <p role="alert" style={{ fontSize: 13, color: '#C0392B', fontWeight: 700, margin: '0 0 8px' }}>{error}</p>}
+          {error && <p role="alert" style={{ fontSize: 14, color: '#C0392B', fontWeight: 700, margin: '0 0 8px' }}>{error}</p>}
           {needWallet && (
-            <p role="alert" style={{ fontSize: 13, color: '#9A5B00', fontWeight: 700, margin: '0 0 8px' }}>
+            <p role="alert" style={{ fontSize: 14, color: '#9A5B00', fontWeight: 700, margin: '0 0 8px' }}>
               Your wallet needs {data ? formatGBP(data.pricePence) : 'more'} for this booking.{' '}
               <a href={`/wallet?return=${encodeURIComponent(`/listener/${listenerId}`)}`} style={{ color: '#C2471A' }}>Top up →</a>
             </p>
           )}
           <button type="button" onClick={book} disabled={!slot || busy}
-            style={{ width: '100%', padding: 14, borderRadius: 50, border: 'none', background: slot ? '#172B4D' : '#EEDFCB', color: 'white', fontWeight: 900, fontSize: 15, cursor: slot ? 'pointer' : 'default', fontFamily: 'inherit' }}>
+            style={{ width: '100%', padding: 14, borderRadius: 50, border: 'none', background: slot ? '#172B4D' : '#EEDFCB', color: 'white', fontWeight: 900, fontSize: 16, cursor: slot ? 'pointer' : 'default', fontFamily: 'inherit' }}>
             {busy ? 'Booking…' : slot ? `Book ${ukDay(slot)}, ${ukTime(slot)} — ${data?.priceLabel ?? ''}` : 'Choose a time'}
           </button>
         </>
