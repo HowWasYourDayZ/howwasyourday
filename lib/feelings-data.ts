@@ -74,10 +74,9 @@ export const FEELINGS: Feeling[] = [
       },
     ],
     relatedSupport: [
-      "/support/loneliness",
-      "/support/someone-to-talk-to",
-      "/support/sunday-night-loneliness",
-      "/support/work-from-home-loneliness",
+      "/someone-to-talk-to-when-lonely",
+      "/talk-to-a-real-person-online",
+      "/peer-support-vs-therapy",
     ],
   },
 
@@ -133,10 +132,9 @@ export const FEELINGS: Feeling[] = [
       },
     ],
     relatedSupport: [
-      "/support/anxiety",
-      "/support/overthinking",
-      "/support/social-anxiety",
-      "/support/someone-to-talk-to",
+      "/need-someone-to-talk-to-but-dont-need-therapy",
+      "/talk-to-human-instead-of-chatgpt",
+      "/talk-to-a-real-person-online",
     ],
   },
 
@@ -192,10 +190,9 @@ export const FEELINGS: Feeling[] = [
       },
     ],
     relatedSupport: [
-      "/support/student-stress",
-      "/support/founder-burnout",
-      "/support/overthinking",
-      "/support/someone-to-talk-to",
+      "/need-someone-to-talk-to-but-dont-need-therapy",
+      "/talk-to-a-real-person-online",
+      "/peer-support-vs-therapy",
     ],
   },
 
@@ -251,10 +248,9 @@ export const FEELINGS: Feeling[] = [
       },
     ],
     relatedSupport: [
-      "/support/grief",
-      "/support/breakup",
-      "/support/anonymous-support",
-      "/support/someone-to-talk-to",
+      "/peer-support",
+      "/talk-to-someone-after-relationship-fight",
+      "/talk-to-a-real-person-online",
     ],
   },
 
@@ -310,10 +306,10 @@ export const FEELINGS: Feeling[] = [
       },
     ],
     relatedSupport: [
-      "/support/grief",
-      "/support/breakup",
-      "/support/loneliness",
-      "/support/someone-to-talk-to",
+      "/peer-support",
+      "/talk-to-someone-after-relationship-fight",
+      "/someone-to-talk-to-when-lonely",
+      "/talk-to-a-real-person-online",
     ],
   },
 
@@ -369,10 +365,9 @@ export const FEELINGS: Feeling[] = [
       },
     ],
     relatedSupport: [
-      "/support/founder-burnout",
-      "/support/career-confusion",
-      "/support/imposter-syndrome",
-      "/support/job-loss",
+      "/need-someone-to-talk-to-but-dont-need-therapy",
+      "/peer-support-vs-therapy",
+      "/peer-support",
     ],
   },
 
@@ -428,10 +423,9 @@ export const FEELINGS: Feeling[] = [
       },
     ],
     relatedSupport: [
-      "/support/career-confusion",
-      "/support/imposter-syndrome",
-      "/support/overthinking",
-      "/support/job-loss",
+      "/peer-support-vs-therapy",
+      "/need-someone-to-talk-to-but-dont-need-therapy",
+      "/peer-support",
     ],
   },
 
@@ -487,10 +481,9 @@ export const FEELINGS: Feeling[] = [
       },
     ],
     relatedSupport: [
-      "/support/overthinking",
-      "/support/anxiety",
-      "/support/loneliness",
-      "/support/someone-to-talk-to",
+      "/need-someone-to-talk-to-but-dont-need-therapy",
+      "/someone-to-talk-to-when-lonely",
+      "/talk-to-a-real-person-online",
     ],
   },
 ]

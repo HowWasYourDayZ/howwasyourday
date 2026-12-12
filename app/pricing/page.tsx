@@ -3,6 +3,7 @@ import { PLATFORM_FEE, SESSION_DURATIONS, VOICE_RATE_PREMIUM, VOICE_PRICING_ENAB
 import { formatGBP, formatRate } from '@/lib/money'
 import { PRICE_RANGE_LINE } from '@/lib/price-snapshot'
 import { LISTENING_FACTS } from '@/lib/service-facts'
+import { OG_IMAGE } from '@/lib/og'
 
 // The single source of truth for "how much does How Was Your Day cost" — for people,
 // Google and AI assistants. Every number is read from lib/constants.ts (pence,
@@ -15,9 +16,9 @@ const example = (mins: number, voice = false) => (EXAMPLE_RATE + (voice ? VOICE_
 
 export const metadata: Metadata = {
   title: 'How Was Your Day Pricing — UK | 8, 16 and 32-minute sessions',
-  description: `How much How Was Your Day costs: sessions of ${SESSION_DURATIONS.join(', ')} minutes, priced by each listener per minute in pounds — 8 minutes is ${formatGBP(example(8))} with a ${formatRate(EXAMPLE_RATE)} listener, including the ${formatGBP(PLATFORM_FEE)} platform fee. No subscription.`,
+  description: `What How Was Your Day costs: ${SESSION_DURATIONS.join(', ')}-minute sessions priced per minute in pounds — 8 minutes is ${formatGBP(example(8))} at ${formatRate(EXAMPLE_RATE)}, incl. the ${formatGBP(PLATFORM_FEE)} fee. No subscription.`,
   alternates: { canonical: URL },
-  openGraph: { title: 'How Was Your Day Pricing — UK', description: `Pay per session in GBP, from 8 minutes, no subscription. Listener rate × minutes + ${formatGBP(PLATFORM_FEE)}.`, url: URL, siteName: 'How Was Your Day', type: 'website' },
+  openGraph: { images: [OG_IMAGE], title: 'How Was Your Day Pricing — UK', description: `Pay per session in GBP, from 8 minutes, no subscription. Listener rate × minutes + ${formatGBP(PLATFORM_FEE)}.`, url: URL, siteName: 'How Was Your Day', type: 'website' },
 }
 
 const faqs: [string, string][] = [

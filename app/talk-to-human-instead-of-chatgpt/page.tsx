@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import ReadyToTalkLanding, { type ReadyToTalkLandingData } from '@/app/components/ReadyToTalkLanding'
+import { OG_IMAGE } from '@/lib/og'
 
 const data: ReadyToTalkLandingData = {
   "canonical": "/talk-to-human-instead-of-chatgpt",
-  "title": "Talk to a Human Instead of ChatGPT | Real Human Support | How Was Your Day",
+  "title": "Talk to a Human Instead of ChatGPT | How Was Your Day",
   "description": "Been talking to ChatGPT but still want a real person? How Was Your Day connects you with human peer listeners for private one-to-one conversations by text or voice.",
   "keywords": [
     "talk to human instead of chatgpt",
@@ -84,6 +85,6 @@ const data: ReadyToTalkLandingData = {
   ]
 }
 
-export const metadata: Metadata = { title: data.title, description: data.description, keywords: data.keywords, alternates: { canonical: 'https://www.howwasyourday.live'+data.canonical }, openGraph: { title: data.title, description: data.description, url: 'https://www.howwasyourday.live'+data.canonical, siteName: 'How Was Your Day', type: 'website' } }
+export const metadata: Metadata = { title: data.title, description: data.description, keywords: data.keywords, alternates: { canonical: 'https://www.howwasyourday.live'+data.canonical }, openGraph: { images: [OG_IMAGE], title: data.title, description: data.description, url: 'https://www.howwasyourday.live'+data.canonical, siteName: 'How Was Your Day', type: 'website' } }
 
 export default function Page() { return <ReadyToTalkLanding data={data} /> }

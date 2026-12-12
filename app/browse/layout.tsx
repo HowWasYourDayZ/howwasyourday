@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { DEFAULT_LISTENER_RATE, PLATFORM_FEE, SESSION_DURATIONS } from '@/lib/constants'
+import { OG_IMAGE } from '@/lib/og'
 
 export const metadata: Metadata = {
   title: 'Browse Peer Listeners | How Was Your Day — Talk to a Real Person',
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     'book a listener', 'talk to someone tonight', 'human listener online',
   ],
   alternates: { canonical: 'https://www.howwasyourday.live/browse', languages: { 'en-GB': 'https://www.howwasyourday.live/browse' } },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: 'Browse Peer Listeners | How Was Your Day — Talk to a Real Person',
     description: 'Browse verified peer listeners in the UK. Filter by topic, availability, and language. Talk to someone who is online now — sessions from 8 minutes.',
     url: 'https://www.howwasyourday.live/browse',

@@ -30,7 +30,7 @@ const ANSWERS: { label: string; emoji: string; topic: TalkTopicId }[] = [
 
 export const metadata: Metadata = {
   title: 'About How Was Your Day — Peer Support From Real People in the UK',
-  description: `Had a day? Talk it through with a real person who listens, by text or voice. 8 minutes is enough — ${P1} at the standard rate. Screened peer listeners for adults in the UK. Not therapy.`,
+  description: `Talk it through with a real person who listens, by text or voice. 8 minutes is enough — ${P1} at the standard rate. Screened UK peer listeners. Not therapy.`,
   alternates: { canonical: 'https://www.howwasyourday.live/about' },
 }
 
@@ -38,7 +38,7 @@ const FAQ: { q: string; a: string }[] = [
   { q: 'What is How Was Your Day?', a: 'A UK peer support service. You talk one to one, by text or voice, with a real person who has been screened to listen well. It is not therapy, counselling or a chatbot — it is a human conversation about whatever is on your mind.' },
   { q: 'Is 8 minutes really enough?', a: `Often, yes. Eight minutes is long enough to say what is on your mind and feel heard, and short enough to fit into a lunch break or the walk home. If you want longer, choose ${M2} or ${M3} minutes.` },
   { q: 'How much does it cost?', a: `Each listener sets their own price per minute, plus a flat ${FEE} per session. At the standard rate, ${M1} minutes is ${price(M1)}, ${M2} minutes ${price(M2)} and ${M3} minutes ${price(M3)}${VOICE_PRICING_ENABLED ? `; voice is ${VOICE_RATE_PREMIUM}p a minute more` : ''}. You always see the price before you start, and there is no subscription.` },
-  { q: 'What happens when I tap an answer?', a: 'You sign in with Google (first time only), see the exact price, and confirm. Only then do we ask a listener who is online. If nobody can pick up, you are not charged.' },
+  { q: 'What happens when I tap an answer?', a: 'You sign in with a one-time code to your email or mobile (first time only), see the exact price, and confirm. Only then do we ask a listener who is online. If nobody can pick up, you are not charged.' },
   { q: 'Who are the listeners?', a: 'Adults in the UK with lived experience of things like loneliness, relationships, work pressure, grief or big life changes. Every listener passes an identity selfie check, a screening quiz on listening, boundaries and when to point someone to urgent help, and a review by our team. They are peers, not therapists.' },
   { q: 'Is it private?', a: 'Listeners only see the first name you choose — never your phone number or email. Voice calls are not recorded. You can end a session, block or report someone at any time.' },
   { q: 'Can I book for later?', a: 'No. Every session is instant: you talk to someone who is online right now. Listeners choose when they are online, so availability varies through the day. If nobody is free, try again a little later or browse listeners to see who is around.' },

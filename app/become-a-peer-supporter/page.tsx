@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { OG_IMAGE } from '@/lib/og'
 
 export const dynamic = 'force-static'
 
@@ -12,11 +13,11 @@ export const dynamic = 'force-static'
 const URL = 'https://www.howwasyourday.live/become-a-peer-supporter'
 
 export const metadata: Metadata = {
-  title: 'Become a Peer Supporter — Use What You Have Been Through to Help Others | How Was Your Day',
-  description: 'Been through something hard and want to help others through it? How Was Your Day peer supporters listen one to one, by text or voice. 18+, lived experience, written application, screening quiz, selfie check and review. Not a job.',
+  title: 'Become a Peer Supporter — Help Others | How Was Your Day',
+  description: 'Been through something hard and want to help others through it? Peer supporters listen one to one. 18+, lived experience, screening quiz and review. Not a job.',
   alternates: { canonical: URL },
   robots: { index: true, follow: true },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: 'Become a peer supporter on How Was Your Day',
     description: 'For adults who have been through something hard and want to listen to others going through it now. Screened, not trained as therapists. Not a job.',
     url: URL,

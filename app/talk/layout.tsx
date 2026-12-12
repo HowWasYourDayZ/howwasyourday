@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SESSION_DURATIONS } from '@/lib/constants'
 import { TALK_FAQ, TALK_TRY_SECS } from '@/lib/talk-match'
+import { OG_IMAGE } from '@/lib/og'
 
 // /talk — "Talk now": the match-first entry and How Was Your Day's primary link for
 // anyone who wants to talk to someone. Indexable. The interactive page is a
@@ -12,12 +13,12 @@ import { TALK_FAQ, TALK_TRY_SECS } from '@/lib/talk-match'
 const URL = 'https://www.howwasyourday.live/talk'
 
 export const metadata: Metadata = {
-  title: 'Talk to Someone — Request a Listener, From 8 Minutes | How Was Your Day',
-  description: `Request a conversation with a real person — no appointment. Pick what's on your mind, choose text or voice, and How Was Your Day asks screened peer listeners in the UK who are online; a session starts when one accepts. Paid ${SESSION_DURATIONS.join(', ')}-minute sessions.`,
+  title: 'Talk to Someone Now — Real Listener, 8 Minutes | How Was Your Day',
+  description: `Talk to a real person now, by text or voice. Pick what's on your mind and we ask screened UK peer listeners who are online. Paid ${SESSION_DURATIONS.join(', ')}-minute sessions.`,
   keywords: ['talk to someone now', 'someone to talk to', 'talk to a real person', 'relationship problems talk to someone', 'vent to someone online'],
   alternates: { canonical: URL },
   robots: { index: true, follow: true },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: 'Talk to someone now — How Was Your Day',
     description: `Request a one-to-one conversation with a screened peer listener in the UK. A session starts when a listener accepts. Paid ${SESSION_DURATIONS.join(', ')}-minute sessions.`,
     url: URL,

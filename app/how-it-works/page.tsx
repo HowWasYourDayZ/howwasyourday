@@ -17,7 +17,7 @@ const LENGTHS = SESSION_DURATIONS.join(', ').replace(/, (\d+)$/, ' or $1')
 
 export const metadata: Metadata = {
   title: 'How It Works — Paid Peer Support, Explained Honestly',
-  description: `What How Was Your Day is, who it helps, how listeners are screened, what a session costs (${formatGBP(ex8)} for 8 minutes at the standard rate), privacy, safety, and what How Was Your Day is not.`,
+  description: `What How Was Your Day is, who it helps, how listeners are screened, what it costs (${formatGBP(ex8)} for 8 minutes at the standard rate), privacy and safety.`,
   keywords: ['how howwasyourday works', 'what is howwasyourday', 'peer support UK', 'talk to someone online UK', 'online emotional support', 'relationship support online', 'peer support vs therapy'],
   alternates: { canonical: 'https://www.howwasyourday.live/how-it-works' },
 }
@@ -47,7 +47,7 @@ const howToJsonLd = {
   description: 'Get one-to-one peer emotional support on How Was Your Day, by text or voice.',
   step: [
     { '@type': 'HowToStep', position: 1, name: 'Tell us what it is about, or choose someone', text: 'Use Talk now (pick a topic and text or voice, and How Was Your Day connects you with a listener who is free) or browse listeners by topic and language.' },
-    { '@type': 'HowToStep', position: 2, name: 'Sign in', text: 'Sign in with Google in a few seconds. Listeners never see your email; they see only the first name you choose.' },
+    { '@type': 'HowToStep', position: 2, name: 'Sign in', text: 'Sign in with a one-time code sent to your email or mobile — no password. Listeners never see your email; they see only the first name you choose.' },
     { '@type': 'HowToStep', position: 3, name: 'Choose a length', text: `Choose ${LENGTHS} minutes, paid from your How Was Your Day wallet (${formatGBP(ex8)} for 8 minutes at the standard rate). The session starts as soon as the listener accepts.` },
     { '@type': 'HowToStep', position: 4, name: 'Talk by text or voice', text: 'Your session starts when the listener accepts, or at the time you booked.' },
   ],

@@ -5,8 +5,8 @@ import { SERVICE_DESCRIPTION } from '@/lib/service-facts'
 // look for "clear safeguarding practices" — this lists How Was Your Day's, and only what the
 // product actually does (code references in comments). Keep it literally true.
 export const metadata: Metadata = {
-  title: 'Safeguarding at How Was Your Day — How Peer Listeners Are Screened and Sessions Kept Safe',
-  description: 'How the app keeps one-to-one peer support safe: adults only, listener screening and identity checks, conduct rules, automatic contact-detail and crisis-word checks, reporting, suspension, and what How Was Your Day is not.',
+  title: 'Safeguarding — How Listeners Are Screened | How Was Your Day',
+  description: 'How we keep peer support safe: adults only, listener screening and ID checks, conduct rules, contact-detail and crisis-word checks, reporting and suspension.',
   alternates: { canonical: 'https://www.howwasyourday.live/safeguarding' },
 }
 

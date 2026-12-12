@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import ReadyToTalkLanding, { type ReadyToTalkLandingData } from '@/app/components/ReadyToTalkLanding'
+import { OG_IMAGE } from '@/lib/og'
 
 const data: ReadyToTalkLandingData = {
   "canonical": "/talk-to-a-real-person-online",
-  "title": "Talk to a Real Person Online | Private Peer Support | How Was Your Day",
-  "description": "Want to talk to a real person online? How Was Your Day connects you with human peer listeners for private one-to-one conversations by text or voice. Start with an 8-minute session.",
+  "title": "Talk to a Real Person Online | How Was Your Day",
+  "description": "Want to talk to a real person online? Private one-to-one conversations with human peer listeners, by text or voice. Start with an 8-minute session.",
   "keywords": [
     "talk to a real person online",
     "Talk to a Real Person Online",
@@ -85,6 +86,6 @@ const data: ReadyToTalkLandingData = {
   ]
 }
 
-export const metadata: Metadata = { title: data.title, description: data.description, keywords: data.keywords, alternates: { canonical: 'https://www.howwasyourday.live'+data.canonical }, openGraph: { title: data.title, description: data.description, url: 'https://www.howwasyourday.live'+data.canonical, siteName: 'How Was Your Day', type: 'website' } }
+export const metadata: Metadata = { title: data.title, description: data.description, keywords: data.keywords, alternates: { canonical: 'https://www.howwasyourday.live'+data.canonical }, openGraph: { images: [OG_IMAGE], title: data.title, description: data.description, url: 'https://www.howwasyourday.live'+data.canonical, siteName: 'How Was Your Day', type: 'website' } }
 
 export default function Page() { return <ReadyToTalkLanding data={data} /> }

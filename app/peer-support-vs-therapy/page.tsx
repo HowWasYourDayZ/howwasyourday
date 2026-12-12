@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
+import { OG_IMAGE } from '@/lib/og'
 
 export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
-  title: 'Peer Support vs Therapy — What Is the Difference? | How Was Your Day',
-  description: 'Peer support vs therapy explained clearly: lived experience, empathy and listening compared with professional counselling and clinical treatment. Learn when each type of support fits.',
+  title: 'Peer Support vs Therapy: The Difference | How Was Your Day',
+  description: 'Peer support vs therapy explained: lived experience and listening compared with professional counselling and treatment — and when each one fits.',
   keywords: ['peer support vs therapy', 'peer support and therapy', 'peer support vs psychotherapy', 'peer support vs counselling', 'therapy alternative', 'mental health support', 'emotional support'],
   alternates: { canonical: 'https://www.howwasyourday.live/peer-support-vs-therapy' },
-  openGraph: { title: 'Peer Support vs Therapy — What Is the Difference? | How Was Your Day', description: 'A practical comparison of peer support, counselling and therapy — what each provides, what each does not, and how they can complement one another.', url: 'https://www.howwasyourday.live/peer-support-vs-therapy', siteName: 'How Was Your Day', type: 'website' },
+  openGraph: { images: [OG_IMAGE], title: 'Peer Support vs Therapy: The Difference | How Was Your Day', description: 'A practical comparison of peer support, counselling and therapy — what each provides, what each does not, and how they can complement one another.', url: 'https://www.howwasyourday.live/peer-support-vs-therapy', siteName: 'How Was Your Day', type: 'website' },
 }
 
 const faq = {

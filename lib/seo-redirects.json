@@ -1,1 +1,19 @@
-{ "/aboutus": "/about", "/about-us": "/about" }
+{
+ "/aboutus": "/about",
+ "/about-us": "/about",
+ "/support/loneliness": "/someone-to-talk-to-when-lonely",
+ "/support/someone-to-talk-to": "/talk-to-a-real-person-online",
+ "/support/sunday-night-loneliness": "/someone-to-talk-to-when-lonely",
+ "/support/work-from-home-loneliness": "/someone-to-talk-to-when-lonely",
+ "/support/anxiety": "/need-someone-to-talk-to-but-dont-need-therapy",
+ "/support/overthinking": "/need-someone-to-talk-to-but-dont-need-therapy",
+ "/support/social-anxiety": "/talk-to-human-instead-of-chatgpt",
+ "/support/student-stress": "/need-someone-to-talk-to-but-dont-need-therapy",
+ "/support/founder-burnout": "/need-someone-to-talk-to-but-dont-need-therapy",
+ "/support/grief": "/peer-support",
+ "/support/breakup": "/talk-to-someone-after-relationship-fight",
+ "/support/anonymous-support": "/talk-to-a-real-person-online",
+ "/support/career-confusion": "/peer-support-vs-therapy",
+ "/support/imposter-syndrome": "/peer-support-vs-therapy",
+ "/support/job-loss": "/peer-support"
+}

@@ -83,7 +83,7 @@ export default function TrustPage() {
           <h2>🔒 Your privacy</h2>
           <p>How Was Your Day was designed for privacy from the ground up. Here is exactly what we collect and what we don&apos;t:</p>
           <ul>
-            <li>Sign in with Google — listeners see only the first name you choose</li>
+            <li>Sign in with a one-time code to your email or mobile — no password. Listeners see only the first name you choose, never your email or number</li>
             <li>A listener sees only the name you choose — a first name or a nickname is fine</li>
             <li>No profile photos required for seekers</li>
             <li>Text messages are stored securely so a session can be reviewed if it is reported or flagged for safety. Only authorised How Was Your Day administrators can open them</li>
@@ -151,7 +151,7 @@ export default function TrustPage() {
 
         <div className="cta">
           <h2>Ready to start safely?</h2>
-          <p>Sign in with Google in a few seconds. No appointment needed.</p>
+          <p>Sign in with a one-time code in a few seconds. No appointment needed.</p>
           <a href="/talk?src=seo"><button className="btn">Start now →</button></a>
         </div>
       </div>

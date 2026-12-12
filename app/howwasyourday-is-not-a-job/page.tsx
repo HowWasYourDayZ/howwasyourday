@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
+import { OG_IMAGE } from '@/lib/og'
 
 export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
-  title: 'Is How Was Your Day a Job? No — It Is a Support Service for Seekers | How Was Your Day',
-  description: 'How Was Your Day is not a job, not a way to earn money online, and not a side income platform. It is a peer support service where people pay to talk to a real human listener. If you need someone to talk to, browse listeners now.',
+  title: 'Is How Was Your Day a Job? No — It Is a Support Service',
+  description: 'How Was Your Day is not a job, a way to earn money online or a side income. It is a peer support service where people pay to talk to a real human listener.',
   alternates: { canonical: 'https://www.howwasyourday.live/howwasyourday-is-not-a-job' },
-  openGraph: {
-    title: 'Is How Was Your Day a Job? No — It Is a Support Service for Seekers | How Was Your Day',
+  openGraph: { images: [OG_IMAGE],
+    title: 'Is How Was Your Day a Job? No — It Is a Support Service',
     description: 'How Was Your Day is a peer support platform for people who need someone to talk to. Not a job or income opportunity.',
     url: 'https://www.howwasyourday.live/howwasyourday-is-not-a-job',
     siteName: 'How Was Your Day',

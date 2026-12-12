@@ -461,7 +461,7 @@ function TalkInner() {
                 </>
               )
             })()}
-            {loggedIn === false && <p className="fine" style={{ marginTop: 12 }}>You&apos;ll sign in with Google first. Listeners only ever see the first name you choose.</p>}
+            {loggedIn === false && <p className="fine" style={{ marginTop: 12 }}>You&apos;ll sign in with a one-time code first. Listeners only ever see the first name you choose.</p>}
           </>
         )}
 

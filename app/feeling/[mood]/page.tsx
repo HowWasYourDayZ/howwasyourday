@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { FEELINGS, getFeeling } from '@/lib/feelings-data'
+import { OG_IMAGE } from '@/lib/og'
 
 export const dynamic = 'force-static'
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: { mood: string } })
     description: f.metaDescription,
     keywords: f.keywords,
     alternates: { canonical: url, languages: { 'en-GB': url } },
-    openGraph: {
+    openGraph: { images: [OG_IMAGE],
       title: f.metaTitle,
       description: f.metaDescription,
       url,
@@ -79,6 +80,18 @@ const S = `
   .disclaimer p:last-child{margin-bottom:0;}
   .disclaimer strong{color:var(--navy);}
 `
+
+// Labels for the real guide pages a feeling links to (lib/feelings-data.ts).
+const RELATED_TITLES: Record<string, string> = {
+  '/someone-to-talk-to-when-lonely': 'Someone to talk to when you feel lonely',
+  '/talk-to-a-real-person-online': 'Talk to a real person online',
+  '/need-someone-to-talk-to-but-dont-need-therapy': 'Need to talk, not therapy',
+  '/talk-to-human-instead-of-chatgpt': 'Talk to a human instead of a chatbot',
+  '/talk-to-someone-after-relationship-fight': 'After a fight with your partner',
+  '/peer-support': 'What peer support is',
+  '/peer-support-vs-therapy': 'Peer support vs therapy',
+  '/daily-check-in': 'Daily check-in',
+}
 
 export default function FeelingPage({ params }: { params: { mood: string } }) {
   const f = getFeeling(params.mood)
@@ -172,7 +185,7 @@ export default function FeelingPage({ params }: { params: { mood: string } }) {
           <div className="related">
             {f.relatedSupport.map(p => (
               <a key={p} href={p} className="related-link">
-                {p.replace('/support/', '').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}
+                {RELATED_TITLES[p] ?? p.slice(1).replace(/-/g, ' ')}
               </a>
             ))}
             <a href="/browse" className="related-link">Browse All Listeners</a>

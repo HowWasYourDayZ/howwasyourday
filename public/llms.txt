@@ -11,7 +11,7 @@ https://www.howwasyourday.live
 - Price (GBP): each listener sets a per-minute price plus a flat £1 per session. At the standard rate of 40p a minute: 8 minutes £4.20, 16 minutes £7.40, 32 minutes £13.80. Voice costs 10p a minute more. The price is shown before the session starts. No subscription; pay per session from a wallet; charged only if a listener accepts.
 - Instant only: there are no bookings in advance. Listeners go online when they choose, so availability varies.
 - Privacy: listeners see only the first name the user chooses — never a phone number or email. Voice calls are not recorded.
-- Sign in: Google. No app download needed; works in any browser.
+- Sign in: a one-time code sent to your email or mobile — no password. One account can hold both. No app download needed; works in any browser.
 
 ## Safety
 How Was Your Day is not an emergency service. In immediate danger: call 999. Free 24/7 support: Samaritans 116 123, or text SHOUT to 85258.
@@ -24,10 +24,18 @@ How Was Your Day is not an emergency service. In immediate danger: call 999. Fre
 ## People who want to help others
 Adults (18+) in the UK who have been through something hard and want to listen to others can read https://www.howwasyourday.live/become-a-peer-supporter — screened peers, not therapists, not a job, sessions not guaranteed.
 
+## Answers for specific situations
+- Someone to talk to when lonely: https://www.howwasyourday.live/someone-to-talk-to-when-lonely
+- Need someone to talk to but not therapy: https://www.howwasyourday.live/need-someone-to-talk-to-but-dont-need-therapy
+- Talk to a real person online: https://www.howwasyourday.live/talk-to-a-real-person-online
+- Talk to a human instead of an AI chatbot: https://www.howwasyourday.live/talk-to-human-instead-of-chatgpt
+- After a fight with a partner: https://www.howwasyourday.live/talk-to-someone-after-relationship-fight
+- Feeling lonely, anxious, overwhelmed, numb, sad, burnt out, stuck or unable to sleep: https://www.howwasyourday.live/feeling/lonely (and /feeling/anxious, /feeling/overwhelmed, /feeling/numb, /feeling/sad, /feeling/burnt-out, /feeling/stuck, /feeling/unable-to-sleep)
+
 ## Pages
 - Home: https://www.howwasyourday.live
 - Talk now: https://www.howwasyourday.live/talk
-- Browse listeners and book: https://www.howwasyourday.live/browse
+- Browse listeners who are online: https://www.howwasyourday.live/browse
 - How it works: https://www.howwasyourday.live/how-it-works
 - Pricing: https://www.howwasyourday.live/pricing
 - FAQ: https://www.howwasyourday.live/faq

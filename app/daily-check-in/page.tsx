@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { FEELINGS } from '@/lib/feelings-data'
+import { OG_IMAGE } from '@/lib/og'
 
 export const dynamic = 'force-static'
 
@@ -10,13 +11,13 @@ export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
   title: 'Daily Check-In — How Are You Feeling Today? | How Was Your Day',
-  description: 'Name how you feel today and read something honest about it — lonely, anxious, overwhelmed, numb, burnt out. Then talk to someone who has felt it too. No appointment needed.',
+  description: 'Name how you feel today — lonely, anxious, overwhelmed, numb, burnt out — read something honest about it, then talk to someone who has felt it too.',
   keywords: 'daily check in mental health, how am I feeling today, mood check in UK, emotional check in, name your feeling',
   alternates: {
     canonical: 'https://www.howwasyourday.live/daily-check-in',
     languages: { 'en-GB': 'https://www.howwasyourday.live/daily-check-in' },
   },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: 'Daily Check-In — How Are You Feeling Today? | How Was Your Day',
     description: 'Name how you feel today, understand it, and talk to someone who has felt the same. No appointment needed.',
     url: 'https://www.howwasyourday.live/daily-check-in',

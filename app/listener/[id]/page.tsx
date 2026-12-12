@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { createCacheableAdminClient } from '@/lib/supabase-server'
 import ListenerClient from './ListenerClient'
+import { OG_IMAGE } from '@/lib/og'
 
 // ISR: cache the server-rendered SEO shell (name/bio/rating/JSON-LD) and serve
 // it from cache for 60s instead of re-rendering — and re-querying the DB twice
@@ -60,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     keywords: [name, 'peer listener UK', 'howwasyourday', tags, 'emotional support UK', 'peer support'].filter(Boolean),
-    openGraph: {
+    openGraph: { images: [OG_IMAGE],
       title,
       description,
       url: `https://www.howwasyourday.live/listener/${params.id}`,

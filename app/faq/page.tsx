@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'How Was Your Day FAQ: Pricing, First Session & Peer Support | UK',
-  description: 'How the app works, what a session costs, booking a time, privacy and safety. Compare peer support with therapy and see prices before starting.',
+  title: 'FAQ: Pricing, Privacy & Peer Support | How Was Your Day',
+  description: 'How How Was Your Day works, what a session costs, how instant sessions start, privacy and safety — and how peer support differs from therapy.',
   alternates: { canonical: 'https://www.howwasyourday.live/faq', languages: { 'en-GB': 'https://www.howwasyourday.live/faq' } },
   keywords: [
     'How Was Your Day FAQ', 'howwasyourday FAQ', 'what is How Was Your Day',

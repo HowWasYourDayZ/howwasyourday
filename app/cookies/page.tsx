@@ -3,7 +3,7 @@ import CookieSettingsButton from './CookieSettingsButton'
 
 export const metadata: Metadata = {
   title: 'Cookie Policy — How Was Your Day',
-  description: 'The cookies and similar storage How Was Your Day uses, why, and how to change your choice.',
+  description: 'The cookies and similar storage How Was Your Day uses, why we use them, which are optional, and how to change your analytics choice at any time.',
   alternates: { canonical: 'https://www.howwasyourday.live/cookies' },
 }
 

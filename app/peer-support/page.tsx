@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
 import QuickAnswer from '@/app/components/QuickAnswer'
+import { OG_IMAGE } from '@/lib/og'
 
 export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
-  title: 'What Is Peer Support? Talk to a Real Peer Listener | How Was Your Day',
-  description: "What peer support is, how it differs from therapy, and where to find it in the UK: screened peer listeners on How Was Your Day, one to one by text or voice. Sessions from 8 minutes.",
+  title: 'What Is Peer Support? Talk to a Peer Listener | How Was Your Day',
+  description: "What peer support is, how it differs from therapy, and where to find it in the UK: screened peer listeners, one to one by text or voice, from 8 minutes.",
   keywords: ['peer support UK', 'what is peer support', 'peer listener', 'online peer support', 'talk to a peer listener', 'peer support vs therapy'],
   alternates: { canonical: 'https://www.howwasyourday.live/peer-support', languages: { 'en-GB': 'https://www.howwasyourday.live/peer-support' } },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: 'Peer Support — Real People, Real Conversations | How Was Your Day',
     description: 'Understand peer support and how it differs from therapy. How Was Your Day offers one-to-one text or voice conversations with screened peers in the UK. Every session is paid, from 8 minutes; it is not clinical care and availability varies.',
     url: 'https://www.howwasyourday.live/peer-support',
