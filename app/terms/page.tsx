@@ -72,7 +72,7 @@ export default function TermsPage() {
           <li>All prices are in pounds sterling (GBP) and include any VAT that applies. If you pay with a card in another currency, your bank sets the exchange rate and any fee</li>
           <li>Wallet top-ups and payments are processed by our payment provider using the payment methods shown at checkout</li>
           <li>Unused wallet balance is refundable on request, to the original payment method, through the wallet page</li>
-          <li><strong>Booked sessions:</strong> the price is held from your wallet when you book. Cancel at least 2 hours before the start for a full refund. If your listener cancels or does not join within 5 minutes of the start, you get a full refund. Times are UK time</li>
+          <li><strong>Instant sessions only:</strong> sessions cannot be booked in advance. The price is held from your wallet when you send a request; if the listener does not accept, the full amount goes back to your wallet</li>
           <li><strong>Your right to cancel:</strong> as a consumer you can cancel a wallet top-up within 14 days and get back any unused balance. When you start a session you ask us to provide the service straight away, and you accept that you lose the right to cancel that session once it has been fully provided; for a session ended early you pay only for the minutes used</li>
           <li>Completed sessions are generally non-refundable unless a safety, billing, or platform error requires an adjustment</li>
           <li>Any platform fee and applicable taxes are shown before a paid session is started</li>

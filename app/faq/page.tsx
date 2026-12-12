@@ -41,7 +41,7 @@ const faqs = [
     items: [
       {
         q: 'How do I start using How Was Your Day?',
-        a: 'The quickest way is Talk now at howwasyourday.live/talk: choose text or voice, tap what is on your mind, sign in with Google, and How Was Your Day connects you with a screened listener who is online. Every session is paid, from 8 minutes. You can also browse listener profiles at howwasyourday.live/browse and choose someone yourself.',
+        a: 'The quickest way is Talk now at howwasyourday.live/talk: choose text or voice, tap what is on your mind, sign in, and How Was Your Day connects you with a screened listener who is online. Every session is paid, from 8 minutes. You can also browse listener profiles at howwasyourday.live/browse and choose someone yourself.',
       },
       {
         q: 'Is there a How Was Your Day app on the Play Store or App Store?',
@@ -53,7 +53,7 @@ const faqs = [
       },
       {
         q: 'Do I need to book in advance?',
-        a: 'You do not need to book an appointment in advance. Browse listeners who are shown as available and send a session request; the conversation starts when the listener accepts. Availability changes, so an immediate start cannot be guaranteed.',
+        a: 'No — and you can’t. Every session is instant; there is no booking ahead. Use Talk now, or browse listeners who are shown as available and send a session request; the conversation starts when the listener accepts. Availability changes, so an immediate start cannot be guaranteed.',
       },
       {
         q: 'Can I browse listeners before signing up?',

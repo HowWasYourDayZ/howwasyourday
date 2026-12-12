@@ -174,7 +174,7 @@ export default function Home() {
             <div className="mn-grid">
               <div className="mn-card c"><div className="mn-ico"><I n="chat" /></div><h3>Text Chat</h3><p>A private, real-time written conversation. Take your time, find your words.</p></div>
               <div className="mn-card c"><div className="mn-ico"><I n="phone" /></div><h3>Voice Call</h3><p>A private audio call when hearing a warm voice makes all the difference.</p></div>
-              <div className="mn-card c"><div className="mn-ico"><I n="calendar" /></div><h3>Now or later</h3><p>Talk to someone who&apos;s online right now, or book a time that suits you.</p></div>
+              <div className="mn-card c"><div className="mn-ico"><I n="clock" /></div><h3>Right when you need it</h3><p>No appointments. Talk to someone who&apos;s online right now, for 8, 16 or 32 minutes.</p></div>
             </div>
           </div>
         </section>

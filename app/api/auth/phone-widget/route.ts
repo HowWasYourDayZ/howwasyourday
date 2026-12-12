@@ -6,6 +6,7 @@ import { ensureUserRow } from '@/lib/ensure-user-row'
 import { recordSensitiveDataConsent } from '@/lib/consent-record'
 import { logger } from '@/lib/logger'
 import { suspensionStatus } from '@/lib/suspension'
+import { verifyMsg91Token, findAuthUserIdByPhone, isBannedPhone } from '@/lib/msg91'
 
 // Phone sign-in via the MSG91 OTP Widget.
 //
@@ -44,86 +45,6 @@ import { suspensionStatus } from '@/lib/suspension'
 export const runtime = 'nodejs' // node:crypto for the random password
 export const dynamic = 'force-dynamic'
 
-const MSG91_VERIFY_URL =
-  process.env.MSG91_VERIFY_URL || 'https://control.msg91.com/api/v5/widget/verifyAccessToken'
-const MSG91_TIMEOUT_MS = 10_000
-
-/** Supabase auth stores phone WITHOUT a leading '+'; app/public.users use E.164 (+91...). */
-function toE164(raw: string): string | null {
-  const d = String(raw).replace(/\D/g, '')
-  if (!d) return null
-  if (d.length === 10) return `+91${d}`                       // bare Indian 10-digit
-  if (d.length === 11 && d.startsWith('0')) return `+91${d.slice(1)}`
-  if (d.length === 12 && d.startsWith('91')) return `+${d}`   // 91XXXXXXXXXX
-  if (d.length >= 11 && d.length <= 15) return `+${d}`        // already country-coded
-  return null
-}
-
-/**
- * Pull the verified phone out of MSG91's verifyAccessToken response. The field
- * is not crisply documented, so probe the plausible locations rather than
- * hard-coding one. Anything that normalises to a valid phone wins.
- */
-function extractVerifiedPhone(body: unknown): string | null {
-  if (!body || typeof body !== 'object') return null
-  const b = body as Record<string, unknown>
-  const data = (b.data && typeof b.data === 'object' ? b.data as Record<string, unknown> : {})
-  const candidates = [
-    b.message, b.mobile, b.identifier, b.phone,
-    data.identifier, data.mobile, data.phone, data.message,
-  ]
-  for (const c of candidates) {
-    if (typeof c === 'string' || typeof c === 'number') {
-      const e164 = toE164(String(c))
-      if (e164) return e164
-    }
-  }
-  return null
-}
-
-async function findAuthUserIdByPhone(
-  admin: ReturnType<typeof createAdminClient>,
-  e164: string
-): Promise<string | null> {
-  const bare = e164.replace(/^\+/, '')   // e.g. "918055411383"
-
-  // Legacy bare Indian number: users created before the widget stored just
-  // the 10-digit number (no country code) in both auth.users and public.users.
-  const tenDigit = (bare.startsWith('91') && bare.length === 12) ? bare.slice(2) : null
-
-  // Fast path: public.users carries the phone and is indexed. Try the E.164
-  // form first, then the bare 10-digit form for legacy rows.
-  const { data: pubRow } = await admin
-    .from('users').select('id').eq('phone', e164).maybeSingle()
-  if (pubRow?.id) return pubRow.id as string
-
-  if (tenDigit) {
-    const { data: pubRow10 } = await admin
-      .from('users').select('id').eq('phone', tenDigit).maybeSingle()
-    if (pubRow10?.id) return pubRow10.id as string
-  }
-
-  // Fallback: scan auth.users. GoTrue's admin SDK has no getUserByPhone, so we
-  // page through listUsers. Fine at How Was Your Day's scale (~500 users = one page);
-  // guarded so it can never loop unbounded.
-  // Compare both the full E.164 bare form AND the legacy 10-digit bare form so
-  // returning users whose phone was stored without the country code are found.
-  const perPage = 1000
-  for (let page = 1; page <= 20; page++) {
-    const { data, error } = await admin.auth.admin.listUsers({ page, perPage })
-    if (error) { logger.error('phone-widget: listUsers failed', { error: error.message }); return null }
-    const users = data?.users ?? []
-    const hit = users.find(u => {
-      const stored = (u.phone ?? '').replace(/^\+/, '')
-      return stored === bare || (tenDigit !== null && stored === tenDigit)
-    })
-    if (hit) return hit.id
-    if (users.length < perPage) return null
-    if (page === 20) logger.warn('phone-widget: listUsers hit the 20-page guard', { bare: bare.slice(-4) })
-  }
-  return null
-}
-
 export async function POST(req: NextRequest) {
   // Use the FIRST x-forwarded-for entry for rate-limiting.
   // Cloudflare (and most CDNs) inject the real client IP at position 0 and append
@@ -142,12 +63,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Too many attempts. Please wait a few minutes.' }, { status: 429 })
   }
 
-  const authkey = process.env.MSG91_WIDGET_AUTHKEY
-  if (!authkey) {
-    logger.error('phone-widget: MSG91_WIDGET_AUTHKEY not set')
-    return NextResponse.json({ error: 'Phone sign-in is misconfigured.' }, { status: 500 })
-  }
-
   const body = await req.json().catch(() => ({}))
   const token = typeof body?.token === 'string' ? body.token : ''
   if (!token) return NextResponse.json({ error: 'Missing verification token.' }, { status: 400 })
@@ -164,41 +79,11 @@ export async function POST(req: NextRequest) {
   const accountCountry = typeof body?.country === 'string' && /^[A-Z]{2}$/.test(body.country)
     ? body.country : null
 
-  // ── 1. Verify the widget token with MSG91 (authoritative) ──────────────────
-  let verifyJson: unknown
-  try {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), MSG91_TIMEOUT_MS)
-    const res = await fetch(MSG91_VERIFY_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', authkey },
-      body: JSON.stringify({ authkey, 'access-token': token }),
-      signal: controller.signal,
-    }).finally(() => clearTimeout(timer))
-    verifyJson = await res.json().catch(() => ({}))
-    const type = (verifyJson as { type?: string })?.type
-    if (!res.ok || type !== 'success') {
-      logger.warn('phone-widget: MSG91 rejected the token', {
-        status: res.status, body: JSON.stringify(verifyJson).slice(0, 300),
-      })
-      return NextResponse.json({ error: 'Could not verify that code. Please try again.' }, { status: 401 })
-    }
-  } catch (err) {
-    const aborted = err instanceof Error && err.name === 'AbortError'
-    logger.error('phone-widget: verifyAccessToken failed', { error: aborted ? 'timeout' : String(err) })
-    return NextResponse.json({ error: 'Could not reach the verification service.' }, { status: 502 })
-  }
-
-  // ── 2. Phone comes from MSG91's response — NEVER from the request body ──────
-  const e164 = extractVerifiedPhone(verifyJson)
-  if (!e164) {
-    // First-run aid: the success shape is now known from this line. Nothing
-    // secret here — it is a phone number — so it is safe to log in full.
-    logger.error('phone-widget: could not read verified phone from MSG91 response', {
-      body: JSON.stringify(verifyJson).slice(0, 500),
-    })
-    return NextResponse.json({ error: 'Verification succeeded but no phone was returned. Please try again.' }, { status: 502 })
-  }
+  // ── 1+2. Verify the widget token with MSG91 (authoritative). The phone comes
+  //        from MSG91's response — NEVER from the request body (lib/msg91.ts).
+  const verified = await verifyMsg91Token(token, 'phone-widget')
+  if (!verified.ok) return NextResponse.json({ error: verified.error }, { status: verified.status })
+  const e164 = verified.e164
 
   const admin = createAdminClient()
 
@@ -231,21 +116,12 @@ export async function POST(req: NextRequest) {
   // public.users is kept with phone = "DELETE<digits>" and is_suspended = true.
   // Without this check a banned user can re-register with the same phone.
   if (!userId) {
-    const digits = e164.replace(/\D/g, '')
-    // Check both scrub forms: DELETE918055411383 (full E.164 digits, added after the
-    // widget rollout) and DELETE8055411383 (legacy 10-digit, for accounts whose phone
-    // was stored without a country code when scrubUserData ran). Without the legacy
-    // form, a user banned before the widget rollout could re-register freely.
-    const tenDigit = digits.length > 10 ? digits.slice(-10) : null
-    const scrubForms = [`DELETE${digits}`, ...(tenDigit ? [`DELETE${tenDigit}`] : [])]
-    const { data: deletedBannedRows, error: banCheckErr } = await admin
-      .from('users').select('is_suspended').in('phone', scrubForms)
-    if (banCheckErr) {
-      logger.error('phone-widget: ban check DB error', { error: banCheckErr.message, last4: digits.slice(-4) })
+    const banned = await isBannedPhone(admin, e164)
+    if (banned === null) {
       return NextResponse.json({ error: 'Could not verify account eligibility. Please try again.' }, { status: 503 })
     }
-    if (deletedBannedRows?.some(r => r.is_suspended)) {
-      logger.warn('phone-widget: blocked re-registration for banned phone', { last4: digits.slice(-4) })
+    if (banned) {
+      logger.warn('phone-widget: blocked re-registration for banned phone', { last4: e164.slice(-4) })
       return NextResponse.json(
         { error: 'This phone number is not eligible for registration. Please contact support if you believe this is an error.' },
         { status: 403 }

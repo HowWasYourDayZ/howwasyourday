@@ -77,7 +77,7 @@ How Was Your Day removes the wrapper and offers the real thing: **human connecti
 - Many adults have nobody they can be completely honest with, or do not want to burden friends and family.
 - Professional help is often a long wait or more than they can pay, and many people do not want a diagnosis — they want to be heard.
 - Text matters: people who cannot speak freely at home or at work still need to talk.
-- People will pay when they are hurting, including late at night — and some would rather book a calm, predictable time.
+- People will pay when they are hurting, including late at night — they want someone *now*, not an appointment next week.
 
 Do not invent statistics about UK loneliness or mental health in copy; cite only sourced facts. Never disparage other services or their users, and never name a competitor by brand in comparisons.
 
@@ -111,12 +111,12 @@ How Was Your Day is a **PEER SUPPORT** platform. It is not a mental health, clin
 ### Seekers (book sessions)
 - UK adults, ~22–45 at launch.
 - Lonely, stressed or going through something: breakups, family pressure, work stress, career confusion, grief, loneliness, student pressure, or simply a hard day.
-- Want someone to listen — now, or at a booked time — without a waiting list or a diagnosis.
+- Want someone to listen right now, without an appointment, a waiting list or a diagnosis.
 
 ### Listeners (earn)
 - Everyday UK-based adults with **lived experience** of a specific situation — NOT professionals. (An earlier product built on professionals failed on supply — see §11.)
 - Examples: someone who rebuilt after a breakup or divorce, survived burnout, lost a parent, changed career, got through exams.
-- Work from their phone: they go online for instant sessions, and/or publish weekly hours for scheduled sessions (§8.4).
+- Work from their phone: they go online whenever they choose and take instant sessions. There are no booked hours (§8.4).
 
 ---
 
@@ -127,8 +127,8 @@ All money is **GBP**, stored and computed as **integer pence** (see `CLAUDE.md`,
 | Element | Specification |
 |---|---|
 | Listener rate | Each listener sets their own **text** rate per minute: **10p–£5/min**, standard starting rate **40p/min** (`MIN_/MAX_/DEFAULT_LISTENER_RATE`). |
-| Text vs voice | **Voice = text + 10p/min** (`VOICE_RATE_PREMIUM`), always. Only the text rate is stored. The booked mode's rate is saved on the session (`listener_rate_per_min`) and settlement uses it. Kill switch: `NEXT_PUBLIC_VOICE_PRICING=false`. |
-| Session lengths (2026-10-25) | Fixed only: **8 min**, **16 min**, or **32 min**. **8 minutes is the minimum.** No open-ended metered calls. Same lengths for instant and scheduled sessions. |
+| Text vs voice | **Voice = text + 10p/min** (`VOICE_RATE_PREMIUM`), always. Only the text rate is stored. The chosen mode's rate is saved on the session (`listener_rate_per_min`) and settlement uses it. Kill switch: `NEXT_PUBLIC_VOICE_PRICING=false`. |
+| Session lengths (2026-10-25) | Fixed only: **8 min**, **16 min**, or **32 min**. **8 minutes is the minimum.** No open-ended metered calls. Every session is instant (no booking ahead — §8.4). |
 | Free sessions (2026-10-25) | **None. Every session is paid.** There is no free trial or free intro. The 8-minute session is the low-cost way to try a listener. |
 | Platform fee (seeker) | **Flat £1 per session**, paid by the seeker on top of the listener's rate, shown as a separate line before booking. The payment processor's fee is borne by the seeker at top-up. |
 | Example prices (standard 40p/min) | Text: 8 min **£4.20** · 16 min **£7.40** · 32 min **£13.80**. Voice (50p/min): **£5** · **£9** · **£17**. |
@@ -136,7 +136,7 @@ All money is **GBP**, stored and computed as **integer pence** (see `CLAUDE.md`,
 | Wallet | Top up **£5 / £10 / £20 / £50** or a custom £5–£200. **Unused balance refundable anytime.** |
 | Payments | **Whop** (decided 2026-10-25; replaces Razorpay). Card top-ups, refunds, and listener payouts. |
 
-**Wallet integrity:** balance must be validated **server-side** before any session is requested or booked. See §9 race-condition rules.
+**Wallet integrity:** balance must be validated **server-side** before any session is requested. See §9 race-condition rules.
 
 **Open owner decision:** at 8 minutes the £1 fee is ~24% of a standard-rate session. Confirm £1 flat, or set a lower fee for 8-minute sessions.
 
@@ -148,9 +148,9 @@ All money is **GBP**, stored and computed as **integer pence** (see `CLAUDE.md`,
 |---|---|
 | Frontend + Backend | Next.js 14 (App Router, TypeScript, Tailwind CSS) |
 | Database + Auth + Realtime | Supabase (PostgreSQL, Auth, Realtime) — project in the **London (eu-west-2)** region |
-| Sign-in | **Google sign-in** (Supabase Auth Google OAuth provider, 2026-10-25) **and** phone one-time code (MSG91 OTP Widget; the server mints the Supabase session — see CLAUDE.md). See §8.1 and §16. |
-| User notifications | **In-app** (realtime bell) + push where the user allowed it + **service email** (Resend) for scheduled-session confirmations and reminders. **No SMS** to users except the sign-in code. |
-| Scheduling | **Built in-house on Supabase** (decided 2026-10-25 — see §8.4). Calendar files (.ics) / "Add to calendar" links for users; Google Calendar is an optional export, never the system of record. |
+| Sign-in | **Two one-time-code (OTP) methods, no passwords** (owner decision 2026-12-12): **email code** (Supabase Auth email OTP, sent through Resend SMTP) **or UK mobile code** (MSG91 OTP Widget; the server mints the Supabase session — see CLAUDE.md). Whichever one a person signs in with, we ask for and verify the other later, on the same account. Google sign-in is not offered. See §8.1. |
+| User notifications | **In-app** (realtime bell) + push where the user allowed it + **service email** (Resend) for sign-in codes and account/service messages. **No SMS** to users except the sign-in code. |
+| Scheduling | **None — instant sessions only** (owner decision 2026-12-12, reverses 2026-10-25). See §8.4. |
 | Voice calls | Agora.io Web SDK (RTC tokens generated server-side, never client-side) |
 | Payments | **Whop** (server-created checkouts; webhook-validated). Replaces Razorpay. |
 | Moderation | **Rule-based checks + human review** (`lib/contact-guard.ts`, crisis-word alerts, reports). **No AI** processes conversation content (GDPR — see CLAUDE.md). |
@@ -168,28 +168,34 @@ All money is **GBP**, stored and computed as **integer pence** (see `CLAUDE.md`,
 | Path | Access scope | Notes |
 |---|---|---|
 | `/` | Public | Landing / conversion |
-| `/auth` | Public | **Continue with Google** or phone + one-time code |
+| `/auth` | Public | Email **or** UK mobile → one-time code; then a step to add the other one |
 | `/talk` | Public → authenticated | Instant: matches an online listener now |
-| `/browse` | Public → authenticated seekers | Listener cards; "Talk now" (online) or "Book a time" (has availability) |
+| `/browse` | Public → authenticated seekers | Listener cards; request a session with anyone online now |
 | `/listener/[id]` | Public → authenticated seekers | Single profile: instant request **and** next available slots |
-| `/sessions` | Authenticated | Upcoming scheduled sessions + history; cancel / add to calendar |
+| `/sessions` | Authenticated | Session history |
 | `/wallet` | Authenticated seekers | Top-up, balance, refunds |
-| `/session/[id]` | Validated seeker + assigned listener only | Live session (also the join link for scheduled sessions) |
-| `/dashboard` | Verified listeners only | Online toggle, **weekly availability**, upcoming bookings, earnings |
+| `/session/[id]` | Validated seeker + assigned listener only | Live session |
+| `/dashboard` | Verified listeners only | Online toggle, incoming requests, earnings |
 | `/become-listener` | Authenticated users | Onboarding form |
 | `/privacy`, `/terms`, `/cookies` | Public | Legal (UK GDPR) |
-| Admin | Admin role only | Verification, finance, moderation, scheduled-session exceptions |
+| Admin | Admin role only | Verification, finance, moderation |
 
 ---
 
 ## 8. Core Workflows
 
-### 8.1 Sign-in (2026-10-25)
-1. **Continue with Google** (Supabase Google OAuth, scopes `openid email profile` only — no Calendar or other scopes at sign-in), **or** phone number → one-time code.
-2. Before signing in, the user confirms they are **18+**, accepts the Terms, and gives the separate **explicit consent** for sensitive information (UK GDPR Art. 9). The server refuses sign-in without both (`sensitiveDataConsent`) — this applies to Google sign-in too.
-3. Google gives us an email address and a name. **The listener/seeker sees only the first name the user chooses** — never the email, Google profile photo, or phone number. The email is used only for account recovery and scheduled-session emails.
-4. One sign-in method per account at launch. Account linking (Google ↔ phone) is a later feature; until then the same person signing in both ways gets two accounts — say so on `/auth`.
-5. Listeners may sign in with Google, but a **verified UK mobile number** is still required before they go live (payout and safety contact).
+### 8.1 Sign-in (owner decision 2026-12-12 — replaces the 2026-10-25 Google + phone plan)
+1. **Two sign-in methods, both one-time codes, no passwords:**
+   - **Email** → 6-digit code by email (Supabase Auth email OTP: `signInWithOtp` / `verifyOtp type:'email'`, sent through Resend SMTP). Setup: `docs/EMAIL_OTP.md`.
+   - **UK mobile (+44)** → code by SMS (MSG91 OTP Widget; the server verifies the widget token and mints the Supabase session — CLAUDE.md).
+2. Before signing in, the user confirms they are **18+**, accepts the Terms, and gives the separate **explicit consent** for sensitive information (UK GDPR Art. 9). The server refuses sign-in without both (`sensitiveDataConsent`) — for email and phone alike.
+3. **One account, both contacts.** After signing in with email we ask for a mobile number (and verify it with a code); after signing in with a mobile number we ask for an email (verified with a code). It is attached to the SAME account — never a second account. Both seekers and listeners get this step (after the name step, and again on the next sign-in while it is missing); seekers may skip it and add it later on `/profile`.
+   - Adding a phone: MSG91 code → `/api/auth/link-phone` (phone read from MSG91's response, never the request body).
+   - Adding an email: Supabase email-change code (`updateUser({email})` → `verifyOtp type:'email_change'`) via `/api/auth/link-email`.
+   - If that email or number already belongs to another account, we refuse (no automatic merging); the person can sign in with it instead.
+4. **The listener/seeker sees only the first name the user chooses** — never the email or phone number. Email is used for sign-in, account recovery and service messages only; phone for sign-in, payouts and safety contact.
+5. Listeners need **both**: a **verified UK mobile number** before they can apply/go live (payout and safety contact), and are asked for an email the same way (strongly encouraged, needed for account recovery).
+6. Google sign-in is **not offered**. The old Google code (`/auth/callback`, `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED`) stays dormant and must stay off.
 
 ### 8.2 Seeker workflow
 1. **Discovery:** browse listeners; filter by topic, language and gender. Profiles show bio + lived experience. **No prominent profile photos** (§10).
@@ -198,7 +204,7 @@ All money is **GBP**, stored and computed as **integer pence** (see `CLAUDE.md`,
    a. Server checks `balance >= (rate × minutes) + platform_fee`.
    b. One RPC reserves funds, creates the session as `requested`, and notifies the listener in real time (+ push).
    c. Listener accepts within `REQUEST_RESPONSE_WINDOW_SECS` → `active`. Otherwise `timed_out` and full refund.
-4. **Scheduled session:** see §8.4.
+4. **No booking ahead:** sessions are instant only (§8.4).
 5. **Billing:** pay pro-rata for minutes used (8-minute minimum does not apply to an early end — the seeker who ends after 3 minutes pays for 3); nothing if under a minute or if the listener never connects.
 
 ### 8.3 Listener workflow
@@ -210,54 +216,35 @@ All money is **GBP**, stored and computed as **integer pence** (see `CLAUDE.md`,
    - `is_available` is written ONLY by the authenticated toggle. Heartbeats refresh the timestamp and may never set availability back to `true`.
    - **Presence:** no heartbeat for 15 min → offline, unless push can reach the listener (then up to 60 min "away mode"). Closing the last tab sets the listener offline ~3 min later. A missed request sets an away listener offline at once, and an active one on the second miss in a row. Full design: `docs/NOTIFICATIONS.md`.
 4. **Incoming instant request:** accept/decline with a **3-minute countdown** (`REQUEST_RESPONSE_WINDOW_SECS`), plus push to every registered device. If ignored → `timed_out`, seeker refunded.
-5. **Scheduled availability:** weekly hours + booked sessions — see §8.4.
+5. **No weekly hours / bookings:** availability is the Online toggle only (§8.4).
 6. **Earnings ledger:** on completion, `payout = (rate × minutes used) × 60%`. The seeker's £1 platform fee is separate and never deducted from the listener's share. Recorded in `listener_earnings`.
 
-### 8.4 Scheduled sessions (decided 2026-10-25)
+### 8.4 Scheduled sessions — NOT offered (owner decision 2026-12-12)
 
-**Decision: build scheduling in-house (Supabase is the system of record). Do not build on Google Calendar.** Validation:
+**How Was Your Day is instant only.** A seeker talks to someone who is online now (Talk now or `/browse`); nobody books a time in advance, and listeners do not publish weekly hours. This reverses the 2026-10-25 decision to build in-house scheduling.
 
-| | Own scheduling (chosen) | Google Calendar as the backbone |
-|---|---|---|
-| Money | Booking, fund hold, refund and settlement in one DB transaction (§9.2) | Calendar can't hold or move money; we'd still need our own booking table and have to keep two systems in sync |
-| Instant + scheduled together | One table tells us a listener is busy, so instant requests never collide with a booking | Needs constant two-way sync; race conditions between a calendar event and an instant request |
-| Privacy (special category data) | Seeker stays pseudonymous; nothing leaves our system | Events with attendees reveal both parties' email addresses to each other and put session details in Google — breaks the "listener never sees your contact details" rule (CLAUDE.md contact-guard) |
-| Who can use it | Every seeker and listener | Only people with Google accounts who grant Calendar access |
-| Effort and approval | Normal feature work | Calendar scopes are *sensitive* → Google OAuth app verification, plus per-user consent screens; webhooks/watch channels to maintain |
-| Rules (cancellation, no-shows, buffers) | Enforced server-side | Can't be enforced |
-
-**What we use Google Calendar (and other calendars) for:** a downloadable **.ics** file and an **"Add to Google Calendar" link** after booking, with a neutral title ("How Was Your Day session"), the time, and the join link — **no names, topic, or other details**. Later and optional: let a listener connect Google Calendar **read-only (free/busy)** so their personal events block slots. That needs Google verification of the Calendar scope and is not part of launch.
-
-**How it works:**
-1. **Listener availability:** weekly recurring windows (e.g. Mon 18:00–21:00) plus one-off blocked dates, all in **UK time (Europe/London)**, stored as UTC. A listener can offer scheduled sessions without ever going "online".
-2. **Slots:** generated from availability for the session lengths (8/16/32 min) on a fixed grid (every 15 minutes), with a **buffer** (proposed 10 min) between sessions. Bookable from **2 hours** to **14 days** ahead (proposed).
-3. **Booking:** seeker picks listener → mode (text/voice) → length → slot. One RPC checks the slot is still free (row lock on the listener's bookings), reserves the full price from the wallet, and creates the session with status `scheduled` and `scheduled_start_at`. The listener's text/voice rate is locked at booking.
-4. **Confirmation and reminders:** in-app + push + email (if we have an email): at booking, **24 hours** and **15 minutes** before. Includes the .ics / Add-to-calendar link. No SMS.
-5. **Joining:** the session page opens from **5 minutes before** the start. When both have joined, the session becomes `active` and the timer runs for the booked length (it may start up to the grace limit late but never runs past `scheduled_start_at + length + 5 min`).
-6. **Conflicts with instant sessions:** a listener is not offered for instant requests from **15 minutes before** a booking until it ends, and cannot accept an instant request that would overlap it.
-7. **No-shows:** if the listener has not joined **5 minutes** after the start → `cancelled` (`cancel_reason = 'listener_no_show'`), **full refund**, counts as a missed request for the listener. If the seeker has not joined after **10 minutes** → `cancelled` (`'seeker_no_show'`) — refund policy per the open decision below.
-8. **Cancellation:** a seeker can cancel for a **full refund up to 2 hours before** the start (proposed); a listener cancelling at any time → full refund to the seeker and a reliability flag on the listener.
-
-**Open owner decisions (proposed defaults above):** seeker late-cancellation and no-show charge (e.g. 50% of the booked price to the listener vs. full refund); buffer length; booking window; whether listeners can require a minimum notice.
+What happened to the code that was built for it (migration 077):
+- **Switched off, not deleted:** `SCHEDULING_ENABLED = false` in `lib/scheduling.ts`. New bookings (`POST /api/sessions/schedule`), weekly-hours edits (`PUT /api/listener/schedule`) and slot lists (`/api/listener/[id]/slots`) return **410 `scheduling_disabled`**. The booking UI (`BookATime`, `WeeklyHours`) was removed.
+- **Kept so no money is stranded:** any booking made before the switch-off can still be joined, cancelled and refunded (`cancelScheduled()`, `/api/sessions/[id]/join|cancel|ics`, `/api/sessions/scheduled-tick`). `UpcomingSessions` shows only if such a booking exists. The `scheduled` status and the instant-path guard `listenerHasBookingSoon` stay (harmless with no bookings).
+- Don't re-enable, and don't write "book a time", "book for later", "weekly hours" or "appointment" in copy, without a new owner decision.
 
 ---
 
 ### 8.5 Admin workflow
 1. **Verification desk:** profiles in `pending_review`; Approve / Reject.
 2. **Financial exceptions:** wallet transactions; manual refunds to the original Whop payment for failed sessions.
-3. **Scheduled-session exceptions:** no-shows, disputes over who failed to join.
-4. **Moderation:** flagged conversations and reports. Read only when reported or flagged, for safety or disputes.
+3. **Moderation:** flagged conversations and reports. Read only when reported or flagged, for safety or disputes.
 
 ---
 
 ## 9. Critical State & Data Contracts
 
 ### 9.1 Session status enum (authoritative)
-- `scheduled` — **(2026-10-25)** booked for a future time; funds reserved; waiting for the start time.
+- `scheduled` — legacy (migration 077): booked for a future time. **No new rows since 2026-12-12** (instant only, §8.4); kept for bookings made before then.
 - `requested` — instant request; funds reserved; awaiting listener response.
 - `active` — live; timer running; sockets open.
 - `completed` — ended by timer expiry or clean exit; funds settled.
-- `cancelled` — declined, withdrawn, cancelled before start, or a scheduled no-show (`cancel_reason` says which).
+- `cancelled` — declined, withdrawn, cancelled before start, or a (legacy) scheduled no-show (`cancel_reason` says which).
 - `timed_out` — instant request not answered within the response window.
 
 No other session states may exist. Any new state requires updating this file first.
@@ -265,40 +252,40 @@ No other session states may exist. Any new state requires updating this file fir
 ### 9.2 Race-condition protection (non-negotiable)
 - Wallet balance checks and fund allocation must **never** run on the client or as two separate client queries.
 - They execute inside a **single Supabase RPC** using row locking (`SELECT ... FOR UPDATE`) to prevent multi-click wallet-drain exploits.
-- Fund reservation and session creation (instant **or** scheduled) happen in the same transaction. For bookings, the same transaction must lock the listener's overlapping sessions so a slot can never be double-booked.
+- Fund reservation and session creation happen in the same transaction.
 
 ### 9.3 Token & secret rules
 - Agora RTC tokens: server-generated only.
 - Whop checkout creation and webhook verification: server-side only.
-- Google OAuth client secret lives in Supabase Auth settings only, never in the repo or client code.
+- SMTP (Resend) credentials for email codes live in Supabase Auth settings only, never in the repo or client code.
 - No API keys or secrets in client code or in this repo's committed files.
 
 ---
 
 ## 10. Non-Negotiable Product Principles
 
-1. **Low-friction sign-in.** Google sign-in or a phone code — no passwords. Mobile-first. (Replaces the legacy "phone OTP only" rule, 2026-10-25.)
+1. **Low-friction sign-in.** A one-time code to your email or UK mobile — no passwords. Mobile-first. (2026-12-12; replaces Google + phone.)
 2. **Session-based, not open-ended.** 8, 16 or 32-minute blocks. No meter anxiety.
 3. **Every session is paid; nothing is charged for time not used.** No free sessions. Pro-rata for early ends; full refund if nobody connects.
 4. **Wallet refundable anytime.** Trust driver.
-5. **Flat £1 seeker fee, shown transparently** as a separate line before booking. Don't over-advertise it in marketing copy. The listener service fee (§5) is separate; never call it a "commission".
+5. **Flat £1 seeker fee, shown transparently** as a separate line before a session is requested. Don't over-advertise it in marketing copy. The listener service fee (§5) is separate; never call it a "commission".
 6. **No photo prominence.** Lived experience first; prevents attractiveness-based selection.
-7. **No parasocial hooks.** No tipping, gifting, public comments, profile-photo enlargement, or login streaks. Scheduling must not become a "standing date" feature: no recurring auto-bookings with the same listener at launch.
+7. **No parasocial hooks.** No tipping, gifting, public comments, profile-photo enlargement, or login streaks. No booking ahead or "standing date" with the same listener (instant only, §8.4).
 8. **Text-first.** Voice is secondary; many people cannot speak freely where they are.
-9. **Pseudonymous by default.** Listeners and seekers see only a chosen first name — never email, phone, or Google profile details, including in calendar invites.
+9. **Pseudonymous by default.** Listeners and seekers see only a chosen first name — never email or phone number.
 10. **Mobile-width layout.** Centered mobile container (`max-w-md` / ~480px).
 
 ---
 
 ## 11. Key Risks (keep front of mind)
 
-1. **Supply side.** Professionals didn't onboard in the earlier product. HWYD recruits UK peer listeners; recruitment and vetting must stay lightweight. Scheduled availability helps people with day jobs listen in the evenings.
+1. **Supply side.** Professionals didn't onboard in the earlier product. HWYD recruits UK peer listeners; recruitment and vetting must stay lightweight. Listeners go online whenever suits them — no fixed hours.
 2. **No free trial.** Removing it raises the first-session barrier. Watch first-session conversion; the 8-minute session must feel low-risk (clear price, pay only for minutes used).
 3. **Platform drift.** Monetising attention risks parasocial/romantic dynamics (§10.6–10.7).
 4. **AI companions.** General AI keeps improving at emotional support. The moat is **human lived experience**.
 5. **Professional backlash / regulation.** Strict "peer support" positioning (§3) is the shield.
 6. **Moderation.** Sexual content, manipulation, fake identities, off-platform contact. Rule-based checks are the first line; human review at scale.
-7. **No-shows.** Scheduled sessions add a new failure mode; listener no-shows must be refunded instantly and tracked.
+7. **Nobody online.** With instant-only sessions, the seeker's main failure is finding no one free. Watch Talk now success rate and listener coverage by hour.
 
 ---
 
@@ -316,7 +303,7 @@ If a user appears to be in crisis, surface these and do not attempt to handle th
 
 ## 13. Engineering Rule: No Regressions
 
-**Every fix must preserve existing working functionality.** Before shipping any change, trace the full user flows that touch the modified code — seeker browse, instant request, scheduled booking, session, listener dashboard, admin panel, wallet — and confirm none are broken. When a column or behaviour did not previously exist in production, the code must degrade gracefully for rows that predate the migration.
+**Every fix must preserve existing working functionality.** Before shipping any change, trace the full user flows that touch the modified code — sign-in (email + phone, linking the other), seeker browse, instant request, session, listener dashboard, admin panel, wallet — and confirm none are broken. When a column or behaviour did not previously exist in production, the code must degrade gracefully for rows that predate the migration.
 
 ---
 
@@ -324,7 +311,7 @@ If a user appears to be in crisis, surface these and do not attempt to handle th
 
 **Launch: United Kingdom only — UK listeners and UK seekers.**
 
-- Sign-in accepts **UK (+44) mobile numbers** only; Google sign-in is available to anyone but the service, prices and Terms are for people in the UK.
+- Phone sign-in accepts **UK (+44) mobile numbers** only; email sign-in works from any address, but the service, prices and Terms are for people in the UK.
 - One price list in GBP; no country-based pricing.
 - Listeners must live in the UK (identity, payouts, and UK safeguarding expectations).
 - Crisis resources are UK ones (§12).
@@ -352,7 +339,7 @@ Very high spend with one listener is a revenue signal AND a platform-drift warni
 1. **Repeat paid sessions per listener** (3+ paid sessions from the same seeker).
 2. **First-session conversion** — signed-up seekers who book a first paid session (replaces "free-to-paid" now that there is no free trial).
 3. **Silent session rate** — sessions under 2 minutes after acceptance. >10% for a listener → review.
-4. **Scheduled no-show rate** — per listener and per seeker.
+4. **Talk now success rate** — searches that end in an accepted session, by hour of day.
 5. **Seeker concentration** — >70% of paid sessions with one listener. Monitor, don't block.
 6. **Session completion rate** — sessions ending much earlier than booked.
 
@@ -363,7 +350,7 @@ Very high spend with one listener is a revenue signal AND a platform-drift warni
 - ❌ Any individual seeker's spend as a marketing angle — it is private data.
 
 ### The listener playbook
-What made the best listeners work: genuine, active listening (asking, engaging, remembering); consistency (seekers can predict they'll be there — published weekly hours now make this visible); and treating the seeker's stories as worth hearing, not as a job. Screen for **empathy and active listening** above credentials. The admin review should probe this, not just check documents.
+What made the best listeners work: genuine, active listening (asking, engaging, remembering); consistency (being online at similar times, so seekers find them again); and treating the seeker's stories as worth hearing, not as a job. Screen for **empathy and active listening** above credentials. The admin review should probe this, not just check documents.
 
 ---
 
@@ -373,8 +360,8 @@ Implementation status belongs in STATUS.md; this list exists only so nobody mist
 
 | Decision (2026-10-25) | Code today |
 |---|---|
-| Google sign-in | Built; off until configured (`NEXT_PUBLIC_GOOGLE_AUTH_ENABLED`, docs/GOOGLE_SIGN_IN.md). Account linking (Google ↔ phone) not built |
-| Scheduled sessions | Built (migration 077, docs/SCHEDULED_SESSIONS.md). Partial charges for late cancellation / seeker no-show not built (all refunds are full until decided) |
+| Email + phone OTP sign-in, linking the other contact (2026-12-12) | Built; email sign-in is off until Supabase email OTP + Resend SMTP are configured (`NEXT_PUBLIC_EMAIL_OTP_ENABLED=true`, docs/EMAIL_OTP.md). Google sign-in dropped (dormant code, keep off) |
+| Instant only — no scheduling (2026-12-12) | Done: booking and weekly hours switched off (410), UI removed; legacy bookings still joinable/refundable |
 | Whop payments and payouts | Razorpay / RazorpayX still wired (`TODO(whop)`); listener application still asks for Indian bank details (IFSC/UPI) |
 | Rule-based moderation only | Matches code; the legacy "Claude moderation" plan is dropped |
 | India / NRI content removed | Done 2026-10-26: India/NRI/other-country pages, blog and support hubs deleted; home page rebuilt for the UK. Remaining gaps: listener payout details (IFSC/UPI) until Whop |

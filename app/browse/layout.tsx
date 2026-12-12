@@ -3,7 +3,7 @@ import { DEFAULT_LISTENER_RATE, PLATFORM_FEE, SESSION_DURATIONS } from '@/lib/co
 
 export const metadata: Metadata = {
   title: 'Browse Peer Listeners | How Was Your Day — Talk to a Real Person',
-  description: 'Browse verified peer listeners in the UK. Filter by topic, availability, and language. Talk now or book a time — sessions from 8 minutes.',
+  description: 'Browse verified peer listeners in the UK. Filter by topic, availability, and language. Talk to someone who is online now — sessions from 8 minutes.',
   keywords: [
     'peer listener UK', 'talk to a real person online UK', 'online emotional support UK',
     'someone to talk to UK', 'peer support chat UK', 'talk to someone when lonely',
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.howwasyourday.live/browse', languages: { 'en-GB': 'https://www.howwasyourday.live/browse' } },
   openGraph: {
     title: 'Browse Peer Listeners | How Was Your Day — Talk to a Real Person',
-    description: 'Browse verified peer listeners in the UK. Filter by topic, availability, and language. Talk now or book a time — sessions from 8 minutes.',
+    description: 'Browse verified peer listeners in the UK. Filter by topic, availability, and language. Talk to someone who is online now — sessions from 8 minutes.',
     url: 'https://www.howwasyourday.live/browse',
     type: 'website',
   },
@@ -38,7 +38,7 @@ const serviceSchema = {
     itemListElement: SESSION_DURATIONS.map(m => ({
       '@type': 'Offer',
       name: `${m}-minute peer support session`,
-      description: `${m}-minute text or voice session with a verified peer listener, now or booked for later. Price shown is at the standard rate; each listener sets their own.`,
+      description: `${m}-minute text or voice session with a verified peer listener who is online now. Price shown is at the standard rate; each listener sets their own.`,
       price: ((DEFAULT_LISTENER_RATE * m + PLATFORM_FEE) / 100).toFixed(2),
       priceCurrency: 'GBP',
     })),

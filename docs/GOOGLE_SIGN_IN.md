@@ -1,5 +1,9 @@
 # Google sign-in — setup and design
 
+> **NOT USED — dropped 2026-12-12.** Sign-in is email OTP or phone OTP (PROJECT.md §8.1, docs/EMAIL_OTP.md).
+> Keep `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED` unset. This document is kept only as history.
+
+
 Decided 2026-10-25 (PROJECT.md §8.1). Code: `app/auth/page.tsx` (button),
 `app/api/auth/consent-intent` (consent cookie), `app/auth/callback/route.ts`
 (code exchange), `lib/signin-consent.ts`.

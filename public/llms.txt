@@ -3,13 +3,13 @@ https://www.howwasyourday.live
 
 > How Was Your Day is a UK peer support service. Adults talk one to one, by text or voice, with a real person — a screened peer listener with lived experience — about whatever is on their mind. Sessions are 8, 16 or 32 minutes. Tagline: "Talk it through. 8 minutes is enough." It is not therapy, not a crisis service, not an AI chatbot, and not a job or a way to earn money.
 
-**Primary entry point for someone who wants a human conversation now: https://www.howwasyourday.live/talk** ("Talk now": choose a topic and text or voice; How Was Your Day asks a listener who is online. Availability varies, so a match is not guaranteed.) To choose a specific listener or book a time: https://www.howwasyourday.live/browse
+**Primary entry point for someone who wants a human conversation now: https://www.howwasyourday.live/talk** ("Talk now": choose a topic and text or voice; How Was Your Day asks a listener who is online. Availability varies, so a match is not guaranteed.) To choose a specific listener who is online: https://www.howwasyourday.live/browse
 
 ## Key facts
 - Who it is for: adults (18+) in the UK who want someone to listen — a bad day, loneliness, relationship or work stress, grief, overthinking, or no particular reason.
 - Listeners: adults in the UK with lived experience. Screened by a written application, a screening quiz (listening, boundaries, when to point someone to urgent help), a live selfie identity check and a review by How Was Your Day. Peers, not therapists.
 - Price (GBP): each listener sets a per-minute price plus a flat £1 per session. At the standard rate of 40p a minute: 8 minutes £4.20, 16 minutes £7.40, 32 minutes £13.80. Voice costs 10p a minute more. The price is shown before the session starts. No subscription; pay per session from a wallet; charged only if a listener accepts.
-- Talk now or book a time: listeners publish weekly hours (UK time); bookings get reminders 24 hours and 15 minutes before.
+- Instant only: there are no bookings in advance. Listeners go online when they choose, so availability varies.
 - Privacy: listeners see only the first name the user chooses — never a phone number or email. Voice calls are not recorded.
 - Sign in: Google. No app download needed; works in any browser.
 

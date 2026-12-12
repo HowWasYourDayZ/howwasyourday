@@ -17,7 +17,7 @@ const LENGTHS = SESSION_DURATIONS.join(', ').replace(/, (\d+)$/, ' or $1')
 
 export const metadata: Metadata = {
   title: 'How It Works — Paid Peer Support, Explained Honestly',
-  description: `What How Was Your Day is, who it helps, how listeners are screened, what a session costs (${formatGBP(ex8)} for 8 minutes at the standard rate), booking a time, privacy, safety, and what How Was Your Day is not.`,
+  description: `What How Was Your Day is, who it helps, how listeners are screened, what a session costs (${formatGBP(ex8)} for 8 minutes at the standard rate), privacy, safety, and what How Was Your Day is not.`,
   keywords: ['how howwasyourday works', 'what is howwasyourday', 'peer support UK', 'talk to someone online UK', 'online emotional support', 'relationship support online', 'peer support vs therapy'],
   alternates: { canonical: 'https://www.howwasyourday.live/how-it-works' },
 }
@@ -30,7 +30,7 @@ const FAQ: { q: string; a: string }[] = [
   { q: 'How are How Was Your Day listeners chosen?', a: 'Every listener applies with a written application about their lived experience and why they want to listen, completes a screening quiz on handling difficult conversations, takes a live verification selfie, and is reviewed manually by How Was Your Day before they can take any session. Listeners are screened, not clinically trained, and agree to a code of conduct: confidentiality, no judgment, and no medical advice.' },
   { q: 'How much does How Was Your Day cost?', a: `Every session is paid — ${LENGTHS} minutes. Each listener sets a per-minute rate in pounds and a session costs rate × minutes + a flat ${formatGBP(PLATFORM_FEE)} fee — for example ${formatGBP(ex8)} for 8 minutes with a ${formatRate(EXAMPLE_RATE)} listener.${VOICE_PRICING_ENABLED ? ` Voice calls cost ${formatRate(VOICE_RATE_PREMIUM)} more than text.` : ''} You always see the price before you start.` },
   { q: 'Do I pay if I end early or nobody answers?', a: 'If no listener accepts your request, the amount held is returned to your wallet in full. If you end a session early, you pay only for the minutes used, and nothing if it lasted under a minute.' },
-  { q: 'When are listeners available?', a: 'Listeners are based in the UK and go online when they choose, so availability varies through the day. You can see who is online right now, use Talk now to be connected with whoever is free, or book a time from a listener\'s weekly hours.' },
+  { q: 'When are listeners available?', a: 'Listeners are based in the UK and go online when they choose, so availability varies through the day. You can see who is online right now, or use Talk now to be connected with whoever is free. Every session is instant — there are no bookings in advance.' },
   { q: 'Is it private?', a: 'A listener sees only the name you choose — never your phone number. Voice calls are not recorded. Text messages are stored securely; only authorised How Was Your Day administrators can open them, for example to review a reported or safety-flagged session. How Was Your Day does not sell your data or share conversations outside How Was Your Day.' },
 ]
 
@@ -48,7 +48,7 @@ const howToJsonLd = {
   step: [
     { '@type': 'HowToStep', position: 1, name: 'Tell us what it is about, or choose someone', text: 'Use Talk now (pick a topic and text or voice, and How Was Your Day connects you with a listener who is free) or browse listeners by topic and language.' },
     { '@type': 'HowToStep', position: 2, name: 'Sign in', text: 'Sign in with Google in a few seconds. Listeners never see your email; they see only the first name you choose.' },
-    { '@type': 'HowToStep', position: 3, name: 'Choose a length — now or later', text: `Choose ${LENGTHS} minutes, paid from your How Was Your Day wallet (${formatGBP(ex8)} for 8 minutes at the standard rate). Talk now, or book a time that suits you.` },
+    { '@type': 'HowToStep', position: 3, name: 'Choose a length', text: `Choose ${LENGTHS} minutes, paid from your How Was Your Day wallet (${formatGBP(ex8)} for 8 minutes at the standard rate). The session starts as soon as the listener accepts.` },
     { '@type': 'HowToStep', position: 4, name: 'Talk by text or voice', text: 'Your session starts when the listener accepts, or at the time you booked.' },
   ],
 }
@@ -98,7 +98,7 @@ export default function HowItWorksPage() {
         <p className="lead">
           How Was Your Day is an online peer-support service for the UK. You talk privately, one to one, by text or voice, with a
           screened peer listener — a real person with lived experience who listens without judging you. It is paid per
-          session, from {SESSION_DURATIONS[0]} minutes, now or at a time you book.
+          session, from {SESSION_DURATIONS[0]} minutes, with someone who is online now.
         </p>
 
         <div className="note">How Was Your Day is peer support — not therapy, counselling, diagnosis or medical care. Listeners are not licensed professionals.</div>
@@ -129,9 +129,9 @@ export default function HowItWorksPage() {
           <ul>
             <li><strong>Talk now:</strong> pick what it is about and choose text or voice. How Was Your Day asks a listener who is free right now and, if they cannot answer within about 30 seconds, asks the next one. <a href="/talk">Talk now →</a></li>
             <li><strong>Or choose someone yourself:</strong> browse listeners by topic, language, age group and who is online. <a href="/browse">See listeners →</a></li>
-            <li>Sign in with Google in a few seconds. Listeners never see your email — only the first name you choose.</li>
+            <li>Sign in with a one-time code sent to your email or mobile. Listeners never see your email or number — only the first name you choose.</li>
             <li>Sessions are {LENGTHS} minutes, all paid. You can switch a voice call to text during the session.</li>
-            <li><strong>Book a time:</strong> on a listener&apos;s profile, pick one of their published slots. The price is held when you book; cancel at least 2 hours before for a full refund.</li>
+            <li>Every session is instant — there are no bookings in advance. If nobody is free right now, try again a little later.</li>
           </ul>
         </section>
 
@@ -160,7 +160,7 @@ export default function HowItWorksPage() {
 
         <section className="sec">
           <h2>When listeners are available</h2>
-          <p>Listeners are in the UK and go online when they choose, so availability varies through the day. You can see who is online right now, use Talk now to reach whoever is free, or book a time from a listener&apos;s weekly hours.</p>
+          <p>Listeners are in the UK and go online when they choose, so availability varies through the day. You can see who is online right now, or use Talk now to reach whoever is free. There are no bookings in advance.</p>
         </section>
 
         <section className="sec">

@@ -1,5 +1,10 @@
 # Scheduled sessions — design and operations
 
+> **HISTORICAL — switched off 2026-12-12.** How Was Your Day is instant only (PROJECT.md §8.4). New bookings,
+> weekly hours and slot lists return 410 (`SCHEDULING_ENABLED = false` in `lib/scheduling.ts`). This document
+> describes the code kept only so bookings made before the switch-off can still be joined, cancelled and refunded.
+
+
 Decided 2026-10-25 (PROJECT.md §8.4): built in-house, Supabase is the system of
 record, Google Calendar is only an export. Migration **077** must be run first.
 

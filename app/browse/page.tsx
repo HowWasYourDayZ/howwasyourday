@@ -121,7 +121,7 @@ function WelcomeBanner({
           Not sure where to start?
         </p>
         <p style={{fontSize:14,fontWeight:600,color:'rgba(251,224,204,0.9)',margin:0}}>
-          Pick someone you’d feel comfortable talking to — text or voice, now or at a time you book. Sessions start at 8 minutes.
+          Pick someone you’d feel comfortable talking to — text or voice, whenever they&apos;re online. Sessions start at 8 minutes.
         </p>
       </div>
       <button aria-label="Dismiss" onClick={() => { setShow(false); localStorage.setItem('howwasyourday_onboarded','1') }} style={{background:'none',border:'none',color:'white',cursor:'pointer',width:44,height:44,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center'}}><X size={20} aria-hidden /></button>
@@ -802,7 +802,7 @@ function BrowseContent() {
             <div className="empty">
               <div style={{ fontSize: 44, marginBottom: 14 }} aria-hidden>🔍</div>
               <h3>{availableOnly ? 'Nobody is free this minute' : 'No listeners match'}</h3>
-              <p>{availableOnly ? 'Listeners come and go through the day. Try Talk now — we’ll ask whoever comes online — or book a time with someone.' : 'Try clearing a filter or searching for something else.'}</p>
+              <p>{availableOnly ? 'Listeners come and go through the day. Try Talk now — we’ll ask whoever comes online — or check back a little later.' : 'Try clearing a filter or searching for something else.'}</p>
               <div className="acts">
                 <button type="button" className="p" onClick={() => { setTag('all'); setLang('all'); setAgeRange('all'); setSortBy('best'); setQuery(''); setAvailableOnly(false); setSavedOnly(false) }}>Show all listeners</button>
                 <a href="/talk?src=browse_empty">Try Talk now</a>

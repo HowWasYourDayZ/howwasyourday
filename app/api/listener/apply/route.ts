@@ -28,9 +28,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'The demo account can’t apply as a listener.' }, { status: 403 })
 
     // Listeners need a verified UK mobile on the account (PROJECT.md §8.1):
-    // a Google-only account has no phone, so it must sign in by phone to apply.
+    // an account that signed in by email must add (verify) its mobile first.
     if (!user.phone) {
-      return NextResponse.json({ error: 'To apply as a listener, please sign in with your UK mobile number (a one-time code verifies it).', code: 'phone_required' }, { status: 403 })
+      return NextResponse.json({ error: 'To apply as a listener, please add your UK mobile number first (a one-time code verifies it).', code: 'phone_required' }, { status: 403 })
     }
 
     if (!checkRateLimit(`listener-apply:${user.id}`, 10, 60_000)) {

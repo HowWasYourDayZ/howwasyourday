@@ -30,7 +30,7 @@ const S = `
 `
 
 const purposes: [string, string, string][] = [
-  ['Create and run your account; sign you in with a one-time code or Google', 'Phone number, or the email address from your Google account (we do not use your Google name or photo), chosen first name, sign-in records', 'Contract (Art. 6(1)(b))'],
+  ['Create and run your account; sign you in with a one-time code sent to your email or mobile', 'Email address and/or mobile number (you can add both to one account), chosen first name, sign-in records. If you used Google sign-in while it was offered: the email address from your Google account (never your Google name or photo)', 'Contract (Art. 6(1)(b))'],
   ['Connect you with a listener and run text or voice sessions', 'Session details (type, length, times, rating), text messages, voice connection data (calls are not recorded)', 'Contract (Art. 6(1)(b)); for anything you share about your health or wellbeing: your explicit consent (Art. 9(2)(a))'],
   ['Wallet, payments, refunds and listener payouts', 'Top-ups, session charges, refunds, payout requests and bank details for listeners', 'Contract (Art. 6(1)(b)); keeping financial records: legal obligation (Art. 6(1)(c))'],
   ['Keep people safe: crisis-word alerts, reports, contact-detail checks, suspensions', 'Messages, reports, flags, account status', 'Legitimate interests in a safe service (Art. 6(1)(f)); explicit consent for health-related content (Art. 9(2)(a)); in an emergency, vital interests (Art. 6(1)(d), 9(2)(c))'],
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
         <h2>4. What we do NOT collect</h2>
         <ul>
           <li>We do not record voice calls.</li>
-          <li>We do not ask seekers for their full name or date of birth. If you sign in with Google we receive your email address, which we use only for account recovery and booking emails.</li>
+          <li>We do not ask seekers for their full name or date of birth. We use your email address and mobile number only to sign you in, recover your account and send service messages.</li>
           <li>We do not show your phone number or email address to listeners, or a listener&apos;s to you.</li>
           <li>We do not collect national identity numbers.</li>
         </ul>

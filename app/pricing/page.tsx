@@ -24,7 +24,7 @@ const faqs: [string, string][] = [
   ['How much does How Was Your Day cost?', `Each listener sets their own per-minute rate, from ${formatRate(MIN_LISTENER_RATE)}. A paid session costs the listener's rate × the minutes you book, plus a flat ${formatGBP(PLATFORM_FEE)} platform fee. ${PRICE_RANGE_LINE} You see the exact price before you start.`],
   ['Which currency do you charge in?', 'Pounds sterling (GBP), everywhere. If you pay with a euro or other card, your bank converts the amount at its own rate and may add a fee.'],
   ['Is there a free session?', `No. Every session is paid, from ${SESSION_DURATIONS[0]} minutes — the shortest session is the low-cost way to try a listener. You only pay for the minutes you use, nothing if a listener never connects, and there is no subscription or membership fee.`],
-  ['Can I book a session for later?', 'Yes. Many listeners publish weekly hours, so you can book a time that suits you. The price is held from your wallet when you book and refunded in full if you cancel at least 2 hours before, or if the listener does not join.'],
+  ['Can I book a session for later?', 'No. Every session is instant, with a listener who is online right now. The price is held only when a listener accepts, and you pay for the minutes you use.'],
   ...(VOICE_PRICING_ENABLED ? [['Is a voice call more expensive than text chat?', `Yes, by ${formatRate(VOICE_RATE_PREMIUM)}. A listener charging ${formatRate(EXAMPLE_RATE)} for text chat charges ${formatRate(EXAMPLE_RATE + VOICE_RATE_PREMIUM)} for a voice call, so 16 minutes of voice costs ${formatGBP(example(16, true))}. If a call drops and you switch to text, the extra for the unused minutes is refunded.`] as [string, string]] : []),
   ['How do I pay?', 'You add money to your How Was Your Day wallet by card and each session is paid from the wallet. You only pay for sessions you book, unused minutes come back to your wallet, and unused balance is refundable on request.'],
   ['How does How Was Your Day compare with therapy costs?', 'How Was Your Day is peer support, not therapy, so it is not a like-for-like comparison. How Was Your Day is for when you want a real person to listen, not for clinical treatment. If you need a professional, speak to your GP or a qualified mental health professional; in the UK, NHS talking therapies are free.'],
@@ -46,7 +46,7 @@ export default function PricingPage() {
       <nav className="mb-10 flex items-center justify-between"><a href="/"><img src="/brand/logo.png?v=3" alt="How Was Your Day" className="h-11 w-auto" /></a><a href="/browse" className="rounded-full bg-[#C2471A] px-5 py-2.5 text-sm font-extrabold text-white">Browse listeners</a></nav>
       <p className="mb-3 text-sm font-extrabold uppercase tracking-widest text-[#C2471A]">Pricing</p>
       <h1 className="mb-4 text-4xl font-black leading-tight">What How Was Your Day costs</h1>
-      <p className="mb-8 text-lg leading-8 text-slate-600">Pay per session — {SESSION_DURATIONS.join(', ')} minutes, now or booked for later — with no subscription. You always see the price before a session starts, and pay only for the minutes you use.</p>
+      <p className="mb-8 text-lg leading-8 text-slate-600">Pay per session — {SESSION_DURATIONS.join(', ')} minutes, instant — with no subscription. You always see the price before a session starts, and pay only for the minutes you use.</p>
 
       <section className="mb-8 rounded-3xl border border-slate-200 p-6">
         <h2 className="mb-2 text-2xl font-black">🇬🇧 🇪🇺 UK — one price list, in pounds</h2>

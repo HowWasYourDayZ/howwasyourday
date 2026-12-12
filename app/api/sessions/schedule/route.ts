@@ -7,7 +7,7 @@ import { suspensionStatus } from '@/lib/suspension'
 import { logger } from '@/lib/logger'
 import { sendScheduledSessionEmail } from '@/lib/notify'
 import { sendPushToUser } from '@/lib/push'
-import { BOOKING_BUFFER_MINS, buildIcs, formatUkDateTime } from '@/lib/scheduling'
+import { BOOKING_BUFFER_MINS, buildIcs, formatUkDateTime, SCHEDULING_ENABLED, SCHEDULING_DISABLED_BODY } from '@/lib/scheduling'
 import { loadListenerSlots } from '@/lib/scheduled-sessions'
 
 const SITE = 'https://www.howwasyourday.live'
@@ -17,6 +17,7 @@ const SITE = 'https://www.howwasyourday.live'
 // The price is held from the wallet now; book_scheduled_session (migration 077)
 // does the overlap check + wallet hold in one locked transaction.
 export async function POST(req: NextRequest) {
+  if (!SCHEDULING_ENABLED) return NextResponse.json(SCHEDULING_DISABLED_BODY, { status: 410 })
   try {
     const { data: { user } } = await createServerSupabaseClient().auth.getUser()
     if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })

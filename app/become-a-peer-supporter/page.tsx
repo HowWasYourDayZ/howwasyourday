@@ -48,7 +48,7 @@ const faqs = [
   },
   {
     q: 'How much time does it take?',
-    a: 'You choose when you are available. When you are online, people who need to talk can reach you; sessions are 8, 16 or 32 minutes, and you can also publish weekly hours for booked sessions. You should only be online when you can give someone your full attention.',
+    a: 'You choose when you are available. When you are online, people who need to talk can reach you; sessions are 8, 16 or 32 minutes, and every session is instant — there are no bookings in advance. You should only be online when you can give someone your full attention.',
   },
 ]
 

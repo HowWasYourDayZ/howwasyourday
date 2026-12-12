@@ -280,7 +280,7 @@ export default function PeerSupportPage() {
               <div className="step-num">3</div>
               <div className="step-text">
                 <div className="step-title">Talk privately</div>
-                <div className="step-desc">Sessions can use text or voice. You sign in with Google and choose the first name listeners see; you decide what personal details to share.</div>
+                <div className="step-desc">Sessions can use text or voice. You sign in without a password and choose the first name listeners see; you decide what personal details to share.</div>
               </div>
             </div>
           </div>
@@ -299,7 +299,7 @@ export default function PeerSupportPage() {
               <tr><td>Is it confidential?</td><td>Listeners never see your phone number and agree to keep what you share confidential. Voice calls are never recorded; text is stored securely and only read if a session is reported or flagged.</td></tr>
               <tr><td>What safeguarding is in place?</td><td>Contact details blocked in chat, crisis words flagged with helplines shown, reporting after every session, suspension and bans. <a href="/safeguarding" style={{color:'var(--teal)',fontWeight:800}}>Full safeguarding policy →</a></td></tr>
               <tr><td>What does it cost?</td><td>Sessions of 8, 16 or 32 minutes at each listener&apos;s own price, shown before you start — see <a href="/pricing" style={{color:'var(--teal)',fontWeight:800}}>pricing</a>.</td></tr>
-              <tr><td>When is it available?</td><td>No appointment. Listeners choose their own hours, so availability varies — or book a time from their weekly hours.</td></tr>
+              <tr><td>When is it available?</td><td>No appointment — sessions are instant. Listeners choose their own hours, so availability varies.</td></tr>
             </tbody>
           </table></div>
           <h3 style={{marginTop:22}}>When a different kind of peer support fits better</h3>

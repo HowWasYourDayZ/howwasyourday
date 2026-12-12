@@ -65,6 +65,7 @@ export default function ProfilePage() {
   const [userId, setUserId] = useState<string | null>(null)
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
+  const [email, setEmail] = useState('')
   const [walletBalance, setWalletBalance] = useState(0)
   const [createdAt, setCreatedAt] = useState('')
   const [sessionCount, setSessionCount] = useState(0)
@@ -103,6 +104,7 @@ export default function ProfilePage() {
           setWalletBalance(profileRes.wallet_balance || 0)
           setCreatedAt(profileRes.created_at || '')
           setPhone(profileRes.phone || user.phone || '')
+          setEmail(profileRes.email || '')
           setAvatarUrl(profileRes.avatar_url || null)
         }
         setSessionCount(sessionsRes.count || 0)
@@ -273,6 +275,16 @@ export default function ProfilePage() {
               </div>
             )}
             {phone && <div className="phone">📱 {phone}</div>}
+            {email && <div className="phone">✉️ {email}</div>}
+            {/* One account, both contacts (PROJECT.md §8.1): add whichever is missing. */}
+            {!loading && !phone && process.env.NEXT_PUBLIC_MSG91_WIDGET_ID && (
+              <a className="phone" style={{ display: 'inline-block', color: '#C2471A', fontWeight: 800 }}
+                href="/auth?link=phone&redirect=/profile">+ Add your mobile number</a>
+            )}
+            {!loading && !email && process.env.NEXT_PUBLIC_EMAIL_OTP_ENABLED === 'true' && (
+              <a className="phone" style={{ display: 'inline-block', color: '#C2471A', fontWeight: 800, marginLeft: phone ? 0 : 12 }}
+                href="/auth?link=email&redirect=/profile">+ Add your email</a>
+            )}
           </div>
 
           <div className="stats-grid">

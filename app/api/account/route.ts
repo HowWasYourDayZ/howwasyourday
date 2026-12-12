@@ -81,7 +81,7 @@ async function scrubUserData(admin: ReturnType<typeof createAdminClient>, userId
   }
 
   // Fetch current phone + avatar BEFORE scrubbing (avatar_url is nulled in step 1)
-  const { data: userRow } = await admin.from('users').select('phone, avatar_url').eq('id', userId).single()
+  const { data: userRow } = await admin.from('users').select('phone, email, avatar_url').eq('id', userId).single()
   const phone = (userRow?.phone as string) || ''
   const savedAvatarUrl = (userRow?.avatar_url as string) || null
   // Use full phone digits (not just last 5) to avoid UNIQUE constraint collisions
@@ -96,7 +96,9 @@ async function scrubUserData(admin: ReturnType<typeof createAdminClient>, userId
   // phone-widget checks for (DELETE<digits> + is_suspended=true), so it only
   // blocks admin-banned accounts, not voluntary self-deletes.
   await admin.from('users').update({
-    email: null,
+    // Admin deletion keeps the email as DELETE:<email> (like DELETE<digits> for the
+    // phone) so /api/auth/email-otp can refuse re-registration; self-deletion clears it.
+    email: opts.byAdmin === true && userRow?.email ? `DELETE:${String(userRow.email).toLowerCase()}` : null,
     phone: scrubPhone,
     avatar_url: null,
     is_active: false,

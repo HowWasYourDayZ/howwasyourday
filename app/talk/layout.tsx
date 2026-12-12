@@ -56,7 +56,7 @@ const jsonLd = [
     step: [
       { '@type': 'HowToStep', position: 1, name: "Pick what's on your mind", text: 'Relationship, family, work or studies, loneliness, anxiety or overthinking, or just needing to talk.' },
       { '@type': 'HowToStep', position: 2, name: 'Choose text or voice', text: 'Type at your own pace or talk it through out loud.' },
-      { '@type': 'HowToStep', position: 3, name: 'Sign in', text: 'Sign in with Google; the listener sees only the first name you choose.' },
+      { '@type': 'HowToStep', position: 3, name: 'Sign in', text: 'Sign in (no password needed); the listener sees only the first name you choose.' },
       { '@type': 'HowToStep', position: 4, name: 'Get connected', text: `How Was Your Day asks a listener who is free now, and the next one if they cannot answer within about ${TALK_TRY_SECS} seconds.` },
     ],
   },

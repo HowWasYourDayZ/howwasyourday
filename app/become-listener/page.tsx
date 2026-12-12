@@ -345,8 +345,13 @@ export default function BecomeListenerPage() {
         { if (mountedRef.current) router.replace('/auth?mode=listener&redirect=/become-listener') }
         return
       }
-      if (!user || !user.phone) {
+      if (!user) {
         { if (mountedRef.current) router.replace('/auth?mode=listener&redirect=/become-listener') }
+        return
+      }
+      // Signed in by email: listeners must add a verified UK mobile first (PROJECT.md §8.1).
+      if (!user.phone) {
+        { if (mountedRef.current) router.replace('/auth?mode=listener&link=phone&redirect=/become-listener') }
         return
       }
       setPhone(user.phone.replace(/\D/g, '').slice(-10))
@@ -1352,7 +1357,7 @@ export default function BecomeListenerPage() {
             <p style={{fontSize:13,color:'var(--gray)',marginBottom:12,fontWeight:500}}>You keep {Math.round((1 - LISTENER_SERVICE_FEE_RATE) * 100)}% of your rate on every paid session. The standard starting rate is {formatRate(DEFAULT_LISTENER_RATE)}; you can raise it as you build reviews.</p>
 
             <div style={{background:'#FFF6E8',borderRadius:12,padding:'10px 14px',marginBottom:12,fontSize:14,color:'#172B4D',fontWeight:600}}>
-              📅 Sessions are <strong>8, 16 or 32 minutes</strong> — instant, or booked into weekly hours you set. No open-ended calls — clean start and end times for both sides.
+              📅 Sessions are <strong>8, 16 or 32 minutes</strong> — instant only, whenever you choose to be online. No bookings in advance and no open-ended calls — clean start and end times for both sides.
             </div>
 
             {VOICE_PRICING_ENABLED ? (() => {

@@ -1,7 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import BookATime from '@/app/components/BookATime'
 import { createClient } from '@/lib/supabase'
 import { LANGUAGES, PLATFORM_FEE, SESSION_DURATIONS, VOICE_PRICING_ENABLED, sessionRatePerMin } from '@/lib/constants'
 import { SHOW_LISTENER_IN_SESSION_STATUS } from '@/lib/feature-flags'
@@ -370,10 +369,6 @@ export default function ListenerClient({ id }: { id: string }) {
           </div>
         )}
       </div>
-
-      {userId !== id && (
-        <BookATime listenerId={id} listenerName={listener.name} voiceDisabled={listener.voice_disabled === true} signedIn={!!userId} />
-      )}
 
       {showInsufficient && (
         <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,.5)',zIndex:200,display:'flex',alignItems:'flex-end',justifyContent:'center'}}>

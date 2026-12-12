@@ -3,6 +3,13 @@ import { useState, useRef, useEffect, useCallback, useId } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
 
+// Sign-in (PROJECT.md §8.1, owner decision 2026-12-12): a one-time code to an
+// EMAIL (Supabase Auth email OTP via /api/auth/email-otp) or a UK MOBILE (MSG91
+// OTP Widget, below). After sign-in we ask for the OTHER contact and add it to
+// the same account (/api/auth/link-phone, /api/auth/link-email). Listeners must
+// add a mobile; seekers may skip. `/auth?link=phone|email` opens that step
+// directly for a signed-in user (profile, dashboard, become-listener).
+//
 // Phone sign-in via the MSG91 OTP Widget.
 //
 // India's DLT regime blocks the "Supabase generates the OTP, a carrier delivers
@@ -32,9 +39,13 @@ const TOKEN_AUTH = process.env.NEXT_PUBLIC_MSG91_TOKEN_AUTH || ''
 // The widget's OTP length is set in the MSG91 dashboard; keep this in sync.
 const OTP_LEN = Math.max(4, Math.min(8, Number(process.env.NEXT_PUBLIC_MSG91_OTP_LENGTH) || 6))
 const widgetConfigured = Boolean(WIDGET_ID && TOKEN_AUTH)
-// Google sign-in (PROJECT.md §8.1): on once the Google provider is set up in
-// Supabase Auth (client id/secret there, redirect URL /auth/callback).
-const googleEnabled = process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === 'true'
+// Email one-time codes: on once Supabase email OTP + Resend SMTP are set up
+// (docs/EMAIL_OTP.md). Code length = Supabase Auth "Email OTP length".
+const emailEnabled = process.env.NEXT_PUBLIC_EMAIL_OTP_ENABLED === 'true'
+const EMAIL_OTP_LEN = Math.max(6, Math.min(10, Number(process.env.NEXT_PUBLIC_EMAIL_OTP_LENGTH) || 6))
+// Google sign-in was dropped (2026-12-12). Kept only as a transitional fallback
+// while email codes are not configured; never shown alongside email.
+const googleEnabled = process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === 'true' && !emailEnabled
 const OAUTH_ERRORS: Record<string, string> = {
   google: 'Google sign-in did not complete. Please try again.',
   consent: 'Please tick both boxes before continuing with Google.',
@@ -110,7 +121,17 @@ const S = `
   @keyframes spin{to{transform:rotate(360deg);}}
   .loading-screen{display:flex;align-items:center;justify-content:center;height:100vh;font-family:Karla,sans-serif;color:#172B4D;font-size:17px;font-weight:600;}
   #msg91-captcha{margin-bottom:12px;}
+  .seg{display:flex;background:#fff;border:2px solid var(--border);border-radius:14px;padding:4px;gap:4px;margin-bottom:20px;}
+  .seg button{flex:1;padding:10px 8px;border:none;border-radius:10px;background:transparent;font-family:Karla,sans-serif;font-size:16px;font-weight:800;color:var(--gray);cursor:pointer;}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff;}
+  .skip-btn{display:block;width:100%;margin-top:14px;background:none;border:none;font-family:Karla,sans-serif;font-size:16px;font-weight:700;color:var(--gray);cursor:pointer;text-decoration:underline;}
+  .note{font-size:14px;color:var(--gray);font-weight:500;line-height:1.5;margin-top:14px;}
+  .otp-row.long{gap:6px;}
+  .otp-row.long .otp-box{width:38px;height:50px;font-size:19px;}
 `
+
+type Profile = { name: string | null; phone: string | null; email: string | null }
+type LinkKind = 'phone' | 'email'
 
 // Prevent open redirect — only allow relative paths we control
 function safeRedirect(raw: string | null, fallback: string): string {
@@ -145,8 +166,11 @@ const errText = (e: unknown): string | null =>
 export default function AuthPage() {
   const router = useRouter()
   const sb = createClient()
-  const [step, setStep]         = useState<'phone'|'otp'|'name'>('phone')
+  // start → otp (sign in) → name (new accounts) → link → linkOtp (add the other contact)
+  const [step, setStep]         = useState<'start'|'otp'|'name'|'link'|'linkOtp'>('start')
+  const [method, setMethod]     = useState<LinkKind>(emailEnabled ? 'email' : 'phone')
   const [phone, setPhone]       = useState('')
+  const [email, setEmail]       = useState('')
   const [otp, setOtp]           = useState<string[]>(Array(OTP_LEN).fill(''))
   const [name, setName]         = useState('')
   const [loading, setLoading]   = useState(false)
@@ -169,6 +193,12 @@ export default function AuthPage() {
   const handledRef = useRef(false)      // guards the final navigation
   const tokenHandledRef = useRef(false) // guards double token delivery (verifyOtp cb + config.success)
 
+  // Adding the other contact after sign-in (PROJECT.md §8.1).
+  const [linkKind, setLinkKind] = useState<LinkKind>('phone')
+  const [linkRequired, setLinkRequired] = useState(false)
+  const linkingRef = useRef(false)      // MSG91 token → /api/auth/link-phone instead of sign-in
+  const pendingRef = useRef<{ dest: string; isNew: boolean }>({ dest: '/browse', isNew: false })
+
   const [isListenerMode, setIsListenerMode] = useState(false)
   // Came from Talk now: the seeker already chose a topic — say this is the last step.
   const [fromTalk, setFromTalk] = useState(false)
@@ -177,32 +207,32 @@ export default function AuthPage() {
   const dropdownRef = useRef<HTMLDivElement>(null)
   const dropdownId = useId()
 
+  // Which kind of code the boxes are for right now.
+  const channel: LinkKind = step === 'linkOtp' ? linkKind : method
+  const codeLen = channel === 'email' ? EMAIL_OTP_LEN : OTP_LEN
+
   // Strip non-digits; no length cap here — validation uses country.minDigits/maxDigits
-  // One leading 0 is the national trunk prefix (UK 07…, AU 04…, MY 01…), never
-  // part of the international number MSG91 needs.
+  // One leading 0 is the national trunk prefix (UK 07…), never part of the
+  // international number MSG91 needs.
   const digits = () => phone.replace(/\D/g, '').replace(/^0/, '')
   const isValidPhone = () => {
     const d = digits()
     return d.length >= country.minDigits && d.length <= country.maxDigits
   }
+  const isValidEmail = () => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email.trim())
 
   function getDestination(): string {
     const stored = sessionStorage.getItem('auth_redirect')
     const mode = sessionStorage.getItem('auth_mode')
     // Default fallback — if the user came from a topic page (/browse?topic=X),
     // that topic was stored in sessionStorage.howwasyourday_last_topic by browse/page.tsx.
-    // Restoring it here means new users land back on the right filtered view
-    // even when the explicit auth_redirect param wasn't set (e.g. clicking a nav
-    // "Open app" button rather than a listener card).
     let fallback = mode === 'listener' ? '/dashboard' : '/browse'
     if (mode !== 'listener') {
       try {
         const lastTopic = sessionStorage.getItem('howwasyourday_last_topic')
         if (lastTopic) {
           fallback = `/browse?topic=${encodeURIComponent(lastTopic)}`
-          // Also keep a copy for the WelcomeBanner modal — browse/page.tsx clears
-          // howwasyourday_last_topic on mount, but the modal reads howwasyourday_intent_topic
-          // so it can personalise the CTA label even after the key is gone.
+          // Also keep a copy for the WelcomeBanner modal (browse clears the other key).
           sessionStorage.setItem('howwasyourday_intent_topic', lastTopic)
         }
       } catch { /* sessionStorage unavailable */ }
@@ -210,40 +240,86 @@ export default function AuthPage() {
     return safeRedirect(stored, fallback)
   }
 
-  // Exchange the widget token for a Supabase session, then route the user.
+  async function loadProfile(): Promise<Profile | null> {
+    try {
+      const p = await fetch('/api/auth/profile')
+      if (!p.ok) return null
+      const d = await p.json()
+      return { name: d?.name ?? null, phone: d?.phone ?? null, email: d?.email ?? null }
+    } catch { return null }
+  }
+
+  function go(dest: string, isNew: boolean) {
+    sessionStorage.removeItem('auth_redirect')
+    sessionStorage.removeItem('auth_mode')
+    if (isNew) sessionStorage.setItem('howwasyourday_welcome_new', '1')
+    handledRef.current = true
+    window.location.assign(dest)
+  }
+
+  function openLink(kind: LinkKind, required: boolean) {
+    setLinkKind(kind)
+    setLinkRequired(required)
+    setError('')
+    setOtp(Array(kind === 'email' ? EMAIL_OTP_LEN : OTP_LEN).fill(''))
+    setStep('link')
+    setLoading(false)
+  }
+
+  // Signed in and named: ask for the contact they did not sign in with, then go on.
+  // Listeners must have a mobile (payouts, safety); everything else can be skipped.
+  function continueAfterProfile(p: Profile | null, dest: string, isNew: boolean) {
+    pendingRef.current = { dest, isNew }
+    const listener = sessionStorage.getItem('auth_mode') === 'listener'
+    if (p && !p.phone && widgetConfigured) { openLink('phone', listener); return }
+    if (p && !p.email && emailEnabled) { openLink('email', false); return }
+    go(dest, isNew)
+  }
+
+  // Session cookies are now set by the server route. Decide new-vs-returning
+  // by asking the server for a profile name (admin read, bypasses RLS).
+  async function afterSignIn() {
+    const p = await loadProfile()
+    if (!p?.name) { setStep('name'); setLoading(false); return }
+    continueAfterProfile(p, getDestination(), false)
+  }
+
+  // Exchange the widget token for a Supabase session (sign-in), or add the
+  // verified number to the signed-in account (linking), then route the user.
   const handleToken = useCallback(async (raw: unknown) => {
     const token = extractToken(raw)
     if (!token || tokenHandledRef.current) return
     tokenHandledRef.current = true
     setError('')
     setLoading(true)
+    const linking = linkingRef.current
     try {
-      const res = await fetch('/api/auth/phone-widget', {
+      const res = await fetch(linking ? '/api/auth/link-phone' : '/api/auth/phone-widget', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        // country is stored as users.account_country (informational; pricing is
-        // the same everywhere). sensitiveDataConsent records the separate explicit
-        // consent (UK/EU GDPR Art. 9) ticked on the phone step.
-        body: JSON.stringify({ token, country: country.code, ageConfirmed: adultRef.current, sensitiveDataConsent: consentRef.current }),
+        // country is stored as users.account_country (informational). sensitiveDataConsent
+        // records the separate explicit consent (UK/EU GDPR Art. 9) ticked on the first step.
+        body: JSON.stringify(linking
+          ? { token }
+          : { token, country: country.code, ageConfirmed: adultRef.current, sensitiveDataConsent: consentRef.current }),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
-        setError(data?.error || 'Could not sign you in. Please try again.')
+        setError(data?.error || (linking ? 'Could not add your number. Please try again.' : 'Could not sign you in. Please try again.'))
         tokenHandledRef.current = false
         setLoading(false)
         return
       }
+      if (linking) { go(pendingRef.current.dest, pendingRef.current.isNew); return }
       await afterSignIn()
     } catch {
       setError('Network error. Please check your connection and try again.')
       tokenHandledRef.current = false
       setLoading(false)
     }
-  }, [])
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Google sign-in: record the consent server-side (signed cookie checked by
-  // /auth/callback), then hand over to Supabase's Google OAuth (PKCE). The
-  // destination stays in sessionStorage across the round trip.
+  // Transitional Google sign-in (only while email codes are off — see googleEnabled).
   async function signInWithGoogle() {
     if (!adultConfirmed) { setError('Please confirm you are 18 or older to continue.'); return }
     if (!sensitiveConsent) { setError('Please give your consent to continue.'); return }
@@ -263,34 +339,13 @@ export default function AuthPage() {
       }
       const { error: oauthErr } = await sb.auth.signInWithOAuth({
         provider: 'google',
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
-          queryParams: { prompt: 'select_account' },
-        },
+        options: { redirectTo: `${window.location.origin}/auth/callback`, queryParams: { prompt: 'select_account' } },
       })
       if (oauthErr) { setError('Could not start Google sign-in. Please try again.'); setLoading(false) }
     } catch {
       setError('Network error. Please check your connection and try again.')
       setLoading(false)
     }
-  }
-
-  // Session cookies are now set by the server route. Decide new-vs-returning
-  // by asking the server for a profile name (admin read, bypasses RLS).
-  async function afterSignIn() {
-    let existingName: string | null = null
-    try {
-      const p = await fetch('/api/auth/profile')
-      if (p.ok) existingName = (await p.json())?.name ?? null
-    } catch { /* treat as new */ }
-
-    if (!existingName) { setStep('name'); setLoading(false); return }
-
-    const dest = getDestination()
-    sessionStorage.removeItem('auth_redirect')
-    sessionStorage.removeItem('auth_mode')
-    handledRef.current = true
-    window.location.assign(dest)
   }
 
   // Google Play reviewer login (lib/review-login.ts): the demo number gets a
@@ -317,6 +372,7 @@ export default function AuthPage() {
     const params = new URLSearchParams(window.location.search)
     const redirect = params.get('redirect')
     const mode = params.get('mode')
+    const link = params.get('link')
     if (redirect) sessionStorage.setItem('auth_redirect', redirect)
     if (mode) sessionStorage.setItem('auth_mode', mode)
     if (mode === 'listener') setIsListenerMode(true)
@@ -325,17 +381,33 @@ export default function AuthPage() {
     if (oauthError && OAUTH_ERRORS[oauthError]) setError(OAUTH_ERRORS[oauthError])
     const fromGoogle = params.get('oauth') === '1'
 
-    sb.auth.getUser().then(({ data: { user } }) => {
+    // A transient getUser() error is not "signed out" (CLAUDE.md): we only ever
+    // show the sign-in form then, never redirect, so the user can just retry.
+    sb.auth.getUser().then(async ({ data: { user } }) => {
       if (user && fromGoogle && !handledRef.current) {
-        // Back from Google (/auth/callback): same new-vs-returning step as phone.
         setLoading(true)
         setChecking(false)
         afterSignIn()
         return
       }
       if (user && !handledRef.current) {
-        handledRef.current = true
         const dest = safeRedirect(sessionStorage.getItem('auth_redirect'), mode === 'listener' ? '/dashboard' : '/browse')
+        // Asked to add a contact (profile / dashboard / become-listener), or a
+        // listener without the mobile they need: show that step, don't bounce back.
+        if (link === 'phone' || link === 'email' || mode === 'listener') {
+          const p = await loadProfile()
+          const want: LinkKind | null =
+            link === 'phone' || link === 'email' ? link
+            : (mode === 'listener' && p && !p.phone) ? 'phone' : null
+          const available = want === 'phone' ? widgetConfigured : want === 'email' ? emailEnabled : false
+          if (p && want && available && !p[want]) {
+            pendingRef.current = { dest, isNew: false }
+            openLink(want, want === 'phone' && mode === 'listener')
+            setChecking(false)
+            return
+          }
+        }
+        handledRef.current = true
         sessionStorage.removeItem('auth_redirect')
         router.replace(dest)
         return
@@ -397,22 +469,34 @@ export default function AuthPage() {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onClick) }
   }, [dropdownOpen])
 
-  async function requestOtp() {
+  function consentOk(): boolean {
+    if (!adultConfirmed) { setError('Please confirm you are 18 or older to continue.'); return false }
+    if (!sensitiveConsent) { setError('Please give your consent to continue.'); return false }
+    return true
+  }
+
+  function phoneError(): string | null {
+    if (isValidPhone()) return null
+    const len = country.minDigits === country.maxDigits
+      ? `${country.minDigits}-digit`
+      : `${country.minDigits}–${country.maxDigits}-digit`
+    return `Enter a valid ${len} mobile number for ${country.name}`
+  }
+
+  // Send an SMS code — for sign-in (forLink=false) or to add a number (forLink=true).
+  async function requestOtp(forLink = false) {
     setError('')
-    if (!adultConfirmed) { setError('Please confirm you are 18 or older to continue.'); return }
-    if (!sensitiveConsent) { setError('Please give your consent to continue.'); return }
-    if (!isValidPhone()) {
-      const len = country.minDigits === country.maxDigits
-        ? `${country.minDigits}-digit`
-        : `${country.minDigits}–${country.maxDigits}-digit`
-      setError(`Enter a valid ${len} mobile number for ${country.name}`)
-      return
+    if (!forLink && !consentOk()) return
+    const pe = phoneError(); if (pe) { setError(pe); return }
+    linkingRef.current = forLink
+    const nextStep = forLink ? 'linkOtp' : 'otp'
+    if (!forLink) {
+      setLoading(true)
+      const review = await isReviewNumber(country.dialCode + digits())
+      setReviewMode(review)
+      setLoading(false)
+      if (review) { setOtp(Array(OTP_LEN).fill('')); setStep('otp'); return }
     }
-    setLoading(true)
-    const review = await isReviewNumber(country.dialCode + digits())
-    setReviewMode(review)
-    if (review) { setLoading(false); setOtp(Array(OTP_LEN).fill('')); setStep('otp'); return }
-    setLoading(false)
     if (!widgetReady || typeof window.sendOtp !== 'function') {
       setError('Verification is still loading — give it a second and try again.')
       return
@@ -422,17 +506,67 @@ export default function AuthPage() {
     // MSG91 expects the number WITHOUT '+': dialCode + local digits (no leading 0)
     window.sendOtp(
       country.dialCode + digits(),
-      () => { setLoading(false); setOtp(Array(OTP_LEN).fill('')); setStep('otp'); setCountdown(30) },
+      () => { setLoading(false); setOtp(Array(OTP_LEN).fill('')); setStep(nextStep); setCountdown(30) },
       (err) => { setLoading(false); setError(errText(err) || 'Could not send the code. Please try again.') },
     )
+  }
+
+  // Send an email code — for sign-in or to add an email to this account.
+  async function requestEmailCode(forLink = false) {
+    setError('')
+    if (!forLink && !consentOk()) return
+    if (!isValidEmail()) { setError('Enter a valid email address.'); return }
+    setLoading(true)
+    try {
+      const res = await fetch(forLink ? '/api/auth/link-email' : '/api/auth/email-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(forLink
+          ? { action: 'send', email: email.trim() }
+          : { action: 'send', email: email.trim(), ageConfirmed: adultRef.current, sensitiveDataConsent: consentRef.current }),
+      })
+      const data = await res.json().catch(() => ({}))
+      setLoading(false)
+      if (!res.ok) { setError(data?.error || 'Could not send the code. Please try again.'); return }
+      if (forLink && data?.already) { go(pendingRef.current.dest, pendingRef.current.isNew); return }
+      setOtp(Array(EMAIL_OTP_LEN).fill(''))
+      setStep(forLink ? 'linkOtp' : 'otp')
+      setCountdown(60)
+    } catch {
+      setLoading(false)
+      setError('Network error. Please check your connection and try again.')
+    }
+  }
+
+  async function verifyEmailCode(code: string, forLink: boolean) {
+    setLoading(true)
+    try {
+      const res = await fetch(forLink ? '/api/auth/link-email' : '/api/auth/email-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(forLink
+          ? { action: 'verify', email: email.trim(), code }
+          : { action: 'verify', email: email.trim(), code, ageConfirmed: adultRef.current, sensitiveDataConsent: consentRef.current }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) { setError(data?.error || 'Incorrect code. Please check and try again.'); setLoading(false); return }
+      if (forLink) { go(pendingRef.current.dest, pendingRef.current.isNew); return }
+      await afterSignIn()
+    } catch {
+      setError('Network error. Please check your connection and try again.')
+      setLoading(false)
+    }
   }
 
   function verify() {
     setError('')
     const code = otp.join('')
-    if (code.length < OTP_LEN) { setError(`Enter the full ${OTP_LEN}-digit code`); return }
-    if (reviewMode) { verifyReview(code); return }
+    if (code.length < codeLen) { setError(`Enter the full ${codeLen}-digit code`); return }
+    const forLink = step === 'linkOtp'
+    if (channel === 'email') { verifyEmailCode(code, forLink); return }
+    if (!forLink && reviewMode) { verifyReview(code); return }
     if (typeof window.verifyOtp !== 'function') { setError('Verification not ready. Please try again.'); return }
+    linkingRef.current = forLink
     setLoading(true)
     window.verifyOtp(
       code,
@@ -460,7 +594,9 @@ export default function AuthPage() {
 
   function resend() {
     setError('')
-    if (reviewMode) return
+    const forLink = step === 'linkOtp'
+    if (channel === 'email') { requestEmailCode(forLink); return }
+    if (reviewMode && !forLink) return
     // Re-send via sendOtp (robust) rather than guessing retryOtp's channel code.
     if (typeof window.sendOtp === 'function') {
       window.sendOtp(country.dialCode + digits(), () => setCountdown(30), (err) => setError(errText(err) || 'Could not resend. Please try again.'))
@@ -483,36 +619,28 @@ export default function AuthPage() {
       })
       if (!res.ok) saveErrMsg = (await res.json().catch(() => ({}))).error || 'Could not save your profile. Please try again.'
     } catch { saveErrMsg = 'Network error. Please check your connection and try again.' }
-    setLoading(false)
-    if (saveErrMsg) { setError(saveErrMsg); return }
+    if (saveErrMsg) { setLoading(false); setError(saveErrMsg); return }
 
     const storedRedirect = sessionStorage.getItem('auth_redirect')
     const mode = sessionStorage.getItem('auth_mode')
     let listenerDest = '/become-listener'
     if (mode === 'listener' && !storedRedirect) {
       try {
-        const { data: { user: u } } = await sb.auth.getUser()
-        if (u) {
-          const appRes = await sb.from('listener_applications').select('id', { count: 'exact', head: true }).eq('user_id', u.id)
-          if ((appRes.count ?? 0) > 0) listenerDest = '/dashboard'
-        }
+        const appRes = await sb.from('listener_applications').select('id', { count: 'exact', head: true }).eq('user_id', user.id)
+        if ((appRes.count ?? 0) > 0) listenerDest = '/dashboard'
       } catch { /* default to /become-listener */ }
     }
     // A brand-new seeker with nowhere specific to go starts at Talk now — the
     // match-first entry — rather than the full listener list.
     const dest = storedRedirect ? getDestination() : mode === 'listener' ? listenerDest : '/talk?src=signup'
-    sessionStorage.removeItem('auth_redirect')
-    sessionStorage.removeItem('auth_mode')
-    sessionStorage.setItem('howwasyourday_welcome_new', '1')
-    handledRef.current = true
-    window.location.assign(dest)
+    continueAfterProfile(await loadProfile(), dest, true)
   }
 
   function handleOtpChange(i: number, val: string) {
     if (!/^\d*$/.test(val)) return
     const next = [...otp]; next[i] = val.slice(-1); setOtp(next)
-    if (val && i < OTP_LEN - 1) otpRefs.current[i+1]?.focus()
-    if (next.every(d => d) && next.length === OTP_LEN) {
+    if (val && i < codeLen - 1) otpRefs.current[i+1]?.focus()
+    if (next.every(d => d) && next.length === codeLen) {
       setTimeout(() => { if (!loading) document.getElementById('verify-btn')?.click() }, 100)
     }
   }
@@ -520,8 +648,8 @@ export default function AuthPage() {
     if (e.key === 'Backspace' && !otp[i] && i > 0) otpRefs.current[i-1]?.focus()
   }
   function handleOtpPaste(e: React.ClipboardEvent) {
-    const ds = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, OTP_LEN)
-    if (ds.length < OTP_LEN) return
+    const ds = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, codeLen)
+    if (ds.length < codeLen) return
     e.preventDefault()
     setOtp(ds.split(''))
     setTimeout(() => { if (!loading) document.getElementById('verify-btn')?.click() }, 100)
@@ -531,7 +659,7 @@ export default function AuthPage() {
     return (<><style dangerouslySetInnerHTML={{ __html: S }} /><div className="loading-screen">Checking your session…</div></>)
   }
 
-  if (!widgetConfigured && !googleEnabled) {
+  if (!widgetConfigured && !emailEnabled && !googleEnabled) {
     return (
       <>
         <style dangerouslySetInnerHTML={{ __html: S }} />
@@ -547,90 +675,112 @@ export default function AuthPage() {
     )
   }
 
+  const bothMethods = emailEnabled && widgetConfigured
+  const otherName = (k: LinkKind) => k === 'email' ? 'email address' : 'mobile number'
+
+  // The mobile-number input (sign-in and add-a-number share it).
+  const phoneInput = (onEnter: () => void) => (
+    <>
+      <label className="label">Mobile number</label>
+      <div className="phone-wrap">
+        {/* Custom country code dropdown — emoji flags render properly in a div-based list */}
+        <div className="country-btn-wrap" ref={dropdownRef}>
+          <button
+            type="button"
+            className="country-btn"
+            aria-haspopup="listbox"
+            aria-expanded={dropdownOpen}
+            aria-controls={dropdownId}
+            aria-label={`Country: ${country.name} +${country.dialCode}`}
+            onClick={() => setDropdownOpen(o => !o)}
+          >
+            <span className="flag">{country.flag}</span>
+            <span className="dial">+{country.dialCode}</span>
+          </button>
+          <span className="country-caret" aria-hidden="true">▾</span>
+          {dropdownOpen && (
+            <div id={dropdownId} className="country-panel" role="listbox" aria-label="Select country">
+              {COUNTRIES.map(c => (
+                <button
+                  key={c.code}
+                  type="button"
+                  role="option"
+                  aria-selected={c.code === country.code}
+                  className={`country-option${c.code === country.code ? ' selected' : ''}`}
+                  onClick={() => { setCountry(c); setPhone(''); setError(''); setDropdownOpen(false) }}
+                >
+                  <span className="opt-flag">{c.flag}</span>
+                  <span className="opt-dial">+{c.dialCode}</span>
+                  <span className="opt-name">{c.name}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <input
+          className="phone-input"
+          type="tel"
+          inputMode="numeric"
+          maxLength={country.maxDigits + 4} // room for a leading 0 and spaces; digits() + isValidPhone() enforce the real length
+          placeholder={country.code === 'GB' ? '07700 900123' : '…'}
+          autoFocus
+          aria-label="Mobile number"
+          value={digits()}
+          onChange={e => setPhone(e.target.value)}
+          onKeyDown={e => e.key === 'Enter' && onEnter()}
+        />
+      </div>
+    </>
+  )
+
+  const emailInput = (onEnter: () => void) => (
+    <>
+      <label className="label" htmlFor="email-input">Email address</label>
+      <input id="email-input" className="text-input" type="email" inputMode="email" autoComplete="email"
+        placeholder="you@example.com" autoFocus value={email}
+        onChange={e => setEmail(e.target.value)}
+        onKeyDown={e => e.key === 'Enter' && onEnter()} />
+    </>
+  )
+
+  const codeTarget = channel === 'email' ? email.trim() : `+${country.dialCode} ${digits()}`
+
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: S }} />
       <div className="page">
         <div className="topbar">
           {step === 'otp'
-            ? <button className="back" onClick={() => { setOtp(Array(OTP_LEN).fill('')); setStep('phone'); setError('') }}>←</button>
-            : step === 'phone'
-              ? <a href="/" className="back">←</a>
-              : <div className="spacer" />}
+            ? <button className="back" aria-label="Back" onClick={() => { setStep('start'); setError('') }}>←</button>
+            : step === 'linkOtp'
+              ? <button className="back" aria-label="Back" onClick={() => { setStep('link'); setError('') }}>←</button>
+              : step === 'start'
+                ? <a href="/" className="back" aria-label="Home">←</a>
+                : <div className="spacer" />}
           <img className="logo" src="/brand/logo.png?v=3" alt="How Was Your Day" />
           <div className="spacer" />
         </div>
 
         <div className="content">
-          {step === 'phone' && (
+          {step === 'start' && (
             <>
-              <div className="step-icon">{isListenerMode ? '🎧' : '📱'}</div>
-              <h1>{isListenerMode ? 'Listener sign in' : fromTalk ? 'One last step' : "What's your mobile number?"}</h1>
+              <div className="step-icon">{isListenerMode ? '🎧' : method === 'email' ? '✉️' : '📱'}</div>
+              <h1>{isListenerMode ? 'Listener sign in' : fromTalk ? 'One last step' : 'Sign in or create an account'}</h1>
               <p className="subtitle">
                 {isListenerMode
-                  ? 'Sign in to your listener dashboard. Same number you registered with.'
+                  ? 'Sign in with the email or mobile number you registered with.'
                   : fromTalk
-                    ? "Confirm your mobile number with a one-time code, and we'll connect you with a listener straight away. Your number is never shown to them."
-                    : "We'll send a one-time code to verify. No spam, ever."}
+                    ? "Confirm it's you with a one-time code, and we'll connect you with a listener straight away. Your details are never shown to them."
+                    : "We'll send you a one-time code — no password needed. No spam, ever."}
               </p>
-              {widgetConfigured && (<>
-              <label className="label">Mobile number</label>
-              <div className="phone-wrap">
-                {/* Custom country code dropdown — emoji flags render properly in a div-based list */}
-                <div className="country-btn-wrap" ref={dropdownRef}>
-                  <button
-                    type="button"
-                    className="country-btn"
-                    aria-haspopup="listbox"
-                    aria-expanded={dropdownOpen}
-                    aria-controls={dropdownId}
-                    aria-label={`Country: ${country.name} +${country.dialCode}`}
-                    onClick={() => setDropdownOpen(o => !o)}
-                  >
-                    <span className="flag">{country.flag}</span>
-                    <span className="dial">+{country.dialCode}</span>
-                  </button>
-                  <span className="country-caret" aria-hidden="true">▾</span>
-                  {dropdownOpen && (
-                    <div id={dropdownId} className="country-panel" role="listbox" aria-label="Select country">
-                      {COUNTRIES.map(c => (
-                        <button
-                          key={c.code}
-                          type="button"
-                          role="option"
-                          aria-selected={c.code === country.code}
-                          className={`country-option${c.code === country.code ? ' selected' : ''}`}
-                          onClick={() => {
-                            setCountry(c)
-                            setPhone('')  // clear number when country changes — avoid length mismatches
-                            setError('')
-                            setDropdownOpen(false)
-                          }}
-                        >
-                          <span className="opt-flag">{c.flag}</span>
-                          <span className="opt-dial">+{c.dialCode}</span>
-                          <span className="opt-name">{c.name}</span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
+              {bothMethods && (
+                <div className="seg" role="group" aria-label="Sign in with">
+                  <button type="button" aria-pressed={method === 'email'} onClick={() => { setMethod('email'); setError('') }}>Email</button>
+                  <button type="button" aria-pressed={method === 'phone'} onClick={() => { setMethod('phone'); setError('') }}>Mobile</button>
                 </div>
-                <input
-                  className="phone-input"
-                  type="tel"
-                  inputMode="numeric"
-                  maxLength={country.maxDigits + 4} // room for a leading 0 and spaces; digits() + isValidPhone() enforce the real length
-                  placeholder={country.code === 'GB' ? '07700 900123' : '…'}
-                  autoFocus
-                  aria-label="Mobile number"
-                  value={digits()}
-                  onChange={e => setPhone(e.target.value)}
-                  onKeyDown={e => e.key === 'Enter' && requestOtp()}
-                />
-              </div>
-              {/* MSG91's invisible-captcha renders here when required. */}
-              <div id="msg91-captcha" />
-              </>)}
+              )}
+              {method === 'email' && emailEnabled && emailInput(() => requestEmailCode())}
+              {method === 'phone' && widgetConfigured && phoneInput(() => requestOtp())}
               {error && <p className="error">{error}</p>}
               <label className="tos" style={{ display: 'flex', gap: 10, alignItems: 'flex-start', cursor: 'pointer', textAlign: 'left' }}>
                 <input type="checkbox" checked={adultConfirmed} onChange={e => setAdultConfirmed(e.target.checked)} style={{ width: 18, height: 18, marginTop: 1, flexShrink: 0, accentColor: '#C2471A' }} />
@@ -640,10 +790,18 @@ export default function AuthPage() {
                 <input type="checkbox" checked={sensitiveConsent} onChange={e => setSensitiveConsent(e.target.checked)} style={{ width: 18, height: 18, marginTop: 1, flexShrink: 0, accentColor: '#C2471A' }} />
                 <span>I explicitly consent to How Was Your Day processing what I share about my wellbeing and mental health in conversations, so the service can work and keep people safe. I can withdraw this consent at any time by deleting my account (<a href="/privacy#sensitive">how we use it</a>).</span>
               </label>
-              {widgetConfigured && (
-                <button className="btn" onClick={requestOtp} disabled={loading || !isValidPhone() || !adultConfirmed || !sensitiveConsent}>
-                  {loading ? <span className="spin">⟳</span> : !widgetReady ? 'Loading…' : 'Send OTP →'}
+              {method === 'email' && emailEnabled && (
+                <button className="btn" onClick={() => requestEmailCode()} disabled={loading || !isValidEmail() || !adultConfirmed || !sensitiveConsent}>
+                  {loading ? <span className="spin">⟳</span> : 'Email me a code →'}
                 </button>
+              )}
+              {method === 'phone' && widgetConfigured && (
+                <button className="btn" onClick={() => requestOtp()} disabled={loading || !isValidPhone() || !adultConfirmed || !sensitiveConsent}>
+                  {loading ? <span className="spin">⟳</span> : !widgetReady ? 'Loading…' : 'Text me a code →'}
+                </button>
+              )}
+              {bothMethods && (
+                <p className="note">Use the same email or number each time. Once you&apos;re in, we&apos;ll ask for your {otherName(method === 'email' ? 'phone' : 'email')} too, so you can sign in either way. Listeners never see either.</p>
               )}
               {googleEnabled && (
                 <>
@@ -652,8 +810,8 @@ export default function AuthPage() {
                     <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
                     Continue with Google
                   </button>
-                  <p className="fine-print" style={{ fontSize: 13, color: '#4A5A73', textAlign: 'center', marginTop: 8 }}>
-                    We only use your Google email to recover your account and send booking emails. Listeners see only the first name you choose.
+                  <p className="note" style={{ textAlign: 'center' }}>
+                    Listeners see only the first name you choose.
                     {widgetConfigured && ' Signing in with Google and with your phone creates two separate accounts.'}
                   </p>
                 </>
@@ -661,14 +819,18 @@ export default function AuthPage() {
             </>
           )}
 
-          {step === 'otp' && (
+          {(step === 'otp' || step === 'linkOtp') && (
             <>
               <div className="step-icon">🔐</div>
               <h1>Enter the code</h1>
-              <p className="subtitle">Sent to +{country.dialCode} {digits()}</p>
-              <div className="otp-row" onPaste={handleOtpPaste}>
+              <p className="subtitle">
+                {channel === 'email'
+                  ? <>We emailed a {codeLen}-digit code to {codeTarget}. It can take a minute — check your spam folder too.</>
+                  : <>Sent to {codeTarget}</>}
+              </p>
+              <div className={`otp-row${codeLen > 6 ? ' long' : ''}`} onPaste={handleOtpPaste}>
                 {otp.map((d,i) => (
-                  <input key={i} ref={el => { otpRefs.current[i] = el }} className="otp-box"
+                  <input key={`${channel}-${i}`} ref={el => { otpRefs.current[i] = el }} className="otp-box"
                     type="text" inputMode="numeric" maxLength={1} value={d} autoFocus={i===0}
                     autoComplete={i === 0 ? 'one-time-code' : 'off'}
                     aria-label={`Code digit ${i + 1}`}
@@ -677,13 +839,13 @@ export default function AuthPage() {
                 ))}
               </div>
               {error && <p className="error" style={{textAlign:'center'}}>{error}</p>}
-              <button id="verify-btn" className="btn" onClick={verify} disabled={loading || otp.join('').length < OTP_LEN}>
+              <button id="verify-btn" className="btn" onClick={verify} disabled={loading || otp.join('').length < codeLen}>
                 {loading ? <span className="spin">⟳</span> : 'Verify & continue →'}
               </button>
               <div className="resend-row">
                 {countdown > 0
                   ? <span className="resend-count">Resend in {countdown}s</span>
-                  : <button className="resend-btn" onClick={resend}>Resend OTP</button>}
+                  : <button className="resend-btn" onClick={resend}>Resend code</button>}
               </div>
             </>
           )}
@@ -694,7 +856,7 @@ export default function AuthPage() {
               <h1>What should we call you?</h1>
               <p className="subtitle">{isListenerMode ? 'Just a first name. This is what seekers will see on your profile.' : 'Just a first name. This is what listeners will see.'}</p>
               <label className="label">Your first name</label>
-              <input className="text-input" type="text" placeholder="e.g. Priya" autoFocus
+              <input className="text-input" type="text" placeholder="e.g. Sam" autoFocus
                 aria-label="Your first name"
                 value={name} onChange={e => setName(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && saveName()} />
@@ -704,6 +866,39 @@ export default function AuthPage() {
               </button>
             </>
           )}
+
+          {step === 'link' && (
+            <>
+              <div className="step-icon">{linkKind === 'email' ? '✉️' : '📱'}</div>
+              <h1>{linkKind === 'email' ? 'Add your email' : 'Add your mobile number'}</h1>
+              <p className="subtitle">
+                {linkKind === 'phone'
+                  ? linkRequired
+                    ? 'Listeners need a verified UK mobile number — it’s for payouts and safety. Seekers never see it.'
+                    : 'So you can also sign in with a code by text. Listeners never see it.'
+                  : 'So you can also sign in with a code by email, and get back into your account if you change phone. Listeners never see it.'}
+              </p>
+              {linkKind === 'email' ? emailInput(() => requestEmailCode(true)) : phoneInput(() => requestOtp(true))}
+              {error && <p className="error">{error}</p>}
+              {linkKind === 'email' ? (
+                <button className="btn" onClick={() => requestEmailCode(true)} disabled={loading || !isValidEmail()}>
+                  {loading ? <span className="spin">⟳</span> : 'Email me a code →'}
+                </button>
+              ) : (
+                <button className="btn" onClick={() => requestOtp(true)} disabled={loading || !isValidPhone()}>
+                  {loading ? <span className="spin">⟳</span> : !widgetReady ? 'Loading…' : 'Text me a code →'}
+                </button>
+              )}
+              {linkRequired
+                ? <button type="button" className="skip-btn" onClick={async () => {
+                    await sb.auth.signOut().catch(() => {})
+                    window.location.assign('/auth?mode=listener')
+                  }}>Sign out and use a different account</button>
+                : <button type="button" className="skip-btn" onClick={() => go(pendingRef.current.dest, pendingRef.current.isNew)}>Skip for now</button>}
+            </>
+          )}
+          {/* MSG91's invisible-captcha renders here when required (always in the DOM for the widget). */}
+          {widgetConfigured && <div id="msg91-captcha" style={{ marginTop: 16 }} />}
         </div>
       </div>
     </>

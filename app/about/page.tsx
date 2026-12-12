@@ -12,7 +12,7 @@ import type { TalkTopicId } from '@/lib/talk-match'
 //
 // UX: the brand name is a question, so the main call to action is ANSWERING it — each
 // answer opens Talk now with that topic chosen (/talk?topic=…). Talk now still shows the
-// exact price before any listener is asked. Secondary path: browse listeners / book a time.
+// exact price before any listener is asked. Secondary path: browse listeners and pick one who is online.
 const price = (mins: number) => formatGBP(DEFAULT_LISTENER_RATE * mins + PLATFORM_FEE)
 const [M1, M2, M3] = SESSION_DURATIONS
 const P1 = price(M1)
@@ -41,7 +41,7 @@ const FAQ: { q: string; a: string }[] = [
   { q: 'What happens when I tap an answer?', a: 'You sign in with Google (first time only), see the exact price, and confirm. Only then do we ask a listener who is online. If nobody can pick up, you are not charged.' },
   { q: 'Who are the listeners?', a: 'Adults in the UK with lived experience of things like loneliness, relationships, work pressure, grief or big life changes. Every listener passes an identity selfie check, a screening quiz on listening, boundaries and when to point someone to urgent help, and a review by our team. They are peers, not therapists.' },
   { q: 'Is it private?', a: 'Listeners only see the first name you choose — never your phone number or email. Voice calls are not recorded. You can end a session, block or report someone at any time.' },
-  { q: 'Can I book for later instead?', a: 'Yes. Open a listener\'s profile and pick a time from their weekly hours (UK time). The price is held when you book, and you get a reminder before it starts.' },
+  { q: 'Can I book for later?', a: 'No. Every session is instant: you talk to someone who is online right now. Listeners choose when they are online, so availability varies through the day. If nobody is free, try again a little later or browse listeners to see who is around.' },
   { q: 'What if I am in crisis?', a: 'How Was Your Day is not an emergency service. If you are in danger, call 999. You can ring Samaritans free on 116 123 or text SHOUT to 85258, any time of day or night.' },
 ]
 
@@ -254,7 +254,7 @@ export default function Home() {
               <p className="hw-ask" id="hero-ask">Tap how it was</p>
               <div id="hero-answers" aria-labelledby="hero-ask"><Answers src="home" /></div>
               <p className="hw-reass"><span>You see the price first</span><span>Not charged if nobody picks up</span><span>No subscription</span></p>
-              <p className="hw-alt">Want to choose who you talk to, or book a time? <a href="/browse">Browse listeners</a></p>
+              <p className="hw-alt">Want to choose who you talk to? <a href="/browse">Browse listeners</a></p>
             </div>
 
             <div className="hw-card" aria-hidden="true">
@@ -337,13 +337,13 @@ export default function Home() {
                 <a className="hw-btn hw-btn-p" href={talk('src=home_ways')}>Talk to someone now</a>
               </div>
               <div className="hw-way">
-                <div className="ico" aria-hidden="true">📅</div>
-                <h3>Book a time</h3>
-                <p>For when you&apos;d rather plan it, or want someone in particular.</p>
+                <div className="ico" aria-hidden="true">🙂</div>
+                <h3>Choose your listener</h3>
+                <p>For when you&apos;d like someone in particular.</p>
                 <ol>
                   <li>Browse listeners and read their stories</li>
-                  <li>Pick a slot from their weekly hours (UK time)</li>
-                  <li>We remind you 24 hours and 15 minutes before</li>
+                  <li>Pick someone who&apos;s online now</li>
+                  <li>See the price, send a request — not charged if they don&apos;t pick up</li>
                 </ol>
                 <a className="hw-btn hw-btn-g" href="/browse">Browse listeners</a>
               </div>

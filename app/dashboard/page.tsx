@@ -1,7 +1,7 @@
 'use client'
 import BrandMark from '@/app/components/BrandMark'
 import UpcomingSessions from '@/app/components/UpcomingSessions'
-import WeeklyHours from '@/app/components/WeeklyHours'
+import AddContactCard from '@/app/components/AddContactCard'
 import { formatGBP, formatRate } from '@/lib/money'
 export const dynamic = 'force-dynamic'
 import { syncServerClock, serverNow } from '@/lib/server-clock'
@@ -1529,9 +1529,10 @@ export default function DashboardPage() {
           </a>
         </div>
 
-        {/* Booked sessions + weekly hours (PROJECT.md §8.4) */}
+        {/* Legacy: bookings made before scheduling was switched off (PROJECT.md §8.4) */}
         <UpcomingSessions title="Your booked sessions" />
-        {profile.is_approved && <WeeklyHours />}
+
+        <AddContactCard redirect="/dashboard" mode="listener" />
 
         <div className="section-title">Your listener profile</div>
         <div className="profile-section">

@@ -19,7 +19,9 @@
    anon, authenticated` (Supabase grants new objects to them by default).
 2. **`PROJECT.md`** — business rules (fee model, session durations, trials).
    **2026-10-25 owner decisions in PROJECT.md override older rules in this file:** UK-only launch,
-   NO free sessions, 8/16/32-minute sessions, Google sign-in, in-house scheduled sessions. Where this
+   NO free sessions, 8/16/32-minute sessions. **2026-12-12 owner decisions override those:** INSTANT
+   sessions only (no scheduled booking — §8.4) and sign-in by **email OTP or phone OTP** (no Google),
+   with the other contact captured later on the same account (§8.1). Where this
    file still says "free 5-minute session", "15/30/45" or EU, follow PROJECT.md (see its §16).
 
 ## Architecture rules (learned from production bugs)
@@ -54,6 +56,14 @@
   Failing to do this causes listeners to be redirected to OTP on every network
   hiccup (root cause of the "keeps getting logged out" reports).
 
+- **Sign-in = email OTP or phone OTP, one account holding both (owner decision 2026-12-12).** Read
+  `docs/EMAIL_OTP.md`. Email: `/api/auth/email-otp` (server-side `signInWithOtp` / `verifyOtp type:'email'`, consent
+  + suspension checks, `ensureUserRow`), shown only when `NEXT_PUBLIC_EMAIL_OTP_ENABLED=true` (needs the Supabase email
+  templates to contain `{{ .Token }}` and Resend SMTP). After sign-in `/auth` asks for the OTHER contact and links it to
+  the SAME auth user: `/api/auth/link-phone` (MSG91 token, phone read from MSG91's response) and `/api/auth/link-email`
+  (`updateUser({email})` → `verifyOtp type:'email_change'`). A contact that belongs to another account is refused
+  (409) — never merge accounts automatically. Seekers may skip; listeners need a verified phone to apply. Google
+  sign-in is dropped (`/auth/callback` dormant; keep `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED` off).
 - **Phone sign-in uses the MSG91 OTP WIDGET, and mints the Supabase session
   server-side** (Aug 2026). The clean "Supabase generates the OTP, MSG91 just
   delivers it" path — the old `app/api/webhooks/supabase-sms` Send-SMS hook —
@@ -322,18 +332,14 @@
   (+ optional UK/EU ID document, migration 075). Never send conversation content to analytics or AI.
 - Retention periods stated in `lib/legal.ts` are a promise — an enforcement job is still TODO.
 
-## Scheduled sessions (2026-10-25) — read `docs/SCHEDULED_SESSIONS.md`
+## No scheduled sessions — instant only (owner decision 2026-12-12)
 
-- Status `scheduled` (migration 077) = booked, money held. It becomes `active` ONLY via
-  `start_scheduled_session` once both have joined; it is cancelled ONLY through `cancelScheduled()`
-  (`lib/scheduled-sessions.ts`) — conditional on `status='scheduled'`, refund + ledger + notifications.
-- Book only through `POST /api/sessions/schedule` → `book_scheduled_session` RPC (advisory lock per listener
-  + wallet row lock). The requested time must be one of `loadListenerSlots()` — the same function the slot
-  list uses. Policy numbers live in `lib/scheduling.ts`.
-- Instant paths (`/api/sessions` POST, Talk now candidates, accept) must keep refusing listeners with a
-  booking soon (`listenerHasBookingSoon` / `listenersWithBookingSoon`).
-- Reminders/no-shows: `/api/sessions/scheduled-tick` every 5 min from GitHub Actions (Vercel free = daily
-  crons only) + lazily on join/upcoming. Calendar exports stay neutral (no names/topic).
+- HWYD does NOT offer booking ahead. `lib/scheduling.ts SCHEDULING_ENABLED = false`: `POST /api/sessions/schedule`,
+  `PUT /api/listener/schedule` and `/api/listener/[id]/slots` return 410 `scheduling_disabled`; the `BookATime` /
+  `WeeklyHours` UI is deleted. Never write "book a time", "book for later", "weekly hours" or "appointment" in copy.
+- The rest of the migration-077 code stays ONLY so a booking made before the switch-off can't strand money:
+  `cancelScheduled()`, join/cancel/ics, `/api/sessions/scheduled-tick`, `UpcomingSessions` (renders nothing when
+  empty) and the instant-path guard `listenerHasBookingSoon`. Background: `docs/SCHEDULED_SESSIONS.md` (historical).
 
 ## Cost control (Vercel free tier — Fluid Active CPU is the binding limit)
 

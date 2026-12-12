@@ -16,7 +16,7 @@ export default function QuickAnswer({ question, answer }: { question: string; an
     'Real people, not AI',
     'Screened peer listeners in the UK',
     'Text or voice, one to one',
-    `Paid ${SESSION_DURATIONS.join(' / ')}-minute sessions — now or booked for later`,
+    `Paid ${SESSION_DURATIONS.join(' / ')}-minute sessions, instant — no appointment`,
     `Pay each listener's own price in pounds: ${SESSION_DURATIONS[0]} minutes is ${formatGBP(talk8)} at the standard rate`,
     'Charged only if a listener accepts; voice calls never recorded',
     'Availability varies; an immediate match is not guaranteed',

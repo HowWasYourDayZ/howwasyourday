@@ -5,6 +5,17 @@ import { SESSION_DURATIONS } from '@/lib/constants'
 // times are stored in UTC and shown/entered in UK time (Europe/London, BST-aware).
 // These are the proposed defaults from PROJECT.md — change them here only.
 
+// Owner decision 2026-12-12: HWYD is INSTANT ONLY — no scheduled booking.
+// New bookings and weekly-hours edits are refused (410). The code below stays
+// only so any booking made before the switch-off can still be joined, cancelled,
+// refunded and reminded (scheduled-tick, cancel, join, ics). Don't re-enable
+// without the owner (PROJECT.md §8.4).
+export const SCHEDULING_ENABLED = false
+export const SCHEDULING_DISABLED_BODY = {
+  error: 'scheduling_disabled',
+  message: 'How Was Your Day sessions are instant only — booking in advance is not available.',
+} as const
+
 export const SLOT_STEP_MINS          = 15   // slots start on :00 / :15 / :30 / :45
 export const BOOKING_BUFFER_MINS     = 10   // gap a listener keeps between booked sessions
 export const MIN_LEAD_MINS           = 120  // book at least 2 hours ahead

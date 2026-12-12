@@ -1,3 +1,4 @@
+import { SCHEDULING_ENABLED, SCHEDULING_DISABLED_BODY } from '@/lib/scheduling'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient, createAdminClient } from '@/lib/supabase-server'
 import { checkRateLimit } from '@/lib/rate-limit'
@@ -32,6 +33,7 @@ export async function GET() {
 }
 
 export async function PUT(req: NextRequest) {
+  if (!SCHEDULING_ENABLED) return NextResponse.json(SCHEDULING_DISABLED_BODY, { status: 410 })
   const r = await listenerOrError()
   if ('error' in r) return r.error
   if (!checkRateLimit(`schedule-put:${r.user.id}`, 20, 60_000)) {

@@ -15,7 +15,7 @@ export async function GET() {
     if (!user) return NextResponse.json({ name: null, role: null, wallet_balance: null })
     const admin = createAdminClient()
     const [usersRes, lpRes] = await Promise.all([
-      admin.from('users').select('name, role, wallet_balance, avatar_url, phone, created_at, account_country').eq('id', user.id).maybeSingle(),
+      admin.from('users').select('name, role, wallet_balance, avatar_url, phone, email, created_at, account_country').eq('id', user.id).maybeSingle(),
       admin.from('listener_profiles').select('is_approved').eq('user_id', user.id).maybeSingle(),
     ])
     let { data } = usersRes
@@ -35,17 +35,22 @@ export async function GET() {
     // Only runs when the row is genuinely missing, so it costs one write per
     // affected user, not one per request. Identity comes from the verified
     // session cookie, and the phone is OTP-proven — never client input.
-    if (!data && phone) {
+    // Email sign-ins (PROJECT.md §8.1) get the same backstop, without a phone.
+    if (!data && (phone || user.email)) {
       const { error: ensureErr } = await ensureUserRow(admin, {
         id: user.id,
         phone,
-        phoneVerified: true,
+        phoneVerified: !!phone,
       })
+      if (!ensureErr && !phone && user.email && user.email_confirmed_at) {
+        await admin.from('users').update({ email: user.email.toLowerCase() }).eq('id', user.id).is('email', null)
+          .then(() => {}, () => {})
+      }
       if (ensureErr) {
         logger.warn('profile GET: could not backfill missing users row', { userId: user.id })
       } else {
         const re = await admin.from('users')
-          .select('name, role, wallet_balance, avatar_url, phone, created_at, account_country')
+          .select('name, role, wallet_balance, avatar_url, phone, email, created_at, account_country')
           .eq('id', user.id).maybeSingle()
         data = re.data
       }
@@ -57,6 +62,8 @@ export async function GET() {
       wallet_balance: data?.wallet_balance ?? null,
       avatar_url: data?.avatar_url ?? null,
       phone,
+      // Verified email (email OTP sign-in or added later — PROJECT.md §8.1).
+      email: data?.email ?? (user.email && user.email_confirmed_at ? user.email.toLowerCase() : null),
       created_at: data?.created_at ?? null,
       is_unlimited_tester: isUnlimitedTestPhone(phone),
       // ISO country code from phone-prefix selection at signup (e.g. 'IN', 'US', 'GB').
