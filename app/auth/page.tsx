@@ -764,14 +764,16 @@ export default function AuthPage() {
         <div className="content">
           {step === 'start' && (
             <>
-              <div className="step-icon">{isListenerMode ? '🎧' : method === 'email' ? '✉️' : '📱'}</div>
+              <div className="step-icon">{isListenerMode ? '🎧' : !emailEnabled && !widgetConfigured ? '👋' : method === 'email' ? '✉️' : '📱'}</div>
               <h1>{isListenerMode ? 'Listener sign in' : fromTalk ? 'One last step' : 'Sign in or create an account'}</h1>
               <p className="subtitle">
                 {isListenerMode
-                  ? 'Sign in with the email or mobile number you registered with.'
+                  ? (emailEnabled || widgetConfigured) ? 'Sign in with the email or mobile number you registered with.' : 'Sign in to your listener dashboard.'
                   : fromTalk
                     ? "Confirm it's you with a one-time code, and we'll connect you with a listener straight away. Your details are never shown to them."
-                    : "We'll send you a one-time code — no password needed. No spam, ever."}
+                    : (emailEnabled || widgetConfigured)
+                      ? "We'll send you a one-time code — no password needed. No spam, ever."
+                      : 'Listeners see only the first name you choose. No spam, ever.'}
               </p>
               {bothMethods && (
                 <div className="seg" role="group" aria-label="Sign in with">
