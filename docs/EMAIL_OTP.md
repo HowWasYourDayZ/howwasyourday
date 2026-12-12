@@ -34,21 +34,23 @@ Rules the routes enforce:
    sender `no-reply@howwasyourday.live`, sender name `How Was Your Day`.
    (Without custom SMTP, Supabase sends only a couple of emails an hour.)
 3. **Supabase → Authentication → Sign In / Providers → Email:** Email provider **on**, "Confirm email"
-   **on**. Note the **Email OTP length** (6 by default). If you change it, set
-   `NEXT_PUBLIC_EMAIL_OTP_LENGTH` in Vercel to the same number.
-4. **Supabase → Authentication → Emails → Templates.** Both templates must show the code, `{{ .Token }}`.
-   - **Magic Link** (used for sign-in codes). Subject: `Your How Was Your Day code: {{ .Token }}`. Body, for example:
+   **on**, "Enable magic links and email OTP" **on**. **Email OTP length = 8** (the app's default since
+   2026-12-12). If you change it, set `NEXT_PUBLIC_EMAIL_OTP_LENGTH` in Vercel to the same number.
+4. **Supabase → Authentication → Emails → Templates** (direct link:
+   `https://supabase.com/dashboard/project/<project-ref>/auth/templates`). Three templates must show the
+   code, `{{ .Token }}`, and must NOT contain a link:
+   - **Confirm signup** (sent the FIRST time an email signs in — a brand-new account). Subject:
+     `Your How Was Your Day code: {{ .Token }}`, same body as below.
+   - **Magic Link** (sent when an existing account signs in). Subject: `Your How Was Your Day code: {{ .Token }}`. Body, for example:
      `<p>Your sign-in code is <strong style="font-size:22px">{{ .Token }}</strong></p><p>It expires in 1 hour. If you didn't ask for it, ignore this email.</p>`
    - **Change Email Address** (used when someone adds an email to an account). Subject:
      `Confirm your email for How Was Your Day: {{ .Token }}`, with the same kind of body.
-   - Also set **Confirm signup** to show `{{ .Token }}`. It is not used by this flow, but it stops a stray
-     link email from going out.
    Don't include `{{ .ConfirmationURL }}`: the app only accepts the typed code.
 5. **Supabase → Authentication → Rate Limits:** sign-in codes are verified from Vercel's servers, so
    per-IP limits are shared by everyone. Raise "token verifications" and "sign-ups and sign-ins" to at least
    300 per 5 minutes, and "emails sent" to the hourly volume you expect (for example 100).
 6. **Vercel → Settings → Environment Variables (Production):** `NEXT_PUBLIC_EMAIL_OTP_ENABLED=true`
-   (and `NEXT_PUBLIC_EMAIL_OTP_LENGTH` if not 6). Redeploy.
+   (and `NEXT_PUBLIC_EMAIL_OTP_LENGTH` if not 8). Redeploy.
 7. **Test** on https://www.howwasyourday.live/auth: sign in with an email, enter the code, set a name, then
    add a mobile on the next step (or skip). Sign out and sign in again with the other one: it must be the
    same account (same name, same wallet).
