@@ -4,6 +4,7 @@ import { createServerSupabaseClient, createAdminClient } from '@/lib/supabase-se
 import { checkRateLimitStrict } from '@/lib/rate-limit'
 import { ensureUserRow } from '@/lib/ensure-user-row'
 import { recordSensitiveDataConsent } from '@/lib/consent-record'
+import { isAdminContact } from '@/lib/require-admin'
 import { logger } from '@/lib/logger'
 import { suspensionStatus } from '@/lib/suspension'
 import { verifyMsg91Token, findAuthUserIdByPhone, isBannedPhone } from '@/lib/msg91'
@@ -66,13 +67,18 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}))
   const token = typeof body?.token === 'string' ? body.token : ''
   if (!token) return NextResponse.json({ error: 'Missing verification token.' }, { status: 400 })
-  // How Was Your Day is 18+ (Terms). The sign-in page asks the user to confirm it; refuse without.
-  if (body?.ageConfirmed !== true) {
-    return NextResponse.json({ error: 'Please confirm you are 18 or older to continue.', code: 'age_not_confirmed' }, { status: 400 })
-  }
-  // Explicit consent to sensitive (health-related) data — UK/EU GDPR Art. 9.
-  if (body?.sensitiveDataConsent !== true) {
-    return NextResponse.json({ error: 'Please give your consent to continue.', code: 'consent_not_given' }, { status: 400 })
+  // Admin sign-in (/auth?redirect=/admin) shows no seeker consent boxes; it is
+  // checked against the admin list once MSG91 has told us the verified number.
+  const adminSignIn = body?.adminSignIn === true
+  if (!adminSignIn) {
+    // How Was Your Day is 18+ (Terms). The sign-in page asks the user to confirm it; refuse without.
+    if (body?.ageConfirmed !== true) {
+      return NextResponse.json({ error: 'Please confirm you are 18 or older to continue.', code: 'age_not_confirmed' }, { status: 400 })
+    }
+    // Explicit consent to sensitive (health-related) data — UK/EU GDPR Art. 9.
+    if (body?.sensitiveDataConsent !== true) {
+      return NextResponse.json({ error: 'Please give your consent to continue.', code: 'consent_not_given' }, { status: 400 })
+    }
   }
   // ISO country code from the auth page's country selector (e.g. 'GB', 'IE', 'FR').
   // Validated as a simple 2-letter string; unknown values are stored as-is (tolerated).
@@ -84,6 +90,9 @@ export async function POST(req: NextRequest) {
   const verified = await verifyMsg91Token(token, 'phone-widget')
   if (!verified.ok) return NextResponse.json({ error: verified.error }, { status: verified.status })
   const e164 = verified.e164
+  if (adminSignIn && !isAdminContact({ phone: e164 })) {
+    return NextResponse.json({ error: 'This number is not an admin account. Sign in from the normal sign-in page instead.', code: 'not_admin' }, { status: 403 })
+  }
 
   const admin = createAdminClient()
 
@@ -290,7 +299,7 @@ export async function POST(req: NextRequest) {
     // The session is already valid — do not fail the login over the mirror row.
     logger.error('phone-widget: session minted but users row did not', { userId })
   }
-  else await recordSensitiveDataConsent(admin, userId)
+  else if (!adminSignIn) await recordSensitiveDataConsent(admin, userId)
 
   logger.info('phone-widget: signed in via MSG91 widget', { userId, isNewUser })
   return NextResponse.json({ success: true, isNewUser })

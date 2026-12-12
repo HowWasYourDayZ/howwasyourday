@@ -44,7 +44,10 @@
   `/auth?redirect=/admin`, then a personal PIN on `/admin`. No Google, no passwords. Accounts are
   env-only: `ADMIN_PHONE` / `ADMIN_EMAIL` + `ADMIN_PIN` (primary = owner, sees transcripts) and
   `ADMIN_ACCOUNTS="<E.164 phone or email>:<pin>,…"`. A PIN is ALWAYS required — no PIN configured →
-  403 `PIN_NOT_CONFIGURED` (fail closed). `ADMIN_SECRET` is scripts-only. See `lib/require-admin.ts`. The synthetic admin user id must never be
+  403 `PIN_NOT_CONFIGURED` (fail closed). `ADMIN_SECRET` is scripts-only. `/auth?redirect=/admin` is
+  admin mode: no seeker consent boxes / name / add-contact steps; `email-otp` + `phone-widget` honour `adminSignIn`
+  ONLY for contacts on the admin list (`isAdminContact()`), never record consent for it, and a non-admin email gets a
+  silent fake "sent" (no admin-list enumeration). See `lib/require-admin.ts`. The synthetic admin user id must never be
   written to FK columns — use `dbUserIdOrNull()`.
 - **Client-side `getUser()` error handling (Oct 2026):** `supabase.auth.getUser()`
   returns `{ data: { user: null }, error: AuthError }` on transient network/service

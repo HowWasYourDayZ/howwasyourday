@@ -106,6 +106,26 @@ function isPrimaryAccount(a: AdminAccount): boolean {
   return false
 }
 
+// True when a verified phone (E.164) or email belongs to a configured admin —
+// PIN or not. Used ONLY by the sign-in routes to let an admin sign in at
+// /auth?redirect=/admin without the seeker consent boxes (owner decision
+// 2026-12-12). It grants nothing: /admin still needs requireAdmin() + the PIN.
+export function isAdminContact(c: { phone?: string | null; email?: string | null }): boolean {
+  const phone = normalizePhone(c.phone)
+  const email = normalizeEmail(c.email)
+  if (!phone && !email) return false
+  const contacts: string[] = []
+  if (process.env.ADMIN_PHONE) contacts.push('p:' + normalizePhone(process.env.ADMIN_PHONE))
+  if (process.env.ADMIN_EMAIL) contacts.push('e:' + normalizeEmail(process.env.ADMIN_EMAIL))
+  for (const entry of (process.env.ADMIN_ACCOUNTS || '').split(',')) {
+    const sep = entry.lastIndexOf(':')
+    const contact = (sep > 0 ? entry.slice(0, sep) : entry).trim()
+    if (!contact) continue
+    contacts.push(contact.includes('@') ? 'e:' + normalizeEmail(contact) : 'p:' + normalizePhone(contact))
+  }
+  return (!!phone && contacts.includes('p:' + phone)) || (!!email && contacts.includes('e:' + email))
+}
+
 export async function requireAdmin(req: Request) {
   // ── Step 0: ADMIN_SECRET / ADMIN_PASSWORD header — programmatic-only path ───
   // Used exclusively by automated systems (e2e tests, CI scripts) that cannot

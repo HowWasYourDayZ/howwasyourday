@@ -197,6 +197,11 @@ export default function AuthPage() {
   const pendingRef = useRef<{ dest: string; isNew: boolean }>({ dest: '/browse', isNew: false })
 
   const [isListenerMode, setIsListenerMode] = useState(false)
+  // /auth?redirect=/admin: staff sign-in. No seeker consent boxes, no name or
+  // add-contact steps — the server only honours it for contacts on the admin list.
+  const [isAdminMode, setIsAdminMode] = useState(false)
+  const adminModeRef = useRef(false)
+  useEffect(() => { adminModeRef.current = isAdminMode }, [isAdminMode])
   // Came from Talk now: the seeker already chose a topic — say this is the last step.
   const [fromTalk, setFromTalk] = useState(false)
   const [country, setCountry] = useState<Country>(DEFAULT_COUNTRY)
@@ -273,6 +278,7 @@ export default function AuthPage() {
   // Session cookies are now set by the server route. Decide new-vs-returning
   // by asking the server for a profile name (admin read, bypasses RLS).
   async function afterSignIn() {
+    if (adminModeRef.current) { go(getDestination(), false); return }
     const p = await loadProfile()
     if (!p?.name) { setStep('name'); setLoading(false); return }
     continueAfterProfile(p, getDestination(), false)
@@ -295,7 +301,7 @@ export default function AuthPage() {
         // records the separate explicit consent (UK/EU GDPR Art. 9) ticked on the first step.
         body: JSON.stringify(linking
           ? { token }
-          : { token, country: country.code, ageConfirmed: adultRef.current, sensitiveDataConsent: consentRef.current }),
+          : { token, country: country.code, ageConfirmed: adultRef.current, sensitiveDataConsent: consentRef.current, adminSignIn: adminModeRef.current }),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
@@ -371,6 +377,7 @@ export default function AuthPage() {
     if (mode) sessionStorage.setItem('auth_mode', mode)
     if (mode === 'listener') setIsListenerMode(true)
     if (redirect?.startsWith('/talk')) setFromTalk(true)
+    if (redirect === '/admin' || redirect?.startsWith('/admin/') || redirect?.startsWith('/admin?')) setIsAdminMode(true)
     const oauthError = params.get('error')
     if (oauthError && OAUTH_ERRORS[oauthError]) setError(OAUTH_ERRORS[oauthError])
     const fromGoogle = params.get('oauth') === '1'
@@ -476,6 +483,7 @@ export default function AuthPage() {
   }, [dropdownOpen])
 
   function consentOk(): boolean {
+    if (isAdminMode) return true
     if (!adultConfirmed) { setError('Please confirm you are 18 or older to continue.'); return false }
     if (!sensitiveConsent) { setError('Please give your consent to continue.'); return false }
     return true
@@ -526,7 +534,7 @@ export default function AuthPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(forLink
           ? { action: 'send', email: email.trim() }
-          : { action: 'send', email: email.trim(), ageConfirmed: adultRef.current, sensitiveDataConsent: consentRef.current }),
+          : { action: 'send', email: email.trim(), ageConfirmed: adultRef.current, sensitiveDataConsent: consentRef.current, adminSignIn: adminModeRef.current }),
       })
       const data = await res.json().catch(() => ({}))
       setLoading(false)
@@ -549,7 +557,7 @@ export default function AuthPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(forLink
           ? { action: 'verify', email: email.trim(), code }
-          : { action: 'verify', email: email.trim(), code, ageConfirmed: adultRef.current, sensitiveDataConsent: consentRef.current }),
+          : { action: 'verify', email: email.trim(), code, ageConfirmed: adultRef.current, sensitiveDataConsent: consentRef.current, adminSignIn: adminModeRef.current }),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) { setError(data?.error || 'Incorrect code. Please check and try again.'); setLoading(false); return }
@@ -773,9 +781,11 @@ export default function AuthPage() {
           {step === 'start' && (
             <>
               <div className="step-icon">{isListenerMode ? '🎧' : !emailEnabled && !widgetConfigured ? '👋' : method === 'email' ? '✉️' : '📱'}</div>
-              <h1>{isListenerMode ? 'Listener sign in' : fromTalk ? 'One last step' : 'Sign in or create an account'}</h1>
+              <h1>{isAdminMode ? 'Admin sign in' : isListenerMode ? 'Listener sign in' : fromTalk ? 'One last step' : 'Sign in or create an account'}</h1>
               <p className="subtitle">
-                {isListenerMode
+                {isAdminMode
+                  ? "Sign in with your admin email or mobile number. Only admin accounts receive a code. You'll enter your admin PIN next."
+                  : isListenerMode
                   ? (emailEnabled || widgetConfigured) ? 'Sign in with the email or mobile number you registered with.' : 'Sign in to your listener dashboard.'
                   : fromTalk
                     ? "Confirm it's you with a one-time code, and we'll connect you with a listener straight away. Your details are never shown to them."
@@ -792,6 +802,7 @@ export default function AuthPage() {
               {method === 'email' && emailEnabled && emailInput(() => requestEmailCode())}
               {method === 'phone' && widgetConfigured && phoneInput(() => requestOtp())}
               {error && <p className="error">{error}</p>}
+              {!isAdminMode && (<>
               <label className="tos" style={{ display: 'flex', gap: 10, alignItems: 'flex-start', cursor: 'pointer', textAlign: 'left' }}>
                 <input type="checkbox" checked={adultConfirmed} onChange={e => setAdultConfirmed(e.target.checked)} style={{ width: 18, height: 18, marginTop: 1, flexShrink: 0, accentColor: '#C2471A' }} />
                 <span>I am 18 or older. How Was Your Day is for adults only. I agree to the <a href="/terms">Terms</a> and have read the <a href="/privacy">Privacy Policy</a>.</span>
@@ -800,20 +811,21 @@ export default function AuthPage() {
                 <input type="checkbox" checked={sensitiveConsent} onChange={e => setSensitiveConsent(e.target.checked)} style={{ width: 18, height: 18, marginTop: 1, flexShrink: 0, accentColor: '#C2471A' }} />
                 <span>I explicitly consent to How Was Your Day processing what I share about my wellbeing and mental health in conversations, so the service can work and keep people safe. I can withdraw this consent at any time by deleting my account (<a href="/privacy#sensitive">how we use it</a>).</span>
               </label>
+              </>)}
               {method === 'email' && emailEnabled && (
-                <button className="btn" onClick={() => requestEmailCode()} disabled={loading || !isValidEmail() || !adultConfirmed || !sensitiveConsent}>
+                <button className="btn" onClick={() => requestEmailCode()} disabled={loading || !isValidEmail() || (!isAdminMode && (!adultConfirmed || !sensitiveConsent))}>
                   {loading ? <span className="spin">⟳</span> : 'Email me a code →'}
                 </button>
               )}
               {method === 'phone' && widgetConfigured && (
-                <button className="btn" onClick={() => requestOtp()} disabled={loading || !isValidPhone() || !adultConfirmed || !sensitiveConsent}>
+                <button className="btn" onClick={() => requestOtp()} disabled={loading || !isValidPhone() || (!isAdminMode && (!adultConfirmed || !sensitiveConsent))}>
                   {loading ? <span className="spin">⟳</span> : !widgetReady ? 'Loading…' : 'Text me a code →'}
                 </button>
               )}
-              {bothMethods && (
+              {bothMethods && !isAdminMode && (
                 <p className="note">Use the same email or number each time. Once you&apos;re in, we&apos;ll ask for your {otherName(method === 'email' ? 'phone' : 'email')} too, so you can sign in either way. Listeners never see either.</p>
               )}
-              {googleEnabled && (
+              {googleEnabled && !isAdminMode && (
                 <>
                   {widgetConfigured && <div className="or-divider" aria-hidden="true"><span>or</span></div>}
                   <button type="button" className="btn btn-google" onClick={signInWithGoogle} disabled={loading || !adultConfirmed || !sensitiveConsent}>

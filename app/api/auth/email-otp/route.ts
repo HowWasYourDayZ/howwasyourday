@@ -3,6 +3,7 @@ import { createServerSupabaseClient, createAdminClient } from '@/lib/supabase-se
 import { checkRateLimitStrict } from '@/lib/rate-limit'
 import { ensureUserRow } from '@/lib/ensure-user-row'
 import { recordSensitiveDataConsent } from '@/lib/consent-record'
+import { isAdminContact } from '@/lib/require-admin'
 import { suspensionStatus } from '@/lib/suspension'
 import { logger } from '@/lib/logger'
 import {
@@ -27,11 +28,21 @@ export async function POST(req: NextRequest) {
   if (!action) return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
   const email = normaliseEmail(body?.email)
   if (!email) return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 })
-  if (body?.ageConfirmed !== true) {
-    return NextResponse.json({ error: 'Please confirm you are 18 or older to continue.', code: 'age_not_confirmed' }, { status: 400 })
-  }
-  if (body?.sensitiveDataConsent !== true) {
-    return NextResponse.json({ error: 'Please give your consent to continue.', code: 'consent_not_given' }, { status: 400 })
+  // Admin sign-in (/auth?redirect=/admin) shows no seeker consent boxes. It is
+  // honoured ONLY for an email on the admin list; for any other email it sends
+  // nothing and answers exactly as if it had (no admin-list enumeration).
+  const adminSignIn = body?.adminSignIn === true
+  const adminOk = adminSignIn && isAdminContact({ email })
+  if (!adminSignIn) {
+    if (body?.ageConfirmed !== true) {
+      return NextResponse.json({ error: 'Please confirm you are 18 or older to continue.', code: 'age_not_confirmed' }, { status: 400 })
+    }
+    if (body?.sensitiveDataConsent !== true) {
+      return NextResponse.json({ error: 'Please give your consent to continue.', code: 'consent_not_given' }, { status: 400 })
+    }
+  } else if (!adminOk) {
+    if (action === 'send') return NextResponse.json({ sent: true })
+    return NextResponse.json({ error: 'That code is incorrect or has expired.' }, { status: 400 })
   }
 
   const admin = createAdminClient()
@@ -108,7 +119,7 @@ export async function POST(req: NextRequest) {
   } else {
     await admin.from('users').update({ email }).eq('id', user.id)
       .then(({ error: e }) => { if (e) logger.warn('email-otp: email write failed', { error: e.message }) })
-    await recordSensitiveDataConsent(admin, user.id)
+    if (!adminSignIn) await recordSensitiveDataConsent(admin, user.id)
   }
   logger.info('email-otp: signed in', { userId: user.id, isNewUser })
   return NextResponse.json({ success: true, isNewUser })
