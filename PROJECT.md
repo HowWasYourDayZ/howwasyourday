@@ -148,7 +148,7 @@ All money is **GBP**, stored and computed as **integer pence** (see `CLAUDE.md`,
 |---|---|
 | Frontend + Backend | Next.js 14 (App Router, TypeScript, Tailwind CSS) |
 | Database + Auth + Realtime | Supabase (PostgreSQL, Auth, Realtime) — project in the **London (eu-west-2)** region |
-| Sign-in | **Two one-time-code (OTP) methods, no passwords** (owner decision 2026-12-12): **email code** (Supabase Auth email OTP, sent through Resend SMTP) **or UK mobile code** (MSG91 OTP Widget; the server mints the Supabase session — see CLAUDE.md). Whichever one a person signs in with, we ask for and verify the other later, on the same account. Google sign-in is not offered. See §8.1. |
+| Sign-in | **Two one-time-code (OTP) methods, no passwords** (owner decision 2026-12-12): **email code** (Supabase Auth email OTP, sent through Resend SMTP) **or mobile code, any country** (MSG91 OTP Widget; the server mints the Supabase session — see CLAUDE.md). Whichever one a person signs in with, we ask for and verify the other later, on the same account. Google sign-in is not offered. See §8.1. |
 | User notifications | **In-app** (realtime bell) + push where the user allowed it + **service email** (Resend) for sign-in codes and account/service messages. **No SMS** to users except the sign-in code. |
 | Scheduling | **None — instant sessions only** (owner decision 2026-12-12, reverses 2026-10-25). See §8.4. |
 | Voice calls | Agora.io Web SDK (RTC tokens generated server-side, never client-side) |
@@ -187,7 +187,7 @@ All money is **GBP**, stored and computed as **integer pence** (see `CLAUDE.md`,
 ### 8.1 Sign-in (owner decision 2026-12-12 — replaces the 2026-10-25 Google + phone plan)
 1. **Two sign-in methods, both one-time codes, no passwords:**
    - **Email** → 6-digit code by email (Supabase Auth email OTP: `signInWithOtp` / `verifyOtp type:'email'`, sent through Resend SMTP). Setup: `docs/EMAIL_OTP.md`.
-   - **UK mobile (+44)** → code by SMS (MSG91 OTP Widget; the server verifies the widget token and mints the Supabase session — CLAUDE.md).
+   - **Mobile (any country, UK first)** → code by SMS (MSG91 OTP Widget; the server verifies the widget token and mints the Supabase session — CLAUDE.md).
 2. Before signing in, the user confirms they are **18+**, accepts the Terms, and gives the separate **explicit consent** for sensitive information (UK GDPR Art. 9). The server refuses sign-in without both (`sensitiveDataConsent`) — for email and phone alike.
 3. **One account, both contacts.** After signing in with email we ask for a mobile number (and verify it with a code); after signing in with a mobile number we ask for an email (verified with a code). It is attached to the SAME account — never a second account. Both seekers and listeners get this step (after the name step, and again on the next sign-in while it is missing); seekers may skip it and add it later on `/profile`.
    - Adding a phone: MSG91 code → `/api/auth/link-phone` (phone read from MSG91's response, never the request body).
@@ -311,7 +311,7 @@ If a user appears to be in crisis, surface these and do not attempt to handle th
 
 **Launch: United Kingdom only — UK listeners and UK seekers.**
 
-- Phone sign-in accepts **UK (+44) mobile numbers** only; email sign-in works from any address, but the service, prices and Terms are for people in the UK.
+- Sign-in accepts a mobile number from **any country** (owner decision 2026-12-12; MSG91 delivers worldwide) or any email address, but the service, prices and Terms are for people in the UK. **Listeners** still need a verified **UK** mobile (the application form checks it).
 - One price list in GBP; no country-based pricing.
 - Listeners must live in the UK (identity, payouts, and UK safeguarding expectations).
 - Crisis resources are UK ones (§12).

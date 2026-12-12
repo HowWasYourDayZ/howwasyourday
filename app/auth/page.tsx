@@ -2,6 +2,7 @@
 import { useState, useRef, useEffect, useCallback, useId } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
+import { phoneCountries, DEFAULT_PHONE_COUNTRY, nationalNumber, looseDigits, type PhoneCountry } from '@/lib/phone-countries'
 
 // Sign-in (PROJECT.md §8.1, owner decision 2026-12-12): a one-time code to an
 // EMAIL (Supabase Auth email OTP via /api/auth/email-otp) or a UK MOBILE (MSG91
@@ -23,16 +24,11 @@ import { createClient } from '@/lib/supabase'
 // Supabase never sees this OTP, so the session is minted server-side — see the
 // route for the full trust model.
 
-// Supported countries — must match MSG91 "Country Wise Restriction" allowed list.
-// UK-only launch (PROJECT.md §14): +44 mobiles only. Digit count is the national
-// number WITHOUT the leading 0 (stripped in digits()). To open another country,
-// add it here and in MSG91.
-const COUNTRIES = [
-  { code: 'GB', name: 'United Kingdom', dialCode: '44',  flag: '🇬🇧', minDigits: 10, maxDigits: 10 },
-] as const
-
-type Country = typeof COUNTRIES[number]
-const DEFAULT_COUNTRY: Country = COUNTRIES[0]
+// Mobile sign-in is open to every country (owner decision 2026-12-12; MSG91's
+// widget allows all countries). List, flags and number checks: lib/phone-countries.ts.
+type Country = PhoneCountry
+const COUNTRIES = phoneCountries()
+const DEFAULT_COUNTRY: Country = COUNTRIES.find(c => c.code === DEFAULT_PHONE_COUNTRY) ?? COUNTRIES[0]
 
 const WIDGET_ID  = process.env.NEXT_PUBLIC_MSG91_WIDGET_ID || ''
 const TOKEN_AUTH = process.env.NEXT_PUBLIC_MSG91_TOKEN_AUTH || ''
@@ -87,7 +83,7 @@ const S = `
   .country-btn .flag{font-size:18px;line-height:1;}
   .country-btn .dial{font-size:15px;font-weight:800;color:var(--gray);}
   .country-caret{position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:11px;color:var(--gray);}
-  .country-panel{position:absolute;top:calc(100% + 4px);left:0;z-index:200;background:white;border:2px solid var(--border);border-radius:14px;box-shadow:0 8px 32px rgba(23,43,77,0.14);min-width:220px;max-height:280px;overflow-y:auto;padding:6px;}
+  .country-panel{position:absolute;top:calc(100% + 4px);left:0;z-index:200;background:white;border:2px solid var(--border);border-radius:14px;box-shadow:0 8px 32px rgba(23,43,77,0.14);min-width:280px;max-width:calc(100vw - 40px);max-height:280px;overflow-y:auto;padding:6px;}
   .country-panel::-webkit-scrollbar{width:4px;}
   .country-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
   .country-option{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;font-family:Karla,sans-serif;font-size:15px;font-weight:700;color:var(--navy);white-space:nowrap;background:none;border:none;width:100%;text-align:left;}
@@ -95,7 +91,8 @@ const S = `
   .country-option.selected{background:var(--light);color:var(--teal);}
   .country-option .opt-flag{font-size:18px;line-height:1;}
   .country-option .opt-dial{color:var(--gray);font-weight:800;font-size:14px;min-width:38px;}
-  .country-option .opt-name{flex:1;}
+  .country-option .opt-name{flex:1;white-space:normal;}
+  .country-search{width:100%;padding:10px 12px;margin-bottom:6px;border:1.5px solid var(--border);border-radius:10px;font-family:Karla,sans-serif;font-size:16px;color:var(--navy);outline:none;position:sticky;top:0;background:#fff;}
   .phone-prefix{padding:14px 14px 14px 16px;font-weight:800;font-size:17px;color:var(--gray);border-right:2px solid var(--border);white-space:nowrap;}
   .phone-input{flex:1;padding:14px 16px;font-family:Karla,sans-serif;font-size:17px;font-weight:700;color:var(--navy);border:none;outline:none;background:transparent;border-radius:0 12px 12px 0;}
   .phone-input::placeholder{color:#E9CDB9;font-weight:500;}
@@ -211,14 +208,11 @@ export default function AuthPage() {
   const channel: LinkKind = step === 'linkOtp' ? linkKind : method
   const codeLen = channel === 'email' ? EMAIL_OTP_LEN : OTP_LEN
 
-  // Strip non-digits; no length cap here — validation uses country.minDigits/maxDigits
-  // One leading 0 is the national trunk prefix (UK 07…), never part of the
-  // international number MSG91 needs.
-  const digits = () => phone.replace(/\D/g, '').replace(/^0/, '')
-  const isValidPhone = () => {
-    const d = digits()
-    return d.length >= country.minDigits && d.length <= country.maxDigits
-  }
+  // National number without the trunk 0 (UK 07… → 7…), checked against the
+  // country's numbering plan so no SMS is paid for an impossible number.
+  const digits = () => nationalNumber(phone, country.code) ?? looseDigits(phone)
+  const isValidPhone = () => nationalNumber(phone, country.code) !== null
+  const [countryQuery, setCountryQuery] = useState('')
   const isValidEmail = () => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email.trim())
 
   function getDestination(): string {
@@ -457,6 +451,18 @@ export default function AuthPage() {
     return () => clearTimeout(t)
   }, [countdown])
 
+  // Start on the visitor's own country when the browser says where they are
+  // (en-US → United States); the UK otherwise. Listeners adding the mobile they
+  // need stay on the UK (PROJECT.md §14: listeners live in the UK).
+  useEffect(() => {
+    if (isListenerMode) { setCountry(DEFAULT_COUNTRY); return }
+    try {
+      const region = new Intl.Locale(navigator.language).maximize().region
+      const hit = region && COUNTRIES.find(c => c.code === region)
+      if (hit) setCountry(hit)
+    } catch { /* keep the UK */ }
+  }, [isListenerMode])
+
   // Close country dropdown on outside click or Escape
   useEffect(() => {
     if (!dropdownOpen) return
@@ -477,10 +483,7 @@ export default function AuthPage() {
 
   function phoneError(): string | null {
     if (isValidPhone()) return null
-    const len = country.minDigits === country.maxDigits
-      ? `${country.minDigits}-digit`
-      : `${country.minDigits}–${country.maxDigits}-digit`
-    return `Enter a valid ${len} mobile number for ${country.name}`
+    return `Enter a valid mobile number for ${country.name}`
   }
 
   // Send an SMS code — for sign-in (forLink=false) or to add a number (forLink=true).
@@ -700,14 +703,19 @@ export default function AuthPage() {
           <span className="country-caret" aria-hidden="true">▾</span>
           {dropdownOpen && (
             <div id={dropdownId} className="country-panel" role="listbox" aria-label="Select country">
-              {COUNTRIES.map(c => (
+              <input className="country-search" type="search" autoFocus placeholder="Search country or code"
+                aria-label="Search country" value={countryQuery} onChange={e => setCountryQuery(e.target.value)} />
+              {COUNTRIES.filter(c => {
+                const q = countryQuery.trim().toLowerCase().replace(/^\+/, '')
+                return !q || c.name.toLowerCase().includes(q) || c.dialCode.startsWith(q) || c.code.toLowerCase() === q
+              }).map(c => (
                 <button
                   key={c.code}
                   type="button"
                   role="option"
                   aria-selected={c.code === country.code}
                   className={`country-option${c.code === country.code ? ' selected' : ''}`}
-                  onClick={() => { setCountry(c); setPhone(''); setError(''); setDropdownOpen(false) }}
+                  onClick={() => { setCountry(c); setPhone(''); setError(''); setCountryQuery(''); setDropdownOpen(false) }}
                 >
                   <span className="opt-flag">{c.flag}</span>
                   <span className="opt-dial">+{c.dialCode}</span>
@@ -721,12 +729,12 @@ export default function AuthPage() {
           className="phone-input"
           type="tel"
           inputMode="numeric"
-          maxLength={country.maxDigits + 4} // room for a leading 0 and spaces; digits() + isValidPhone() enforce the real length
-          placeholder={country.code === 'GB' ? '07700 900123' : '…'}
+          maxLength={20} // digits + spaces; isValidPhone() checks the real length for the country
+          placeholder={country.code === 'GB' ? '07700 900123' : 'Mobile number'}
           autoFocus
           aria-label="Mobile number"
-          value={digits()}
-          onChange={e => setPhone(e.target.value)}
+          value={phone}
+          onChange={e => setPhone(e.target.value.replace(/[^\d\s]/g, ''))}
           onKeyDown={e => e.key === 'Enter' && onEnter()}
         />
       </div>
