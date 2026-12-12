@@ -1,4 +1,5 @@
 import { formatGBP, formatRate } from '@/lib/money'
+import { parsePayoutDetails } from '@/lib/payout-details'
 import { NextRequest, NextResponse } from 'next/server'
 import { detectContact } from '@/lib/contact-guard'
 import { createServerSupabaseClient, createAdminClient } from '@/lib/supabase-server'
@@ -27,10 +28,10 @@ export async function POST(req: NextRequest) {
     if (isReviewPhone(user.phone))
       return NextResponse.json({ error: 'The demo account can’t apply as a listener.' }, { status: 403 })
 
-    // Listeners need a verified UK mobile on the account (PROJECT.md §8.1):
+    // Listeners need a verified mobile (any country) on the account (PROJECT.md §8.1):
     // an account that signed in by email must add (verify) its mobile first.
     if (!user.phone) {
-      return NextResponse.json({ error: 'To apply as a listener, please add your UK mobile number first (a one-time code verifies it).', code: 'phone_required' }, { status: 403 })
+      return NextResponse.json({ error: 'To apply as a listener, please add your mobile number first (a one-time code verifies it).', code: 'phone_required' }, { status: 403 })
     }
 
     if (!checkRateLimit(`listener-apply:${user.id}`, 10, 60_000)) {
@@ -41,10 +42,8 @@ export async function POST(req: NextRequest) {
     const name      = typeof body?.name       === 'string' ? body.name.trim() : ''
     const bio       = typeof body?.bio        === 'string' ? body.bio.trim()  : ''
     const accountHolderName = typeof body?.account_holder_name === 'string' ? body.account_holder_name.trim() : ''
-    const bank      = typeof body?.bank       === 'string' ? body.bank.replace(/\D/g, '') : ''
-    // UK sort code — kept in the ifsc_code column until Whop payouts replace bank details.
-    const ifsc      = typeof body?.ifsc       === 'string' ? body.ifsc.replace(/\D/g, '') : ''
-    const upi       = typeof body?.upi        === 'string' ? body.upi.trim()  : ''
+    // Payout bank details: UK account + sort code, or IBAN + BIC (lib/payout-details.ts).
+    const payout = parsePayoutDetails(body?.payout_kind ?? 'uk', body?.bank, body?.ifsc)
     // Validate avatar_url — must be this project's Supabase Storage, in the
     // avatars bucket, and the path must start with the caller's own user ID.
     // Strips query params before comparing so cache-bust ?t=... is handled.
@@ -57,9 +56,6 @@ export async function POST(req: NextRequest) {
       ? rawAvatarUrl
       : null
     const formPhone = typeof body?.phone === 'string' ? body.phone.trim() : ''
-    // Aadhaar: digits only. Optional at the API (legacy callers / tests omit it),
-    // but the become-listener form requires it. Validate strictly when present.
-    const aadhaar = typeof body?.aadhaar === 'string' ? body.aadhaar.replace(/\D/g, '') : ''
     const rate = Number(body?.rate)
     // Age: month + year only (never the day) for the browse age-range filter.
     // Optional at the API (legacy callers / tests may omit) but the
@@ -95,14 +91,8 @@ export async function POST(req: NextRequest) {
     if ('error' in onboarding) return NextResponse.json({ error: onboarding.error }, { status: 400 })
     if (detectContact(onboarding.public.lived_experience).length)
       return NextResponse.json({ error: 'Your profile is public, so it can’t include contact details (phone, social media, email or links). Please remove them.' }, { status: 400 })
-    if (!/^\d{8}$/.test(bank))
-      return NextResponse.json({ error: 'Please enter your 8-digit UK account number.' }, { status: 400 })
-    if (!/^\d{6}$/.test(ifsc))
-      return NextResponse.json({ error: 'Please enter your 6-digit sort code.' }, { status: 400 })
-    if (upi && !/^[\w.\-]{2,}@[\w]{2,}$/.test(upi))
-      return NextResponse.json({ error: 'Please enter a valid UPI ID.' }, { status: 400 })
-    if (aadhaar && !/^\d{12}$/.test(aadhaar))
-      return NextResponse.json({ error: 'Please enter a valid 12-digit Aadhaar number.' }, { status: 400 })
+    if ('error' in payout)
+      return NextResponse.json({ error: payout.error }, { status: 400 })
     // Age validation — only when supplied. Both fields must come together, month
     // must be 1–12, and the resulting age must be within the platform's bounds.
     if (birthYear !== null || birthMonth !== null) {
@@ -233,9 +223,8 @@ export async function POST(req: NextRequest) {
       // Always use the OTP-verified session phone — never the unverified form body value.
       phone:               sessionPhone,
       account_holder_name: accountHolderName || null,
-      bank_account:        bank,
-      ifsc_code:           ifsc,
-      upi_id:              upi || null,
+      bank_account:        payout.bank_account,
+      ifsc_code:           payout.ifsc_code,
       status,
       // Clear any prior admin_notes so the reviewing admin isn't misled by stale
       // "fix your IFSC" feedback after the applicant has already corrected it.
@@ -243,33 +232,15 @@ export async function POST(req: NextRequest) {
       // Private screening answers + auto-scored quiz (migration 060).
       screening:           { ...onboarding.screening, submitted_at: new Date().toISOString() },
     }
-    // Aadhaar (admin-only KYC). Store only a SHA-256 hash — never the plaintext
-    // number. aadhaar_last4 is kept for admin display; the hash is stored in the
-    // aadhaar column (migration 047). Only set them when the applicant supplied a
-    // number — never wipe an existing value on a resubmission that omits it.
-    if (aadhaar) {
-      const hashBuffer = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(aadhaar))
-      const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('')
-      appRow.aadhaar = hashHex
-      appRow.aadhaar_last4 = aadhaar.slice(-4)
-    }
+    // No national ID numbers are collected (CLAUDE.md data minimisation) — the
+    // legacy aadhaar / upi_id fields are no longer accepted.
     let appErr = (await admin.from('listener_applications').upsert(appRow, { onConflict: 'user_id' })).error
     if (appErr?.message?.includes('screening')) {
       logger.warn('listener apply: migration 060 screening column missing — saved without it', { userId: user.id })
       delete appRow.screening
       appErr = (await admin.from('listener_applications').upsert(appRow, { onConflict: 'user_id' })).error
     }
-    if (appErr?.message?.includes("'aadhaar'")) {
-      // Full `aadhaar` column not yet in DB (pre-migration 047) — keep the masked
-      // last4 (long-standing column) and retry without the full number. PostgREST
-      // quotes the missing column as 'aadhaar', distinct from 'aadhaar_last4'.
-      delete appRow.aadhaar
-      appErr = (await admin.from('listener_applications').upsert(appRow, { onConflict: 'user_id' })).error
-    } else if (appErr?.message?.includes('upi_id')) {
-      // upi_id column not yet in DB (pre-migration 022) — retry without it
-      delete appRow.upi_id
-      appErr = (await admin.from('listener_applications').upsert(appRow, { onConflict: 'user_id' })).error
-    } else if (appErr?.message?.includes('account_holder_name')) {
+    if (appErr?.message?.includes('account_holder_name')) {
       // account_holder_name column not yet in DB (pre-migration 055) — retry without it
       delete appRow.account_holder_name
       appErr = (await admin.from('listener_applications').upsert(appRow, { onConflict: 'user_id' })).error

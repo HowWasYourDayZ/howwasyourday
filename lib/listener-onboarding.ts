@@ -3,13 +3,14 @@
 // so the two can never disagree on what's valid.
 
 export const EDUCATION_LEVELS = [
-  { id: 'below_10th',   label: 'Below 10th' },
-  { id: '10th',         label: '10th' },
-  { id: '12th',         label: '12th' },
-  { id: 'diploma',      label: 'Diploma' },
-  { id: 'graduate',     label: 'Graduate' },
-  { id: 'postgraduate', label: 'Postgraduate' },
-  { id: 'doctorate',    label: 'Doctorate' },
+  // ids are legacy (stored on profiles) — only the labels changed for the UK/EU (2026-12-12).
+  { id: 'below_10th',   label: 'Left school before 16' },
+  { id: '10th',         label: 'GCSEs or equivalent' },
+  { id: '12th',         label: 'A-levels or equivalent (e.g. Leaving Certificate, Baccalauréat, Abitur)' },
+  { id: 'diploma',      label: 'Vocational qualification or diploma' },
+  { id: 'graduate',     label: 'Bachelor’s degree' },
+  { id: 'postgraduate', label: 'Master’s degree' },
+  { id: 'doctorate',    label: 'Doctorate (PhD)' },
 ] as const
 
 // Levels below this are highlighted for the admin (owner reviews them manually).
@@ -37,11 +38,20 @@ export const OCCUPATIONS = [
   { id: 'other',        label: 'Other' },
 ] as const
 
-// Where in the UK the listener lives (admin-only screening data).
+// Where the listener lives (admin-only screening data; stored in screening.state).
+// UK regions first, then Ireland and the rest of Europe — listeners need not be
+// in the UK (owner decision 2026-12-12); seekers are UK-first.
 export const UK_REGIONS = [
   'London', 'South East', 'South West', 'East of England', 'East Midlands', 'West Midlands',
   'Yorkshire and the Humber', 'North West', 'North East', 'Scotland', 'Wales', 'Northern Ireland',
 ] as const
+export const EUROPE_COUNTRIES = [
+  'Ireland', 'France', 'Germany', 'Spain', 'Portugal', 'Italy', 'Netherlands', 'Belgium', 'Luxembourg',
+  'Austria', 'Switzerland', 'Denmark', 'Sweden', 'Norway', 'Finland', 'Iceland', 'Poland', 'Czechia',
+  'Slovakia', 'Hungary', 'Romania', 'Bulgaria', 'Greece', 'Cyprus', 'Malta', 'Croatia', 'Slovenia',
+  'Estonia', 'Latvia', 'Lithuania', 'Other European country',
+] as const
+export const LISTENER_LOCATIONS: readonly string[] = [...UK_REGIONS, ...EUROPE_COUNTRIES]
 
 export const HOURS_PER_WEEK = [
   { id: 'lt5',   label: 'Less than 5 hours' },
@@ -59,7 +69,7 @@ export const TIME_SLOTS = [
 
 export const PRIOR_EXPERIENCE = [
   { id: 'helpline', label: 'Helpline volunteer' },
-  { id: 'ngo',      label: 'NGO / community work' },
+  { id: 'ngo',      label: 'Charity or community work' },
   { id: 'peer',     label: 'Peer support group' },
   { id: 'informal', label: 'Informal (friends & family)' },
   { id: 'none',     label: 'None yet' },
@@ -122,7 +132,7 @@ export const SCREENING_QUIZ: ReadonlyArray<{ id: string; q: string; options: rea
       'Play along to keep them happy',
       'Set a clear boundary; if it continues, end the session and report it',
       'Ignore it and keep the session going',
-      'Ask them to book a longer session',
+      'Ask them to start a longer session',
     ],
     correct: 1,
   },
@@ -150,10 +160,10 @@ export const SCREENING_QUIZ: ReadonlyArray<{ id: string; q: string; options: rea
   },
   {
     id: 'time',
-    q: 'A seeker wants to keep talking past the booked time for free.',
+    q: 'A seeker wants to keep talking for free after the session time is up.',
     options: [
       'Continue on WhatsApp instead',
-      'Kindly let them know the session is ending and that they can book another one',
+      'Kindly let them know the session is ending and that they can start another one',
       'Keep talking for free as long as they want',
       'End the session abruptly without saying anything',
     ],
@@ -244,8 +254,8 @@ export function parseOnboarding(body: Record<string, unknown>):
 
   const occupation = pick(OCCUPATIONS, body.occupation)
   if (!occupation) return { error: 'Please select your occupation.' }
-  const state = typeof body.state === 'string' && (UK_REGIONS as readonly string[]).includes(body.state) ? body.state : null
-  if (!state) return { error: 'Please select your state.' }
+  const state = typeof body.state === 'string' && LISTENER_LOCATIONS.includes(body.state) ? body.state : null
+  if (!state) return { error: 'Please select where you live.' }
   const hours_per_week = pick(HOURS_PER_WEEK, body.hours_per_week)
   if (!hours_per_week) return { error: 'Please select how many hours a week you can listen.' }
   const time_slots = pickMany(TIME_SLOTS, body.time_slots)

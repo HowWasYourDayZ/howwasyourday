@@ -1,4 +1,5 @@
 'use client'
+import { payoutCodeLabel } from '@/lib/payout-details'
 import { formatGBP, formatRate } from '@/lib/money'
 import { useState, useEffect, useCallback, useRef, Fragment } from 'react'
 import { createClient } from '@/lib/supabase'
@@ -2244,9 +2245,8 @@ export default function AdminPage() {
                                     {editingBankId === l.user_id ? (
                                       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 2 }}>
                                         <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 13 }} placeholder="Account holder name" value={bankEditValues.holderName} onChange={e => setBankEditValues(v => ({ ...v, holderName: e.target.value }))} />
-                                        <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 13 }} placeholder="Bank account number *" value={bankEditValues.bank} onChange={e => setBankEditValues(v => ({ ...v, bank: e.target.value }))} />
-                                        <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 13 }} placeholder="IFSC code *" value={bankEditValues.ifsc} onChange={e => setBankEditValues(v => ({ ...v, ifsc: e.target.value.toUpperCase() }))} />
-                                        <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 13 }} placeholder="UPI ID (optional)" value={bankEditValues.upi} onChange={e => setBankEditValues(v => ({ ...v, upi: e.target.value }))} />
+                                        <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 13 }} placeholder="UK account number or IBAN *" value={bankEditValues.bank} onChange={e => setBankEditValues(v => ({ ...v, bank: e.target.value }))} />
+                                        <input className="search-input" style={{ width: '100%', padding: '4px 8px', fontSize: 13 }} placeholder="Sort code or BIC *" value={bankEditValues.ifsc} onChange={e => setBankEditValues(v => ({ ...v, ifsc: e.target.value.toUpperCase() }))} />
                                         <div style={{ display: 'flex', gap: 4 }}>
                                           <button className="btn btn-teal" style={{ fontSize: 12, padding: '4px 8px' }} disabled={busy !== null || (!bankEditValues.bank.trim() && !bankEditValues.ifsc.trim() && !bankEditValues.holderName.trim() && !bankEditValues.upi.trim())} onClick={() => {
                                             setEditingBankId(null)
@@ -3019,8 +3019,8 @@ export default function AdminPage() {
                         {acct && ifsc && (
                           <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--navy)', marginTop: 4, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                             🏦 A/C: <span style={pill}>{acct}</span>
-                            Sort code: <span style={pill}>{ifsc}</span>
-                            <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--gray)' }}>transfer via your bank app (IMPS/NEFT), then Mark Paid</span>
+                            {payoutCodeLabel(ifsc)}: <span style={pill}>{ifsc}</span>
+                            <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--gray)' }}>{payoutCodeLabel(ifsc) === 'Sort code' ? 'pay by Faster Payments in your bank app' : 'pay by international (SWIFT/SEPA) transfer in GBP'}, then Mark Paid</span>
                           </div>
                         )}
                         {!isVpa && !(acct && ifsc) && (

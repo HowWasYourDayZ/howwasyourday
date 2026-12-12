@@ -7,8 +7,9 @@ import { createClient } from '@/lib/supabase'
 import { SHOW_LISTENER_GROWTH_NOTICE, SHOW_NEW_LISTENER_ONBOARDING } from '@/lib/feature-flags'
 import { compressImage, extForType, AVATAR_OPTS, MAX_INPUT_BYTES } from '@/lib/compress-image'
 import SelfieCapture from '@/app/components/SelfieCapture'
+import { ukAccountError, sortCodeError, ibanError, bicError, payoutKindOf, type PayoutKind } from '@/lib/payout-details'
 import {
-  EDUCATION_LEVELS, EDUCATION_FIELDS, OCCUPATIONS, UK_REGIONS, HOURS_PER_WEEK, TIME_SLOTS,
+  EDUCATION_LEVELS, EDUCATION_FIELDS, OCCUPATIONS, LISTENER_LOCATIONS, HOURS_PER_WEEK, TIME_SLOTS,
   PRIOR_EXPERIENCE, HEARD_FROM, TAGLINE_PHRASES, TAGLINE_PICK, SCREENING_QUIZ,
   WHY_MIN_WORDS, WHY_MAX_WORDS, LIVED_MIN_CHARS, LIVED_MAX_CHARS, wordCount, isValidLinkedIn,
 } from '@/lib/listener-onboarding'
@@ -133,17 +134,9 @@ const S = `
 function validateName(v: string): string {
   if (!v || v.trim().length < 2) return 'Please enter your full name (2–60 characters)'
   if (v.trim().length > 60) return 'Please enter your full name (2–60 characters)'
-  // Allow: Latin letters, common accented chars, a range of non-Latin scripts,
-  // spaces, hyphens, dots
-  // (e.g. "A.P.J. Singh", "Md. Irfan"), and apostrophes (e.g. "O'Brien").
-  if (!/^[a-zA-ZÀ-ɏऀ-ൿ\s\-.']+$/.test(v.trim())) return "Name can only contain letters, spaces, hyphens, dots, and apostrophes"
-  return ''
-}
-function validatePhone(v: string): string {
-  const d = v.replace(/\D/g, '')
-  // UK mobile: 07xxx xxxxxx or +44 7xxx xxxxxx — compared on the last 10 digits.
-  const n = d.slice(-10)
-  if (n.length !== 10 || !/^7/.test(n)) return 'Enter a valid UK mobile number (07…)'
+  // Letters in any alphabet (incl. accents: "Zoë", "Łukasz", "Siobhán"), spaces,
+  // hyphens, dots and apostrophes ("O'Brien", "D’Souza").
+  if (!new RegExp("^[\\p{L}\\p{M}\\s.'’-]+$", 'u').test(v.trim())) return "Name can only contain letters, spaces, hyphens, dots, and apostrophes"
   return ''
 }
 function validateBio(v: string): string {
@@ -167,16 +160,6 @@ function validateRate(v: string): string {
   if (n > MAX_LISTENER_RATE) return `Rate can be at most ${formatRate(MAX_LISTENER_RATE)}`
   return ''
 }
-function validateBank(v: string): string {
-  const d = v.replace(/\D/g, '')
-  if (d.length !== 8) return 'Enter your 8-digit UK account number'
-  return ''
-}
-// UK sort code (stored in listener_applications.ifsc_code until Whop payouts replace it).
-function validateSortCode(v: string): string {
-  if (!/^\d{6}$/.test(v.replace(/\D/g, ''))) return 'Enter your 6-digit sort code (e.g. 12-34-56)'
-  return ''
-}
 function validateBirth(monthStr: string, yearStr: string): string {
   const month = parseInt(monthStr, 10)
   const year  = parseInt(yearStr, 10)
@@ -193,13 +176,6 @@ const BIRTH_YEARS = Array.from(
   (_, i) => CURRENT_YEAR - MIN_LISTENER_AGE - i,
 )
 
-const NO_INCOME_ACK_KEY = 'howwasyourday_listener_noincome_ack'
-
-// Same message in every language listeners can choose (lib/constants LANGUAGES).
-// Kept short and literal on purpose.
-const NO_INCOME_NOTICE: { lang: string; code: string; rtl?: boolean; text: string }[] = [
-  { lang: 'English', code: 'en', text: 'How Was Your Day is new. Very few people use it yet. You may get few or no sessions. There is no salary, no minimum and no guaranteed income. How Was Your Day is not a job.' },
-]
 
 export default function BecomeListenerPage() {
   const router  = useRouter()
@@ -228,6 +204,8 @@ export default function BecomeListenerPage() {
   const [accountHolder, setAccountHolder] = useState('')
   const [bank, setBank]   = useState('')
   const [ifsc, setIfsc]   = useState('')
+  // UK bank account (account number + sort code) or IBAN + BIC (Ireland, France, rest of Europe).
+  const [payoutKind, setPayoutKind] = useState<PayoutKind>('uk')
   const [upi, setUpi]     = useState('')
   const [birthMonth, setBirthMonth] = useState('')
   const [birthYear, setBirthYear]   = useState('')
@@ -267,18 +245,6 @@ export default function BecomeListenerPage() {
   // auth redirect so the landing page is not shown again on return.
   const [agreementChecked, setAgreementChecked] = useState(false)
   const [showLanding, setShowLanding] = useState(false)
-  // Page 2 of sign-up: "How Was Your Day is new — no guaranteed earnings — not a job",
-  // acknowledged before sign-in.
-  const [showNoIncome, setShowNoIncome] = useState(false)
-  const [noIncomeChecked, setNoIncomeChecked] = useState(false)
-  // Open page 2 at the top (the landing page is long; its scroll position carried over).
-  useEffect(() => {
-    if (!showNoIncome) return
-    // Jump, don't glide: the site's smooth scrolling otherwise animates through
-    // the long landing page.
-    const r = requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }))
-    return () => cancelAnimationFrame(r)
-  }, [showNoIncome])
 
   // Phone verification now happens ONCE at sign-in via the MSG91 widget on /auth.
   // The in-form OTP flow (signInWithOtp / verifyOtp) is permanently dead —
@@ -315,6 +281,7 @@ export default function BecomeListenerPage() {
       if (la.name) setName(str(la.name))
       setAccountHolder(str(la.account_holder_name)); setBank(str(la.bank_account))
       setIfsc(str(la.ifsc_code)); setUpi(str(la.upi_id))
+      if (payoutKindOf(str(la.bank_account), str(la.ifsc_code)) === 'iban') setPayoutKind('iban')
     }
     const sc = (laNew?.screening ?? null) as Record<string, unknown> | null
     if (sc) {
@@ -349,12 +316,12 @@ export default function BecomeListenerPage() {
         { if (mountedRef.current) router.replace('/auth?mode=listener&redirect=/become-listener') }
         return
       }
-      // Signed in by email: listeners must add a verified UK mobile first (PROJECT.md §8.1).
+      // Signed in by email: listeners must add a verified mobile (any country) first (PROJECT.md §8.1).
       if (!user.phone) {
         { if (mountedRef.current) router.replace('/auth?mode=listener&link=phone&redirect=/become-listener') }
         return
       }
-      setPhone(user.phone.replace(/\D/g, '').slice(-10))
+      setPhone('+' + user.phone.replace(/\D/g, ''))
 
       const [{ data: existing, error: lpErr }, { data: app, error: appErr }, { data: userRow }] = await Promise.all([
         sb.from('listener_profiles').select('id, is_approved').eq('user_id', user.id).maybeSingle(),
@@ -403,12 +370,10 @@ export default function BecomeListenerPage() {
     ;(async () => {
       if (SHOW_NEW_LISTENER_ONBOARDING) {
         let agreed = false
-        let noIncomeAck = false
         try {
           agreed = sessionStorage.getItem('howwasyourday_listener_agreed') === '1'
-          noIncomeAck = sessionStorage.getItem(NO_INCOME_ACK_KEY) === '1'
         } catch { /* private mode */ }
-        if (!agreed || !noIncomeAck) {
+        if (!agreed) {
           // Someone who already applied (pending, resubmitting, approved) has seen
           // the intro pages — route them straight to where they belong.
           try {
@@ -423,8 +388,7 @@ export default function BecomeListenerPage() {
             }
           } catch { /* fall through to the intro pages */ }
           if (cancelled) return
-          if (!agreed) setShowLanding(true)
-          else setShowNoIncome(true)
+          setShowLanding(true)
           setGuardChecked(true)
           return
         }
@@ -457,12 +421,10 @@ export default function BecomeListenerPage() {
     setLangs(p => p.includes(l) ? (p.length > 1 ? p.filter(x => x !== l) : p) : [...p, l])
   }
 
-  const digits = () => phone.replace(/\D/g,'').slice(-10)
-
   function validateStep1(): string[] {
     const errs: string[] = []
     const ne = validateName(name); if (ne) errs.push(ne)
-    const pe = validatePhone(phone); if (pe) errs.push(pe)
+    if (!phone) errs.push('Add your verified mobile number first')
     // Phone is verified at sign-in time — no in-form OTP check needed.
     const be = validateBio(bio); if (be) errs.push(be)
     if (tags.length === 0) errs.push('Please select at least one topic')
@@ -527,13 +489,16 @@ export default function BecomeListenerPage() {
     }
   }
 
+  const bankError = () => payoutKind === 'iban' ? ibanError(bank) : ukAccountError(bank)
+  const codeError = () => payoutKind === 'iban' ? bicError(ifsc) : sortCodeError(ifsc)
+
   function validateStep3(): string[] {
     const errs: string[] = []
     const bde = validateBirth(birthMonth, birthYear); if (bde) errs.push(bde)
     const re = validateRate(rate); if (re) errs.push(re)
     if (!accountHolder.trim()) errs.push('Enter the name exactly as on your bank account')
-    const banke = validateBank(bank); if (banke) errs.push(banke)
-    const ifsce = validateSortCode(ifsc); if (ifsce) errs.push(ifsce)
+    const banke = bankError(); if (banke) errs.push(banke)
+    const ifsce = codeError(); if (ifsce) errs.push(ifsce)
     return errs
   }
 
@@ -543,7 +508,7 @@ export default function BecomeListenerPage() {
     if (errs.length > 0) {
       const fe: Record<string,string> = {}
       const ne = validateName(name); if (ne) fe.name = ne
-      const pe = validatePhone(phone); if (pe) fe.phone = pe
+      if (!phone) fe.phone = 'Add your verified mobile number first'
       const be = validateBio(bio); if (be) fe.bio = be
       if (tags.length === 0) fe.tags = 'Please select at least one topic'
       if (!avatarFile && !avatarUrl) fe.avatar = 'Please add a clear display photo of your face'
@@ -606,8 +571,8 @@ export default function BecomeListenerPage() {
       const bde = validateBirth(birthMonth, birthYear); if (bde) fe.birth = bde
       const re = validateRate(rate); if (re) fe.rate = re
       if (!accountHolder.trim()) fe.accountHolder = 'Enter the name exactly as on your bank account'
-      const banke = validateBank(bank); if (banke) fe.bank = banke
-      const ifsce = validateSortCode(ifsc); if (ifsce) fe.ifsc = ifsce
+      const banke = bankError(); if (banke) fe.bank = banke
+      const ifsce = codeError(); if (ifsce) fe.ifsc = ifsce
       setFieldErrors(fe)
       setShaking(true)
       setTimeout(() => setShaking(false), 500)
@@ -640,8 +605,9 @@ export default function BecomeListenerPage() {
           birthMonth: parseInt(birthMonth, 10),
           birthYear:  parseInt(birthYear, 10),
           account_holder_name: accountHolder.trim(),
+          payout_kind: payoutKind,
           bank:       bank.trim(),
-          ifsc:       ifsc.replace(/\D/g, ''),
+          ifsc:       ifsc.trim(),
           upi:        upi.trim(),
           avatar_url: avatarUrl || undefined,
           tagline_phrases: taglines,
@@ -690,57 +656,6 @@ export default function BecomeListenerPage() {
   // redirected to /auth (widget sign-in), and signed-in ones need the phone
   // pre-filled + OTP step skipped. Rendering the form early would flash the
   // now-dead in-form OTP UI.
-  // ── Sign-up page 2: no guaranteed earnings, not a job ────────────────────
-  if (guardChecked && showNoIncome) return (
-    <>
-      <style dangerouslySetInnerHTML={{ __html: S }} />
-      <div className="page">
-        <div className="topbar">
-          <button className="back" onClick={() => { setShowNoIncome(false); setShowLanding(true); window.scrollTo(0, 0) }} aria-label="Back">←</button>
-        </div>
-        <div className="hero-card" style={{marginBottom:16}}>
-          <h1>How Was Your Day is not a job 🙏</h1>
-          <p>Please read this in your language before you continue.</p>
-        </div>
-        <div style={{background:'white',border:'1.5px solid var(--border)',borderRadius:20,padding:'6px 18px',marginBottom:16}}>
-          {NO_INCOME_NOTICE.map(n => (
-            <div key={n.lang} lang={n.code} dir={n.rtl ? 'rtl' : 'ltr'} style={{padding:'12px 0',borderBottom:'1px solid #FFF6E8',textAlign:n.rtl ? 'right' : 'left'}}>
-              <div style={{fontSize:12,fontWeight:800,color:'var(--teal)',textTransform:'uppercase',letterSpacing:'.05em',marginBottom:4}} dir="ltr">{n.lang}</div>
-              <div style={{fontSize:15,color:'var(--navy)',fontWeight:600,lineHeight:1.65}}>{n.text}</div>
-            </div>
-          ))}
-        </div>
-        <div
-          className={`agree-box${noIncomeChecked ? ' checked' : ''}`}
-          onClick={() => setNoIncomeChecked(c => !c)}
-          role="checkbox"
-          aria-checked={noIncomeChecked}
-          tabIndex={0}
-          onKeyDown={e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setNoIncomeChecked(c => !c) } }}
-          style={{background:'white',border:`2px solid ${noIncomeChecked ? 'var(--orange)' : 'var(--border)'}`,borderRadius:16,padding:'18px 20px',marginBottom:20,display:'flex',gap:14,alignItems:'flex-start',cursor:'pointer'}}
-        >
-          <div style={{width:22,height:22,border:`2px solid ${noIncomeChecked ? 'var(--orange)' : 'var(--border)'}`,background:noIncomeChecked ? 'var(--orange)' : 'white',color:'white',borderRadius:6,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:15,marginTop:2}}>{noIncomeChecked ? '✓' : ''}</div>
-          <div style={{fontSize:14,color:'var(--navy)',fontWeight:700,lineHeight:1.6}}>
-            I understand that How Was Your Day is new, I may get few or no sessions, there is no minimum or guaranteed income, and How Was Your Day is not a job.
-          </div>
-        </div>
-        <button
-          className="btn"
-          disabled={!noIncomeChecked}
-          onClick={() => {
-            try { sessionStorage.setItem(NO_INCOME_ACK_KEY, '1') } catch { /* private mode */ }
-            setShowNoIncome(false)
-            setGuardChecked(false)
-            runAuthGuard()
-          }}
-        >
-          I understand — no guaranteed earnings, not a job →
-        </button>
-        <a href="/"><button className="btn-ghost" style={{marginTop:10}}>Not now</button></a>
-      </div>
-    </>
-  )
-
   // ── New onboarding landing page ──────────────────────────────────────────
   if (guardChecked && showLanding) return (
     <>
@@ -768,16 +683,9 @@ export default function BecomeListenerPage() {
 
         <div className="hero-card" style={{marginBottom:20}}>
           <h1>Before you apply 🎧</h1>
-          <p>Read this carefully. How Was Your Day listeners make a real difference — but this role is not for everyone.</p>
+          <p>Please read this before you apply. Listening well makes a real difference to people — and it isn&apos;t for everyone.</p>
         </div>
 
-        <div role="note" style={{background:'#FFF1F0',border:'2px solid #FF8A80',borderRadius:20,padding:'18px 20px',marginBottom:16}}>
-          <div style={{fontSize:17,fontWeight:900,color:'#B3261E',marginBottom:6}}>⚠️ Please read first</div>
-          <div style={{fontSize:15,color:'#5A2420',fontWeight:700,lineHeight:1.6}}>
-            How Was Your Day is very new and has very few users right now. You may get few or no sessions.
-            There is <u>no minimum and no guaranteed income</u>. <strong>How Was Your Day is not a job.</strong>
-          </div>
-        </div>
 
         <div className="landing-section">
           <h2>What How Was Your Day is</h2>
@@ -786,6 +694,7 @@ export default function BecomeListenerPage() {
             ['🎧', 'Active listening and empathy are your only tools. Reflect back what you hear. Hold space. Be present.'],
             ['💬', 'If a seeker specifically asks for advice AND you have direct lived experience, you may share carefully. Otherwise: listen.'],
             ['🌱', 'A safe space built on trust. Seekers are often vulnerable. That trust is everything.'],
+            ['🌍', 'Open to adults (18+) living in the UK, Ireland or elsewhere in Europe. Sessions are in English or another language you list, and earnings are paid in pounds sterling (GBP).'],
           ].map(([icon, text], i) => (
             <div key={i} className="landing-row"><span className="landing-icon">{icon}</span><span>{text}</span></div>
           ))}
@@ -796,8 +705,8 @@ export default function BecomeListenerPage() {
           {[
             ['✗', 'Not a therapy or counselling service. Do not diagnose, prescribe, or give clinical advice.'],
             ['✗', 'Not a sex chat, adult, or entertainment platform. Any such behaviour results in a permanent ban.'],
-            ['✗', 'Not a quick money scheme. Earnings depend entirely on how many seekers book you. No guaranteed income.'],
-            ['✗', 'Not anonymous for listeners. Your name and photo are visible to every seeker on the platform.'],
+            ['✗', 'Not employment. You would be an independent, self-employed peer supporter: you choose when you are online, sessions are not guaranteed, and you are responsible for your own tax (in the UK, through Self Assessment).'],
+            ['✗', 'Not anonymous for listeners. Your first name and photo are visible to seekers on the platform.'],
             ['✗', 'Not open to everyone. Every application is personally reviewed. We reject applications that don\'t reflect the right intent.'],
           ].map(([icon, text], i) => (
             <div key={i} className="not-row"><span className="landing-icon">{icon}</span><span>{text}</span></div>
@@ -808,7 +717,8 @@ export default function BecomeListenerPage() {
           <h2>Your identity on How Was Your Day</h2>
           {[
             ['👤', 'Seekers see: your real first name, your approved display photo, your bio, your education and your listed topics.'],
-            ['🔒', 'Only How Was Your Day sees (kept private): your bank details, your screening answers, and your camera selfie, which is used only to verify your identity and is never shown to seekers.'],
+            ['🔒', 'Only the How Was Your Day team sees (kept private): your mobile number, email, bank details, screening answers, and your camera selfie — a person on our team compares it with your display photo to confirm it is really you. It is never shown to seekers and is not used for automated face recognition.'],
+            ['🗂️', 'How we use, protect and delete this information, and your rights under UK and EU data protection law (GDPR), are set out in our Privacy Policy. You can ask for a copy, a correction or deletion at any time.'],
             ['📋', 'You cannot use a fake name, avatar, or stock photo. Every profile is reviewed before going live.'],
           ].map(([icon, text], i) => (
             <div key={i} className="landing-row"><span className="landing-icon">{icon}</span><span>{text}</span></div>
@@ -825,7 +735,7 @@ export default function BecomeListenerPage() {
         >
           <div className="agree-check">{agreementChecked ? '✓' : ''}</div>
           <div className="agree-text">
-            I have read and understood the above. I am applying because I genuinely want to support people — not for easy money. I will keep everything seekers share with me confidential and never contact them outside How Was Your Day. I agree to How Was Your Day&apos;s <a href="/terms" onClick={e => e.stopPropagation()} style={{color:'var(--teal)'}}>Terms of Service</a> and <a href="/privacy" onClick={e => e.stopPropagation()} style={{color:'var(--teal)'}}>Privacy Policy</a>.
+            I have read and understood the above. I am 18 or older and I am applying because I genuinely want to support people. I will keep everything seekers share with me confidential and never contact them outside How Was Your Day. I agree to the <a href="/terms" onClick={e => e.stopPropagation()} style={{color:'var(--teal)'}}>Terms of Service</a> and have read the <a href="/privacy" onClick={e => e.stopPropagation()} style={{color:'var(--teal)'}}>Privacy Policy</a>.
           </div>
         </div>
 
@@ -835,8 +745,9 @@ export default function BecomeListenerPage() {
           onClick={() => {
             try { sessionStorage.setItem('howwasyourday_listener_agreed', '1') } catch { /* private mode */ }
             setShowLanding(false)
-            setShowNoIncome(true)
+            setGuardChecked(false)
             window.scrollTo(0, 0)
+            runAuthGuard()
           }}
         >
           I agree — Continue to apply →
@@ -922,7 +833,7 @@ export default function BecomeListenerPage() {
         <div className="success">
           <div className="success-icon">🎉</div>
           <h2>Application submitted!</h2>
-          <p>We&apos;ll review your profile within 24 hours and let you know in the How Was Your Day app. Once approved, your profile goes live for seekers.</p>
+          <p>We&apos;ll review your profile within 24–48 hours and let you know in the How Was Your Day app. Once approved, your profile goes live for seekers.</p>
           <a href="/become-listener/status"><button className="btn" style={{marginTop:28}}>Check application status →</button></a>
         </div>
       </div>
@@ -949,7 +860,7 @@ export default function BecomeListenerPage() {
           <div className="hero-card">
             <h1>Apply to be a How Was Your Day listener 🎧</h1>
             <p>Three short steps: your public profile, your background, then payment details. Every application is reviewed before anyone goes live.</p>
-            <p style={{marginTop:10}}><strong>How payment works:</strong> you earn when seekers book paid sessions with you. You set your own rate and keep {Math.round((1 - LISTENER_SERVICE_FEE_RATE) * 100)}% of it on every paid session. How Was Your Day&apos;s {Math.round(LISTENER_SERVICE_FEE_RATE * 100)}% service fee supports the work of bringing seekers to How Was Your Day, secure payments, verification, safety and support — so you can focus on listening.</p>
+            <p style={{marginTop:10}}><strong>How payment works:</strong> you earn when seekers choose you for a paid session. You set your own rate and keep {Math.round((1 - LISTENER_SERVICE_FEE_RATE) * 100)}% of it on every paid session. How Was Your Day&apos;s {Math.round(LISTENER_SERVICE_FEE_RATE * 100)}% service fee supports the work of bringing seekers to How Was Your Day, secure payments, verification, safety and support — so you can focus on listening.</p>
             <div className="earn-row">
               <div className="earn-item"><div className="amount">{formatRate(MIN_LISTENER_RATE)}+</div><div className="label">per minute (you choose)</div></div>
               <div className="earn-item"><div className="amount">{Math.round((1 - LISTENER_SERVICE_FEE_RATE) * 100)}%</div><div className="label">of your rate you keep on paid sessions</div></div>
@@ -1005,23 +916,21 @@ export default function BecomeListenerPage() {
             />
             {fieldErrors.name && <span className="field-err">{fieldErrors.name}</span>}
 
-            <label className="lbl">Mobile number (UK)</label>
+            <label className="lbl">Mobile number <span style={{fontWeight:500,color:'var(--gray)'}}>— private, never shown to seekers</span></label>
             <input
               className={`input${fieldErrors.phone ? ' err' : ''}`}
               type="tel"
-              inputMode="numeric"
-              maxLength={13}
-              placeholder="07700 900123"
+              placeholder="Verified at sign-in"
               value={phone}
               disabled={otpVerified}
-              onChange={e => { setPhone(e.target.value.replace(/\D/g,'')); if (fieldErrors.phone) setFieldErrors(f => ({...f, phone: ''})) }}
+              readOnly
             />
             {fieldErrors.phone && <span className="field-err">{fieldErrors.phone}</span>}
 
             {/* Phone is verified at sign-in via the MSG91 widget — show badge only. */}
-            {digits().length === 10 && (
+            {phone && (
               <div style={{background:'#F0FFF4',border:'1.5px solid #34C759',borderRadius:12,padding:'10px 14px',marginBottom:16,fontSize:14,fontWeight:700,color:'#276749'}}>
-                {'✓'} Phone verified: +44 {digits()}
+                {'✓'} Phone verified: {phone}
               </div>
             )}
 
@@ -1193,10 +1102,10 @@ export default function BecomeListenerPage() {
             </select>
             {fieldErrors.occupation && <span className="field-err">{fieldErrors.occupation}</span>}
 
-            <label className="lbl">Where in the UK</label>
+            <label className="lbl">Where you live</label>
             <select className={`input${fieldErrors.stateName ? ' err' : ''}`} value={stateName} onChange={e => { setStateName(e.target.value); setFieldErrors(f => ({...f, stateName: ''})) }}>
               <option value="">Select…</option>
-              {UK_REGIONS.map(o => <option key={o} value={o}>{o}</option>)}
+              {LISTENER_LOCATIONS.map(o => <option key={o} value={o}>{o}</option>)}
             </select>
             {fieldErrors.stateName && <span className="field-err">{fieldErrors.stateName}</span>}
 
@@ -1278,7 +1187,7 @@ export default function BecomeListenerPage() {
         {step === 3 && (
           <div className={shaking ? 'shake' : ''}>
             <div className="section-title">Rate & payment details</div>
-            <p className="section-sub">Set your rate and add your payout details. Earnings transferred within 3 business days.</p>
+            <p className="section-sub">Set your rate and add the bank account your earnings are paid to. Earnings are in pounds sterling (GBP); payouts are sent within 3 business days of your request.</p>
 
             {step3Errors.length > 0 && (
               <div className="errors-list">
@@ -1402,30 +1311,74 @@ export default function BecomeListenerPage() {
               : <span style={{fontSize:12,color:'#8F9BB0',marginTop:2,display:'block'}}>Must match your bank records exactly — used to verify payouts</span>
             }
 
-            <label className="lbl">Account number (8 digits) <span style={{color:'#c0392b'}}>*</span></label>
-            <input
-              className={`input${fieldErrors.bank ? ' err' : ''}`}
-              type="text"
-              inputMode="numeric"
-              placeholder="12345678"
-              value={bank}
-              onChange={e => { setBank(e.target.value.replace(/\D/g,'')); if (fieldErrors.bank) setFieldErrors(f => ({...f, bank: ''})) }}
-            />
-            {fieldErrors.bank && <span className="field-err">{fieldErrors.bank}</span>}
-
-            <label className="lbl">Sort code <span style={{color:'#c0392b'}}>*</span></label>
-            <input
-              className={`input${fieldErrors.ifsc ? ' err' : ''}`}
-              type="text"
-              placeholder="12-34-56"
-              inputMode="numeric"
-              value={ifsc}
-              onChange={e => { setIfsc(e.target.value.replace(/[^\d-]/g, '').slice(0, 8)); if (fieldErrors.ifsc) setFieldErrors(f => ({...f, ifsc: ''})) }}
-            />
-            {fieldErrors.ifsc && <span className="field-err">{fieldErrors.ifsc}</span>}
+            <label className="lbl">Where is your bank account? <span style={{color:'#c0392b'}}>*</span></label>
+            <div className="tag-grid" role="radiogroup" aria-label="Bank account type">
+              {([['uk', 'UK bank account'], ['iban', 'Ireland, France or elsewhere in Europe (IBAN)']] as const).map(([k, label]) => (
+                <button key={k} type="button" role="radio" aria-checked={payoutKind === k} className={`tag-chip${payoutKind === k ? ' sel' : ''}`}
+                  onClick={() => { if (payoutKind !== k) { setPayoutKind(k); setBank(''); setIfsc(''); setFieldErrors(f => ({...f, bank: '', ifsc: ''})) } }}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            {payoutKind === 'uk' ? (
+              <>
+                <label className="lbl">Account number (8 digits) <span style={{color:'#c0392b'}}>*</span></label>
+                <input
+                  className={`input${fieldErrors.bank ? ' err' : ''}`}
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  placeholder="12345678"
+                  value={bank}
+                  onChange={e => { setBank(e.target.value.replace(/\D/g,'').slice(0, 8)); if (fieldErrors.bank) setFieldErrors(f => ({...f, bank: ''})) }}
+                />
+                {fieldErrors.bank && <span className="field-err">{fieldErrors.bank}</span>}
+                <label className="lbl">Sort code <span style={{color:'#c0392b'}}>*</span></label>
+                <input
+                  className={`input${fieldErrors.ifsc ? ' err' : ''}`}
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  placeholder="12-34-56"
+                  value={ifsc}
+                  onChange={e => { setIfsc(e.target.value.replace(/[^\d-]/g, '').slice(0, 8)); if (fieldErrors.ifsc) setFieldErrors(f => ({...f, ifsc: ''})) }}
+                />
+                {fieldErrors.ifsc && <span className="field-err">{fieldErrors.ifsc}</span>}
+              </>
+            ) : (
+              <>
+                <label className="lbl">IBAN <span style={{color:'#c0392b'}}>*</span></label>
+                <input
+                  className={`input${fieldErrors.bank ? ' err' : ''}`}
+                  type="text"
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  placeholder="IE29 AIBK 9311 5212 3456 78"
+                  value={bank}
+                  onChange={e => { setBank(e.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 42)); if (fieldErrors.bank) setFieldErrors(f => ({...f, bank: ''})) }}
+                />
+                {fieldErrors.bank && <span className="field-err">{fieldErrors.bank}</span>}
+                <label className="lbl">BIC / SWIFT code <span style={{color:'#c0392b'}}>*</span></label>
+                <input
+                  className={`input${fieldErrors.ifsc ? ' err' : ''}`}
+                  type="text"
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  placeholder="AIBKIE2D"
+                  value={ifsc}
+                  onChange={e => { setIfsc(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 11)); if (fieldErrors.ifsc) setFieldErrors(f => ({...f, ifsc: ''})) }}
+                />
+                {fieldErrors.ifsc && <span className="field-err">{fieldErrors.ifsc}</span>}
+                <p style={{fontSize:13,color:'var(--gray)',margin:'-4px 0 12px',lineHeight:1.5}}>
+                  Earnings are paid in pounds sterling (GBP). Your bank converts them to euros (or your currency) and may charge a fee for receiving an international payment.
+                </p>
+              </>
+            )}
 
             <div className="disclaimer">
-              <p>⚠️ <strong>Important:</strong> How Was Your Day is a peer support platform. By applying, you confirm you are sharing personal lived experience only — not providing clinical advice, therapy, or counseling of any kind.</p>
+              <p>⚠️ <strong>Important:</strong> How Was Your Day is a peer support platform. By applying, you confirm you are sharing personal lived experience only — not providing clinical advice, therapy, or counselling of any kind.</p>
             </div>
             {error && <div className="error-box">{error}</div>}
             <button className="btn" onClick={submit} disabled={loading}>

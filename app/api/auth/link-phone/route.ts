@@ -5,10 +5,11 @@ import { ensureUserRow } from '@/lib/ensure-user-row'
 import { suspensionStatus } from '@/lib/suspension'
 import { verifyMsg91Token, findAuthUserIdByPhone, isBannedPhone } from '@/lib/msg91'
 import { logger } from '@/lib/logger'
+import { parsePhoneNumberFromString } from 'libphonenumber-js/min'
 
 export const dynamic = 'force-dynamic'
 
-// POST /api/auth/link-phone { token } — add a verified UK mobile number to the
+// POST /api/auth/link-phone { token } — add a verified mobile number (any country) to the
 // SIGNED-IN account (someone who signed in by email). PROJECT.md §8.1.
 // Identity comes from the session cookie; the phone comes from MSG91's
 // verifyAccessToken response, NEVER from the request body.
@@ -70,7 +71,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Could not save your number. Please try again.' }, { status: 500 })
   }
 
-  const { error: rowErr } = await ensureUserRow(admin, { id: user.id, phone: e164, phoneVerified: true, accountCountry: 'GB' })
+  const { error: rowErr } = await ensureUserRow(admin, { id: user.id, phone: e164, phoneVerified: true, accountCountry: parsePhoneNumberFromString(e164)?.country ?? null })
   if (rowErr) logger.error('link-phone: auth phone set but users row did not update', { userId: user.id })
   // Refresh the cookie session so user.phone is current on the next request.
   await sb.auth.refreshSession().catch(() => {})

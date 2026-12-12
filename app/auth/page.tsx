@@ -459,16 +459,15 @@ export default function AuthPage() {
   }, [countdown])
 
   // Start on the visitor's own country when the browser says where they are
-  // (en-US → United States); the UK otherwise. Listeners adding the mobile they
-  // need stay on the UK (PROJECT.md §14: listeners live in the UK).
+  // (en-US → United States); the UK otherwise. Listeners too — they can live
+  // in the UK, Ireland or elsewhere in Europe.
   useEffect(() => {
-    if (isListenerMode) { setCountry(DEFAULT_COUNTRY); return }
     try {
       const region = new Intl.Locale(navigator.language).maximize().region
       const hit = region && COUNTRIES.find(c => c.code === region)
       if (hit) setCountry(hit)
     } catch { /* keep the UK */ }
-  }, [isListenerMode])
+  }, [])
 
   // Close country dropdown on outside click or Escape
   useEffect(() => {
@@ -896,7 +895,7 @@ export default function AuthPage() {
               <p className="subtitle">
                 {linkKind === 'phone'
                   ? linkRequired
-                    ? 'Listeners need a verified UK mobile number — it’s for payouts and safety. Seekers never see it.'
+                    ? 'Listeners need a verified mobile number, from any country — it’s for payouts and safety. Seekers never see it.'
                     : 'So you can also sign in with a code by text. Listeners never see it.'
                   : 'So you can also sign in with a code by email, and get back into your account if you change phone. Listeners never see it.'}
               </p>

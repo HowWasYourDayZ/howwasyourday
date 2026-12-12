@@ -1,7 +1,7 @@
 # Sign-in: email code + mobile code, one account (2026-12-12)
 
 Owner decision (PROJECT.md §8.1): How Was Your Day signs people in with a **one-time code**, either
-to their **email** or to their **UK mobile**. There are no passwords. Whichever one a person signs in with,
+to their **email** or to their **mobile** (any country). There are no passwords. Whichever one a person signs in with,
 `/auth` then asks for the other one and adds it to the **same** account, so they can sign in either way later.
 
 | | Email code | Mobile code |

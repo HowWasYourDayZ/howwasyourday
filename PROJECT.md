@@ -106,7 +106,7 @@ How Was Your Day is a **PEER SUPPORT** platform. It is not a mental health, clin
 
 ## 4. Who Uses How Was Your Day
 
-**Launch market: the United Kingdom only** (decided 2026-10-25). Seekers and listeners are UK-based adults (18+). See §14.
+**Launch market: the United Kingdom only** (decided 2026-10-25). Seekers are UK-based adults (18+); listeners may live in the UK, Ireland or elsewhere in Europe (owner decision 2026-12-12). See §14.
 
 ### Seekers (book sessions)
 - UK adults, ~22–45 at launch.
@@ -168,7 +168,7 @@ All money is **GBP**, stored and computed as **integer pence** (see `CLAUDE.md`,
 | Path | Access scope | Notes |
 |---|---|---|
 | `/` | Public | Landing / conversion |
-| `/auth` | Public | Email **or** UK mobile → one-time code; then a step to add the other one |
+| `/auth` | Public | Email **or** mobile (any country) → one-time code; then a step to add the other one |
 | `/talk` | Public → authenticated | Instant: matches an online listener now |
 | `/browse` | Public → authenticated seekers | Listener cards; request a session with anyone online now |
 | `/listener/[id]` | Public → authenticated seekers | Single profile: instant request **and** next available slots |
@@ -194,7 +194,7 @@ All money is **GBP**, stored and computed as **integer pence** (see `CLAUDE.md`,
    - Adding an email: Supabase email-change code (`updateUser({email})` → `verifyOtp type:'email_change'`) via `/api/auth/link-email`.
    - If that email or number already belongs to another account, we refuse (no automatic merging); the person can sign in with it instead.
 4. **The listener/seeker sees only the first name the user chooses** — never the email or phone number. Email is used for sign-in, account recovery and service messages only; phone for sign-in, payouts and safety contact.
-5. Listeners need **both**: a **verified UK mobile number** before they can apply/go live (payout and safety contact), and are asked for an email the same way (strongly encouraged, needed for account recovery).
+5. Listeners need **both**: a **verified mobile number (any country)** before they can apply/go live (payout and safety contact), and are asked for an email the same way (strongly encouraged, needed for account recovery).
 6. Google sign-in is **not offered**. The old Google code (`/auth/callback`, `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED`) stays dormant and must stay off.
 
 ### 8.2 Seeker workflow
@@ -264,7 +264,7 @@ No other session states may exist. Any new state requires updating this file fir
 
 ## 10. Non-Negotiable Product Principles
 
-1. **Low-friction sign-in.** A one-time code to your email or UK mobile — no passwords. Mobile-first. (2026-12-12; replaces Google + phone.)
+1. **Low-friction sign-in.** A one-time code to your email or mobile — no passwords. Mobile-first. (2026-12-12; replaces Google + phone.)
 2. **Session-based, not open-ended.** 8, 16 or 32-minute blocks. No meter anxiety.
 3. **Every session is paid; nothing is charged for time not used.** No free sessions. Pro-rata for early ends; full refund if nobody connects.
 4. **Wallet refundable anytime.** Trust driver.
@@ -309,11 +309,11 @@ If a user appears to be in crisis, surface these and do not attempt to handle th
 
 ## 14. Geographic Strategy (decided 2026-10-25)
 
-**Launch: United Kingdom only — UK listeners and UK seekers.**
+**Launch: seekers in the United Kingdom; listeners from the UK, Ireland or elsewhere in Europe** (listener side widened 2026-12-12).
 
-- Sign-in accepts a mobile number from **any country** (owner decision 2026-12-12; MSG91 delivers worldwide) or any email address, but the service, prices and Terms are for people in the UK. **Listeners** still need a verified **UK** mobile (the application form checks it).
+- Sign-in accepts a mobile number from **any country** (owner decision 2026-12-12; MSG91 delivers worldwide) or any email address, but the service, prices and Terms are for people in the UK. **Listeners** need a verified mobile from any country (2026-12-12).
 - One price list in GBP; no country-based pricing.
-- Listeners must live in the UK (identity, payouts, and UK safeguarding expectations).
+- Listeners may live in the UK, Ireland or elsewhere in Europe (owner decision 2026-12-12). They are independent, self-employed peer supporters responsible for their own tax; earnings are paid in GBP to a UK account (sort code) or an IBAN + BIC (`lib/payout-details.ts`). Crisis signposting in sessions stays UK (seekers are in the UK). Open item: UK/EU platform reporting rules (HMRC digital platform reporting / EU DAC7) may require collecting each listener's tax ID, date of birth and address and reporting earnings yearly — owner to confirm with an accountant before payouts scale.
 - Crisis resources are UK ones (§12).
 - **EU later:** the code already has groundwork from the first UK/EU pass (EU phone codes, EU GDPR wording, findahelpline.com). Expanding to the EU needs: an EU representative (GDPR Art. 27), EU payment/VAT handling, local crisis lines per country, and a decision on listener supply. Do not market to EU users until then.
 - Pages and copy for other markets are out of scope for HWYD and have been removed.
@@ -327,7 +327,7 @@ These come from the legacy app's live usage in another market. Treat them as hyp
 ### The core mechanism that drove paid repeat usage
 A single legacy-app listener ("Listener A") earned a large share of one seeker's spend over two days. The seeker ("Seeker B") had tried other listeners and rejected them; he paid specifically for one person who genuinely engaged. His stated reason: "no one else actually listens."
 
-**What this means for the product:** people do not pay for access to listeners. They pay for a specific human who makes them feel genuinely heard. The loop is *discover the right listener → feel heard → return and pay repeatedly*. This is a relationship marketplace, not a commodity chat marketplace. **Scheduled sessions serve this loop** — a seeker can book the listener who helped them — but must stay within §10.7 (no auto-recurring bookings).
+**What this means for the product:** people do not pay for access to listeners. They pay for a specific human who makes them feel genuinely heard. The loop is *discover the right listener → feel heard → return and pay repeatedly*. This is a relationship marketplace, not a commodity chat marketplace. (Scheduling was switched off on 2026-12-12 — §8.4. Returning to the same listener now happens through Talk now / browse when they are online.)
 
 ### The supply-side fraud problem (highest priority risk)
 Some listeners accepted calls and then said nothing, to earn per-minute fees. A seeker who meets a silent listener blames the platform. It is detectable (very short or silent sessions). **Monitor and act on it before scaling acquisition.** With no free trial, a silent first paid session is even more damaging.

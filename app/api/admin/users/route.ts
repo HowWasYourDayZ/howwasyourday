@@ -1,4 +1,5 @@
 import { formatGBP } from '@/lib/money'
+import { isValidIban, isValidBic, normaliseIban, normaliseBic } from '@/lib/payout-details'
 import { NextRequest, NextResponse } from 'next/server'
 import Razorpay from 'razorpay'
 import { selfieSignedUrls, selfieTakenAt, archiveSelfie } from '@/lib/selfie-storage'
@@ -912,15 +913,18 @@ export async function PATCH(req: NextRequest) {
         // created due to the account_holder_name column-missing bug (INSERT).
         const updates: Record<string, string | null> = {}
         const holderName = typeof body.account_holder_name === 'string' ? body.account_holder_name.trim() : null
-        const bankAcc    = typeof body.bank_account        === 'string' ? body.bank_account.trim() : null
-        const ifsc       = typeof body.ifsc_code           === 'string' ? body.ifsc_code.trim().toUpperCase() : null
+        // UK: 8-digit account + 6-digit sort code. Elsewhere: IBAN + BIC (lib/payout-details.ts).
+        const rawAcc     = typeof body.bank_account        === 'string' ? body.bank_account.trim() : null
+        const rawCode    = typeof body.ifsc_code           === 'string' ? body.ifsc_code.trim() : null
+        const bankAcc    = rawAcc === null ? null : /^[\d\s-]+$/.test(rawAcc) ? rawAcc.replace(/\D/g, '') : normaliseIban(rawAcc)
+        const ifsc       = rawCode === null ? null : /^[\d\s-]+$/.test(rawCode) ? rawCode.replace(/\D/g, '') : normaliseBic(rawCode)
         const upi        = typeof body.upi_id              === 'string' ? body.upi_id.trim() : null
         // Format validation
-        if (bankAcc !== null && bankAcc !== '' && !/^\d{9,18}$/.test(bankAcc)) {
-          return NextResponse.json({ error: 'Bank account must be 9–18 digits.' }, { status: 400 })
+        if (bankAcc !== null && bankAcc !== '' && !/^\d{8}$/.test(bankAcc) && !isValidIban(bankAcc)) {
+          return NextResponse.json({ error: 'Account must be an 8-digit UK account number or a valid IBAN.' }, { status: 400 })
         }
-        if (ifsc !== null && ifsc !== '' && !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc)) {
-          return NextResponse.json({ error: 'Invalid IFSC code (expected format: XXXX0XXXXXXX).' }, { status: 400 })
+        if (ifsc !== null && ifsc !== '' && !/^\d{6}$/.test(ifsc) && !isValidBic(ifsc)) {
+          return NextResponse.json({ error: 'Code must be a 6-digit UK sort code or a BIC / SWIFT code.' }, { status: 400 })
         }
         if (upi !== null && upi !== '' && !upi.includes('@')) {
           return NextResponse.json({ error: 'UPI ID must contain @.' }, { status: 400 })
