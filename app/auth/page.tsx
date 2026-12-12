@@ -42,7 +42,7 @@ const widgetConfigured = Boolean(WIDGET_ID && TOKEN_AUTH)
 // Email one-time codes: on once Supabase email OTP + Resend SMTP are set up
 // (docs/EMAIL_OTP.md). Code length = Supabase Auth "Email OTP length".
 const emailEnabled = process.env.NEXT_PUBLIC_EMAIL_OTP_ENABLED === 'true'
-const EMAIL_OTP_LEN = Math.max(6, Math.min(10, Number(process.env.NEXT_PUBLIC_EMAIL_OTP_LENGTH) || 8))
+const EMAIL_OTP_LEN = Math.max(6, Math.min(10, Number(process.env.NEXT_PUBLIC_EMAIL_OTP_LENGTH) || 6))
 // Google sign-in was dropped (2026-12-12). Kept only as a transitional fallback
 // while email codes are not configured; never shown alongside email.
 const googleEnabled = process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === 'true' && !emailEnabled

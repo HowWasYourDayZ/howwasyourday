@@ -34,8 +34,9 @@ Rules the routes enforce:
    sender `no-reply@howwasyourday.live`, sender name `How Was Your Day`.
    (Without custom SMTP, Supabase sends only a couple of emails an hour.)
 3. **Supabase → Authentication → Sign In / Providers → Email:** Email provider **on**, "Confirm email"
-   **on**, "Enable magic links and email OTP" **on**. **Email OTP length = 8** (the app's default since
-   2026-12-12). If you change it, set `NEXT_PUBLIC_EMAIL_OTP_LENGTH` in Vercel to the same number.
+   **on**, "Enable magic links and email OTP" **on**. **Email OTP length = 6** — the same as the MSG91
+   widget, so every code is 6 digits (owner decision 2026-12-12; Supabase's minimum is 6, so 5 is impossible).
+   If you ever change it, set `NEXT_PUBLIC_EMAIL_OTP_LENGTH` in Vercel to the same number.
 4. **Supabase → Authentication → Emails → Templates** (direct link:
    `https://supabase.com/dashboard/project/<project-ref>/auth/templates`). Three templates must show the
    code, `{{ .Token }}`, and must NOT contain a link:
@@ -50,7 +51,7 @@ Rules the routes enforce:
    per-IP limits are shared by everyone. Raise "token verifications" and "sign-ups and sign-ins" to at least
    300 per 5 minutes, and "emails sent" to the hourly volume you expect (for example 100).
 6. **Vercel → Settings → Environment Variables (Production):** `NEXT_PUBLIC_EMAIL_OTP_ENABLED=true`
-   (and `NEXT_PUBLIC_EMAIL_OTP_LENGTH` if not 8). Redeploy.
+   (and `NEXT_PUBLIC_EMAIL_OTP_LENGTH` only if not 6). Redeploy.
 7. **Test** on https://www.howwasyourday.live/auth: sign in with an email, enter the code, set a name, then
    add a mobile on the next step (or skip). Sign out and sign in again with the other one: it must be the
    same account (same name, same wallet).
