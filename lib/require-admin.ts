@@ -63,41 +63,47 @@ export function dbUserIdOrNull(userId: string): string | null {
 
 const normalizePhone = (p: string | null | undefined) => (p ?? '').replace(/\D/g, '')
 
-// ── Multi-admin accounts ──────────────────────────────────────────────
-// Each admin logs in with their own phone + their own PIN (same two-step
-// flow). Configured via env vars ONLY (CLAUDE.md rule — no identities in
-// code or DB):
-//   ADMIN_PHONE + ADMIN_PIN           — the original/primary admin (legacy pair)
-//   ADMIN_ACCOUNTS="phone:pin,phone:pin,…" — additional admins
-// Format only — NEVER put a real number or PIN here. Per CLAUDE.md, admin
-// identities live in env vars exclusively; this repo is public.
-//   ADMIN_ACCOUNTS="<E.164 phone>:<pin>,<E.164 phone>:<pin>"
-type AdminAccount = { phone: string; pin: string }
+// ── Admin accounts (owner decision 2026-12-12: OTP sign-in + personal PIN) ──
+// An admin signs in like everyone else — a one-time code to their phone or
+// email (/auth?redirect=/admin) — and then enters their own PIN on /admin.
+// No Google, no passwords. Configured via env vars ONLY (CLAUDE.md: admin
+// identities never in code, DB or UI):
+//   ADMIN_ACCOUNTS="<contact>:<pin>,<contact>:<pin>,…"
+//      <contact> = an E.164 phone (+447700900123) OR an email address. One
+//      person may have two entries (their phone AND their email, same PIN).
+//   ADMIN_PHONE / ADMIN_EMAIL + ADMIN_PIN — the primary admin (the owner);
+//      only the primary admin sees owner-only data such as chat transcripts.
+// A PIN is ALWAYS required: an admin with no PIN configured is refused
+// (fail closed), so a stolen email inbox or SIM alone never opens /admin.
+type AdminAccount = { phone?: string; email?: string; pin: string }
+
+const normalizeEmail = (e: string | null | undefined) => (e ?? '').trim().toLowerCase()
 
 function adminAccounts(): AdminAccount[] {
   const list: AdminAccount[] = []
-  if (process.env.ADMIN_PHONE && process.env.ADMIN_PIN) {
-    list.push({ phone: normalizePhone(process.env.ADMIN_PHONE), pin: process.env.ADMIN_PIN })
-  }
+  const primaryPin = process.env.ADMIN_PIN?.trim()
+  if (process.env.ADMIN_PHONE && primaryPin) list.push({ phone: normalizePhone(process.env.ADMIN_PHONE), pin: primaryPin })
+  if (process.env.ADMIN_EMAIL && primaryPin) list.push({ email: normalizeEmail(process.env.ADMIN_EMAIL), pin: primaryPin })
   for (const entry of (process.env.ADMIN_ACCOUNTS || '').split(',')) {
     const sep = entry.lastIndexOf(':')
     if (sep <= 0) continue
-    const phone = normalizePhone(entry.slice(0, sep))
+    const contact = entry.slice(0, sep).trim()
     const pin   = entry.slice(sep + 1).trim()
-    if (phone && pin) list.push({ phone, pin })
+    if (!contact || !pin) continue
+    if (contact.includes('@')) list.push({ email: normalizeEmail(contact), pin })
+    else if (normalizePhone(contact)) list.push({ phone: normalizePhone(contact), pin })
   }
   return list
 }
 
-// "Primary admin" = whoever authenticated with the phone in ADMIN_PHONE
-// specifically (the "original/primary admin" pair, per the comment above) —
-// not any of the additional ADMIN_ACCOUNTS entries, and not the shared
-// ADMIN_SECRET/password path, which can't be tied to one person. Used to
-// gate features that should be visible to the owner only (e.g. reading raw
-// session transcripts) and hidden from every other admin.
-function isPrimaryPhone(phone: string): boolean {
-  const primary = process.env.ADMIN_PHONE
-  return !!primary && normalizePhone(phone) === normalizePhone(primary)
+// "Primary admin" = the owner: signed in with ADMIN_PHONE or ADMIN_EMAIL —
+// never an ADMIN_ACCOUNTS entry and never the shared ADMIN_SECRET path. Gates
+// owner-only features (e.g. reading raw session transcripts).
+function isPrimaryAccount(a: AdminAccount): boolean {
+  const pPhone = process.env.ADMIN_PHONE, pEmail = process.env.ADMIN_EMAIL
+  if (a.phone && pPhone && a.phone === normalizePhone(pPhone)) return true
+  if (a.email && pEmail && a.email === normalizeEmail(pEmail)) return true
+  return false
 }
 
 export async function requireAdmin(req: Request) {
@@ -149,15 +155,16 @@ export async function requireAdmin(req: Request) {
     return { error: 'Unauthenticated', code: 'UNAUTHENTICATED', status: 401 as const, user: null }
   }
 
-  const adminEmail = process.env.ADMIN_EMAIL
-
   // ── Step 2: identity check (env vars first — no DB dependency) ──────────────
-  // Any configured admin account's phone qualifies (primary + ADMIN_ACCOUNTS).
-  const matchedAccount = user.phone
-    ? adminAccounts().find(a => a.phone === normalizePhone(user.phone)) ?? null
-    : null
-  const isAdminByPhone = matchedAccount !== null
-  const isAdminByEmail = !!(adminEmail && user.email && user.email === adminEmail)
+  // The verified phone or verified email on the session must match an entry.
+  const userPhone = normalizePhone(user.phone)
+  const userEmail = user.email && user.email_confirmed_at ? normalizeEmail(user.email) : ''
+  const accounts = adminAccounts()
+  const matchedAccount =
+    (userPhone && accounts.find(a => a.phone === userPhone)) ||
+    (userEmail && accounts.find(a => a.email === userEmail)) || null
+  const isAdminByPhone = !!(matchedAccount && matchedAccount.phone)
+  const isAdminByEmail = !!(matchedAccount && matchedAccount.email)
 
   let isAdminByDB = false
   try {
@@ -196,10 +203,14 @@ export async function requireAdmin(req: Request) {
   }
 
   // ── Step 3: PIN check (only for confirmed Supabase-session admins) ───────────
-  // Phone-matched admins verify against their OWN account PIN; email/DB admins
-  // fall back to the primary ADMIN_PIN as before.
-  const requiredPin = matchedAccount?.pin ?? process.env.ADMIN_PIN
-  if (requiredPin) {
+  // Env-matched admins verify against their OWN PIN; DB-flagged admins use the
+  // primary ADMIN_PIN. No PIN configured → refused (fail closed).
+  const requiredPin = matchedAccount?.pin ?? process.env.ADMIN_PIN?.trim()
+  if (!requiredPin) {
+    logger.error('requireAdmin: admin has no PIN configured — refusing (set ADMIN_PIN / ADMIN_ACCOUNTS)', { userId: user.id })
+    return { error: 'Admin PIN not configured', code: 'PIN_NOT_CONFIGURED', status: 403 as const, user: null }
+  }
+  {
     const key = `admin-pin:${user.id}`
     if (await isRateLimitedAsync(key, FAILED_AUTH_LIMIT, FAILED_AUTH_WINDOW_MS)) {
       return { error: 'Too many attempts. Please wait.', code: 'PIN_RATE_LIMITED', status: 429 as const, user: null }
@@ -214,6 +225,6 @@ export async function requireAdmin(req: Request) {
 
   return {
     error: null, code: null, status: 200 as const, user,
-    isPrimaryAdmin: matchedAccount ? isPrimaryPhone(matchedAccount.phone) : false,
+    isPrimaryAdmin: matchedAccount ? isPrimaryAccount(matchedAccount) : false,
   }
 }

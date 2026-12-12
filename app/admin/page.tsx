@@ -325,6 +325,8 @@ export default function AdminPage() {
   // anything the client already knows, always read back from the server.
   const [isPrimaryAdmin, setIsPrimaryAdmin] = useState(false)
   const [denied, setDenied] = useState(false)
+  // Why access was denied — drives the message on the denied screen.
+  const [deniedReason, setDeniedReason] = useState<'not_admin' | 'pin_not_configured' | 'network'>('not_admin')
 
   // On mount: require a valid Supabase session (OTP login) — no phone+PIN header bypass.
   // Admin flow: sign in via the normal app OTP flow → come back to /admin → enter PIN.
@@ -332,7 +334,12 @@ export default function AdminPage() {
     async function init() {
       try {
         const sb = createClient()
-        const { data: { user } } = await sb.auth.getUser()
+        const { data: { user }, error: authError } = await sb.auth.getUser()
+        // Transient auth/network failure: the session may still be valid — offer a retry,
+        // never treat it as "signed out" (CLAUDE.md getUser() rule).
+        if (authError && authError.name !== 'AuthSessionMissingError') {
+          setDeniedReason('network'); setAuthChecking(false); setDenied(true); return
+        }
         if (!user) { setAuthChecking(false); setDenied(true); return }
 
         // Set authUser early — the denied/PIN screens both need it to branch correctly.
@@ -376,17 +383,20 @@ export default function AdminPage() {
             setPinRequired(true)
             setAuthChecking(false)
           } else {
-            // NOT_ADMIN or similar — show "Access Denied" (authUser is set → right branch)
+            // NOT_ADMIN / PIN_NOT_CONFIGURED — show "Access Denied" (authUser is set → right branch)
+            setDeniedReason(body.code === 'PIN_NOT_CONFIGURED' ? 'pin_not_configured' : 'not_admin')
             setAuthChecking(false)
             setDenied(true)
           }
         } else {
-          // Network error or 5xx — show denied
+          // Network error or 5xx — show denied with a retry
+          setDeniedReason('network')
           setAuthUser(u)
           setAuthChecking(false)
           setDenied(true)
         }
       } catch {
+        setDeniedReason('network')
         setAuthChecking(false)
         setDenied(true)
       }
@@ -603,7 +613,7 @@ export default function AdminPage() {
       if (res.status === 401) { setAuthUser(null); setDenied(true); return }
       if (res.status === 403) {
         const body = await res.json().catch(() => ({}))
-        if (body.code === 'PIN_REQUIRED') { setPinRequired(true) } else { setAuthUser(null); setDenied(true) }
+        if (body.code === 'PIN_REQUIRED') { setPinRequired(true) } else { setDeniedReason(body.code === 'PIN_NOT_CONFIGURED' ? 'pin_not_configured' : 'not_admin'); setDenied(true) }
         return
       }
       if (res.status === 429) { showToast('Too many requests — please wait a moment'); return }
@@ -998,13 +1008,37 @@ export default function AdminPage() {
       <style dangerouslySetInnerHTML={{ __html: S }} />
       <div style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:'100vh',fontFamily:'Karla,sans-serif',background:'#FFF6E8',padding:'20px'}}>
         {authUser ? (
-          // Logged in but not admin
+          // Logged in but not admin (or admin PIN not set up, or a network failure)
           <div style={{textAlign:'center',padding:'40px 24px',maxWidth:380}}>
-            <div style={{fontSize:48,marginBottom:16}}>🔒</div>
-            <h2 style={{fontSize:22,fontWeight:900,color:'#172B4D',marginBottom:10}}>Access Denied</h2>
-            <p style={{fontSize:15,color:'#4A5A73',fontWeight:600,lineHeight:1.7}}>
-              Your account does not have admin access.
+            <div style={{fontSize:48,marginBottom:16}}>{deniedReason === 'network' ? '📡' : '🔒'}</div>
+            <h2 style={{fontSize:22,fontWeight:900,color:'#172B4D',marginBottom:10}}>
+              {deniedReason === 'network' ? 'Could not check access' : 'Access Denied'}
+            </h2>
+            <p style={{fontSize:15,color:'#4A5A73',fontWeight:600,lineHeight:1.7,marginBottom:24}}>
+              {deniedReason === 'network'
+                ? 'The connection failed while checking your admin access. Please try again.'
+                : deniedReason === 'pin_not_configured'
+                  ? 'This account is on the admin list, but no admin PIN is configured on the server yet, so access stays locked. Set the PIN in the hosting environment variables and redeploy.'
+                  : 'The account you are signed in with does not have admin access. Sign in with your admin mobile number or email instead.'}
             </p>
+            {deniedReason === 'network' && (
+              <button
+                onClick={() => window.location.reload()}
+                style={{display:'block',width:'100%',padding:'14px',background:'#172B4D',color:'white',border:'none',borderRadius:50,fontFamily:'Karla,sans-serif',fontWeight:800,fontSize:16,cursor:'pointer',marginBottom:10}}
+              >
+                Try again
+              </button>
+            )}
+            <button
+              onClick={async () => {
+                try { await createClient().auth.signOut() } catch { /* ignore */ }
+                try { sessionStorage.removeItem('admin_pin') } catch { /* ignore */ }
+                window.location.href = '/auth?redirect=/admin'
+              }}
+              style={{display:'block',width:'100%',padding:'14px',background: deniedReason === 'network' ? 'white' : '#172B4D',color: deniedReason === 'network' ? '#172B4D' : 'white',border:'2px solid #172B4D',borderRadius:50,fontFamily:'Karla,sans-serif',fontWeight:800,fontSize:16,cursor:'pointer'}}
+            >
+              Sign out and use a different account
+            </button>
           </div>
         ) : (
           // Not logged in — redirect to app sign-in

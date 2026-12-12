@@ -40,8 +40,11 @@
 - `public.users.id` has **no FK to auth.users** in the live DB. Deleting
   an auth user orphans the public row. `lib/ensure-user-row.ts` reconciles
   the resulting phone-uniqueness conflicts — keep using it.
-- Admin auth: env-var based (`ADMIN_SECRET` / `ADMIN_PHONE`+`ADMIN_PIN`),
-  see `lib/require-admin.ts`. The synthetic admin user id must never be
+- Admin auth (owner decision 2026-12-12): sign in with the normal phone/email OTP at
+  `/auth?redirect=/admin`, then a personal PIN on `/admin`. No Google, no passwords. Accounts are
+  env-only: `ADMIN_PHONE` / `ADMIN_EMAIL` + `ADMIN_PIN` (primary = owner, sees transcripts) and
+  `ADMIN_ACCOUNTS="<E.164 phone or email>:<pin>,…"`. A PIN is ALWAYS required — no PIN configured →
+  403 `PIN_NOT_CONFIGURED` (fail closed). `ADMIN_SECRET` is scripts-only. See `lib/require-admin.ts`. The synthetic admin user id must never be
   written to FK columns — use `dbUserIdOrNull()`.
 - **Client-side `getUser()` error handling (Oct 2026):** `supabase.auth.getUser()`
   returns `{ data: { user: null }, error: AuthError }` on transient network/service
